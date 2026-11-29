@@ -209,6 +209,11 @@ body.reviewing main{padding-bottom:200px}
 .fr i:first-child{border-bottom:2px solid var(--ink)}
 .dtab td{min-width:110px}
 .tfs{line-height:1.7}
+.tfin{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.tfin label{font-weight:600;font-size:15px}
+.tfin input{height:50px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:0 12px;width:100%}
+.tfin input:focus{outline:none;border-color:var(--pen)}
+@media(max-width:400px){.tfin{grid-template-columns:minmax(0,1fr);gap:4px}}
 .tw{font:inherit;background:none;border:0;padding:0 1px;border-radius:6px;color:inherit;cursor:default}
 .tw.pick{cursor:pointer;box-shadow:inset 0 -2px 0 var(--line)}
 .tw.pick:hover{background:var(--penbg)}
@@ -1711,7 +1716,7 @@ build:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" fill="none" strok
 };
 const GAMES=[
 ['def','Fogalom-író','Írd le saját szavaiddal, szavanként értékelem',()=>startDef(),0],
-['tf','Igaz vagy hamis?','Nincs időkorlát; a hamisat meg kell találnod és kijavítanod',()=>startTF(),0],
+['tf','Igaz vagy hamis?','Nincs időkorlát; a hamis résznél beírod, mi a hiba és mi a helyes',()=>startTF(),0],
 ['build','Elektronszerkezet-építő','Töltsd fel a cellákat H-tól Ca-ig',()=>startBuild(),1],
 ['qn','Kvantumszám-labor','Írd be, melyik alhéj, vagy hogy nem létezhet',()=>startQN(),1],
 ['gas','Gázlabor','Számolj: n, V, p, T, ρr, és írd be az eredményt',()=>startGas(),2],
@@ -1996,9 +2001,9 @@ const tfClean=s=>nrm(s).replace(/[\s,.\-–()]/g,'');
 let TX;
 function startTF(){const pool=TFX.filter(x=>inCh(x[0]));TX={list:shuffle(pool).slice(0,10),i:0,pts:0,max:0};tfStep()}
 function tfStep(){
- if(TX.i>=TX.list.length){gameDone('tf');stage('Igaz vagy hamis: vége',`<div class="big">${TX.pts}/${TX.max}</div><p>pont. Igaz állításnál 1 pont jár; hamisnál 3: felismerés, a hibás rész megtalálása, javítás.</p><button class="go" id="again">Új kör</button>`);$('#again').onclick=startTF;return}
+ if(TX.i>=TX.list.length){gameDone('tf');stage('Igaz vagy hamis: vége',`<div class="big">${TX.pts}/${TX.max}</div><p>pont. Igaz állításnál 1 pont jár; hamisnál 3: felismerés, a hibás rész megnevezése, javítás.</p><button class="go" id="again">Új kör</button>`);$('#again').onclick=startTF;return}
  const [topic,raw]=TX.list[TX.i];const P=tfParse(raw);TX.max+=P.ok?1:3;
- const words=(t,seg)=>t.split(/(\s+)/).map(w=>/^\s+$/.test(w)||!w?w:`<button class="tw" data-seg="${seg}">${esc(w)}</button>`).join('');
+ const words=(t,seg)=>seg?`<span class="tw" data-seg="1">${esc(t)}</span>`:esc(t);
  const sent=P.ok?words(P.pre,0):words(P.pre,0)+words(P.wrong,1)+words(P.post,0);
  stage('Igaz vagy hamis?',`<div class="meter"><i style="width:${TX.i/TX.list.length*100}%"></i></div><p class="row" style="justify-content:space-between;margin-top:10px"><span class="topic">${TOPICS[topic]}</span><span class="note">${TX.i+1}/${TX.list.length} · nincs időkorlát</span></p>
   <div class="qtext tfs" id="tfs">${sent}</div><div id="tfa" class="row"><button class="go" id="tT" style="flex:1;background:var(--ok)">Igaz</button><button class="go" id="tF" style="flex:1;background:var(--red)">Hamis</button></div><div id="fb"></div>`);
@@ -2008,16 +2013,18 @@ function tfStep(){
  const next=(html,ok)=>{fb.innerHTML=`<div class="feedback ${ok?'ok':'no'}">${html}</div><button class="go" id="next">Következő</button>`;$('#next').onclick=()=>{TX.i++;tfStep()};$('#next').focus()};
  $('#tT').onclick=()=>{lock();if(P.ok){TX.pts+=1;award(topic,true,4);next('<b>Helyes! Ez igaz. +4 XP</b>',true)}else{award(topic,false,0);segMark('bad');next(`<b>Nem, ez hamis.</b> A hibás rész pirossal jelölve.${showRight()}`,false)}};
  $('#tF').onclick=()=>{lock();if(P.ok){award(topic,false,0);next('<b>Nem, ez igaz állítás volt.</b>',false);return}
-  TX.pts+=1;fb.innerHTML='<p><b style="color:var(--ok)">Jó, ez hamis!</b> Most koppints arra a szóra, amelyik hibás.</p>';
-  document.querySelectorAll('.tw').forEach(b=>{b.classList.add('pick');b.onclick=()=>{document.querySelectorAll('.tw').forEach(x=>{x.classList.remove('pick');x.onclick=null});
-   const hit=b.dataset.seg==='1';if(hit){TX.pts+=1;segMark('found')}else{b.classList.add('miss');segMark('found')}
-   fb.innerHTML=`<p>${hit?'<b style="color:var(--ok)">Megtaláltad a hibás részt!</b>':'<b style="color:var(--red)">Nem ez volt.</b> A hibás részt sárgával jelöltem.'} Mi a helyes?</p>
-    <div class="qninput">${esc(P.pre.trim().split(' ').slice(-3).join(' '))} <input id="tfc" autocomplete="off" autocapitalize="off" placeholder="javítás" aria-label="Javítás" style="width:200px"> ${esc(P.post.trim().split(' ').slice(0,3).join(' '))}</div><button class="go" id="tfok">Ellenőrzés</button>`;
-   $('#tfc').focus();
-   const chk=()=>{const v=tfClean($('#tfc').value);if(!v)return;const ok=P.right.some(r=>{const c=tfClean(r);return lev(v,c)<=Math.max(1,Math.floor(c.length/7))||(v.length>=4&&c.startsWith(v)&&c.length-v.length<=3)});
-    if(ok)TX.pts+=1;award(topic,hit&&ok,(hit?4:0)+(ok?6:0));
-    next(`<b>${ok?'Jó javítás!':'Nem egészen.'}</b> ${hit&&ok?'+10 XP':''}${showRight()}`,hit&&ok)};
-   $('#tfok').onclick=chk;$('#tfc').onkeydown=e=>{if(e.key==='Enter')chk()}}});
+  TX.pts+=1;fb.innerHTML=`<p><b style="color:var(--ok)">Jó, ez hamis!</b> Írd be, melyik rész hibás, és mi lenne a helyes.</p>
+   <div class="tfin"><label for="tfw">Hibás rész</label><input id="tfw" autocomplete="off" autocapitalize="off" placeholder="pl. elektronokkal"></div>
+   <div class="tfin"><label for="tfc">Helyesen</label><input id="tfc" autocomplete="off" autocapitalize="off" placeholder="javítás"></div>
+   <button class="go" id="tfok">Ellenőrzés</button>`;
+  $('#tfw').focus();
+  const near=(v,c)=>lev(v,c)<=Math.max(1,Math.floor(c.length/7))||(v.length>=4&&c.startsWith(v)&&c.length-v.length<=3);
+  const chk=()=>{const w=tfClean($('#tfw').value),v=tfClean($('#tfc').value);if(!w||!v){$('#tfok').textContent='Mindkét mezőt töltsd ki';return}
+   const cw=tfClean(P.wrong);const hit=near(w,cw)||(w.includes(cw)&&w.length<=cw.length+16);
+   const ok=P.right.some(r=>{const c=tfClean(r);return near(v,c)||(v.includes(c)&&v.length<=c.length+16)});
+   segMark('found');if(hit)TX.pts+=1;if(ok)TX.pts+=1;award(topic,hit&&ok,(hit?4:0)+(ok?6:0));
+   next(`<p style="margin:0 0 4px"><b>Hibás rész:</b> ${hit?'✅ eltaláltad':'❌ a hibás rész: <b>'+esc(P.wrong)+'</b>'}</p><p style="margin:0 0 4px"><b>Javítás:</b> ${ok?'✅ jó':'❌'}</p>${hit&&ok?'<b>+10 XP</b>':''}${showRight()}`,hit&&ok)};
+  $('#tfok').onclick=chk;$('#tfc').onkeydown=e=>{if(e.key==='Enter')chk()};$('#tfw').onkeydown=e=>{if(e.key==='Enter')$('#tfc').focus()};
  };
 }
 /* Diszperz-táblázat */
