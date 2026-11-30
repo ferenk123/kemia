@@ -209,6 +209,8 @@ body.reviewing main{padding-bottom:200px}
 .fr i:first-child{border-bottom:2px solid var(--ink)}
 .dtab td{min-width:110px}
 .tfs{line-height:1.7}
+.pm{flex:none;width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:800 22px Inter,sans-serif;color:var(--pen)}
+.pm:active{background:var(--penbg)}
 .tfin{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
 .tfin label{font-weight:600;font-size:15px}
 .tfin input{height:50px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:0 12px;width:100%}
@@ -1745,7 +1747,10 @@ function renderHub(){stopTimer();$('#stage').hidden=true;$('#hub').hidden=false;
   const chips=`<div class="chsw" id="gch" style="grid-column:1/-1;padding:0"><span class="note" style="align-self:center">Anyag:</span>${[['all','Mindkét fejezet'],[1,'1. fejezet'],[2,'2. fejezet']].map(([v,l])=>`<button data-gc="${v}" class="${GCH==v?'on':''}">${l}</button>`).join('')}</div>`;
   $('#hub').innerHTML=chips+GAMES.filter(g=>!g[4]||GCH==='all'||g[4]===GCH).map(([k,t,d],i)=>`<button class="game${i===0?' top':''}" data-g="${k}">${ICON[k]}<div><b>${t}</b><span>${d}</span></div></button>`).join('')}
 $('#hub').addEventListener('click',e=>{const c=e.target.closest('[data-gc]');if(c){GCH=c.dataset.gc==='all'?'all':+c.dataset.gc;S.gch=GCH;save();renderHub();return}const b=e.target.closest('[data-g]');if(!b)return;const g=GAMES.find(x=>x[0]===b.dataset.g);$('#hub').hidden=true;$('#stage').hidden=false;g[3]();$('#stage').scrollIntoView({block:'start'})});
-const stage=(title,body)=>{$('#stage').innerHTML=`<div class="stagebar"><h2>${title}</h2><button class="back" id="back">← Játékok</button></div>${body}`;$('#back').onclick=renderHub};
+const numIn=s=>parseFloat(String(s).replace(/\s/g,'').replace(/[−–—‒]/g,'-').replace(',','.'));
+const stage=(title,body)=>{$('#stage').innerHTML=`<div class="stagebar"><h2>${title}</h2><button class="back" id="back">← Játékok</button></div>${body}`;$('#back').onclick=renderHub;
+ document.querySelectorAll('#stage input[inputmode=decimal]').forEach(inp=>{const b=document.createElement('button');b.type='button';b.className='pm';b.textContent='±';b.title='Előjelváltás (mínusz)';b.setAttribute('aria-label','Előjel váltása');
+  b.onclick=()=>{if(inp.disabled)return;const v=inp.value.trim();inp.value=/^[-−–]/.test(v)?v.replace(/^[-−–]\s*/,''):'-'+v;inp.focus()};inp.before(b)})};
 
 /* Kvíz */
 let QZ;
@@ -1949,7 +1954,7 @@ function gasStep(){
  stage('Gázlabor',`<div class="meter"><i style="width:${GL.n/8*100}%"></i></div><p class="note" style="margin-top:10px">${GL.n+1}/8 · Számold ki, és írd be az eredményt (tizedesvessző is jó, kb. 2% eltérés belefér).</p>
   <div class="qtext">${g.q}</div><div class="qninput"><input id="ga" inputmode="decimal" autocomplete="off" placeholder="eredmény" aria-label="Eredmény" style="width:170px"><b>${g.u}</b><button class="go" id="gok" style="margin:0">Ellenőrzés</button></div><div id="fb"></div>`);
  $('#ga').focus();
- const check=()=>{const v=parseFloat($('#ga').value.replace(/\s/g,'').replace(',','.'));if(isNaN(v)){$('#fb').innerHTML='<p class="note">Írj be egy számot.</p>';return}
+ const check=()=>{const v=numIn($('#ga').value);if(isNaN(v)){$('#fb').innerHTML='<p class="note">Írj be egy számot.</p>';return}
   const ok=Math.abs(v-g.a)<=Math.max(0.02*Math.abs(g.a),0.011);$('#ga').disabled=true;$('#gok').disabled=true;
   award(g.u==='K'?'gazok':'gaztorv',ok,10);if(ok)GL.ok++;
   $('#fb').innerHTML=`<div class="feedback ${ok?'ok':'no'}"><b>${ok?'Helyes! +10 XP':'Nem egészen.'}</b><p style="margin:4px 0">${g.sol}</p></div><button class="go" id="next">Következő</button>`;
@@ -1976,7 +1981,7 @@ function solStep(){
  stage('Oldatlabor',`<div class="meter"><i style="width:${SL.n/8*100}%"></i></div><p class="note" style="margin-top:10px">${SL.n+1}/8 · Számold ki, és írd be az eredményt (kb. 2% eltérés belefér).</p>
   <div class="qtext">${g.q}</div><div class="qninput"><input id="ga" inputmode="decimal" autocomplete="off" placeholder="eredmény" aria-label="Eredmény" style="width:170px"><b>${g.u}</b><button class="go" id="gok" style="margin:0">Ellenőrzés</button></div><div id="fb"></div>`);
  $('#ga').focus();
- const check=()=>{const v=parseFloat($('#ga').value.replace(/\s/g,'').replace(',','.'));if(isNaN(v)){$('#fb').innerHTML='<p class="note">Írj be egy számot.</p>';return}
+ const check=()=>{const v=numIn($('#ga').value);if(isNaN(v)){$('#fb').innerHTML='<p class="note">Írj be egy számot.</p>';return}
   const ok=Math.abs(v-g.a)<=Math.max(0.02*Math.abs(g.a),0.011);$('#ga').disabled=true;$('#gok').disabled=true;award(g.t,ok,10);if(ok)SL.ok++;
   $('#fb').innerHTML=`<div class="feedback ${ok?'ok':'no'}"><b>${ok?'Helyes! +10 XP':'Nem egészen.'}</b><p style="margin:4px 0">${g.sol}</p></div><button class="go" id="next">Következő</button>`;
   $('#next').onclick=()=>{SL.n++;solStep()};$('#next').focus()};
@@ -2040,7 +2045,7 @@ function tfStep(){
 /* ===== Nehéz játékok (2. fejezet) ===== */
 const r2=x=>Math.round(x*100)/100;
 const numOK=(v,a)=>Math.abs(v-a)<=Math.max(0.02*Math.abs(a),0.06);
-const parseNum=s=>parseFloat(String(s).replace(/\s/g,'').replace('−','-').replace(',','.'));
+const parseNum=s=>numIn(s);
 /* közös többlépéses feladatmotor: {q, fields:[{l,u,a,kind:'num'|'text',acc}], hints:[], sol, topic} */
 let MQ;
 function startMulti(key,title,gen,n){MQ={key,title,gen,n:n||5,i:0,pts:0,max:0};multiStep()}
