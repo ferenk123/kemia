@@ -1428,7 +1428,7 @@ D2.push(
 ['d224','oldhat','Mi a dinamikus egyensúly telített oldatban?','Folyamatos oldódás és kiválás ugyanannyi, ezért nincs szemmel látható változás.','folyamatos|állandó,közben;oldódás|old;kiválás|kristályos,kicsapód;ugyanannyi|egyenlő,azonos,=ugyanakkora;látható|=nem',''],
 ['d225','oldhat','Mitől függ az oldhatóság?','Az anyagi minőségtől (oldott anyag és oldószer), a hőmérséklettől; gázoknál a nyomástól is.','anyagi|minőség,=anyag;hőmérséklet,=t|hőfok;nyomás|=p','mennyiség'],
 ['d226','oldhat','Hogyan függ a hőmérséklettől az endoterm és az exoterm oldáshőjű anyagok oldhatósága? És a gázoké?','Endoterm oldáshőjűeké nő, exotermeké csökken a hőmérséklettel; a gázok exotermek, oldhatóságuk T emelésével csökken.','endoterm;=nő|növekszik,nagyobb;exoterm;csökken|kisebb;=gáz,gázok',''],
-['d227','oldhat','Mi a túltelített oldat?','Az adott oldószer az adott hőfokon több anyagot old, mint azt az oldhatósága alapján várnánk; nem stabil, kristályosodással megszűnik.','több|nagyobb;oldhatóság;=nem stabil,instabil|=labilis,bizonytalan;kristály','kevesebb'],
+['d227','oldhat','Mi a túltelített oldat?','Az adott oldószer az adott hőfokon több anyagot old, mint azt az oldhatósága alapján várnánk; nem stabil, kristályosodással megszűnik.','több|nagyobb;oldhatóság;=nem,instabil|labilis,bizonytalan;kristály','kevesebb'],
 ['d228','oldhat','Mi a kristályosodás két lépése, és mitől függ a kristályok mérete?','1. gócképződés, 2. kristálynövekedés; lassú hűtés: kevés, nagy kristály; gyors hűtés: sok, de kicsi kristály.','góc|mag;növeked|nő;lassú,lassan;gyors,gyorsan;=nagy;kicsi|=kis,apró','!nonum'],
 ['d229','tomeny','Mi a tömegszázalék?','w% = m(oldott anyag) / m(oldat) · 100, ahol m(oldat) = m(oldószer) + m(oldott anyag).','tömeg|=m;oldott;oldat;=100','térfogat'],
 ['d230','tomeny','Mi a térfogatszázalék?','φ% = V(oldott anyag) / V(oldat) · 100; a térfogatokat nem szabad összeadni.','térfogat|=v;oldott;oldat;=100;összead|=add,additív','tömeg'],
@@ -1478,6 +1478,86 @@ D2.push(
 ['d311','kolloid','Mi a micella?','Gömb alakú, kolloid méretű molekulaasszociátum.','gömb|kerek;kolloid;asszociátum|asszociáció,összekapcsolódott,csoport,halmaz',''],
 ['d312','kolloid','Mi a szol–gél átalakulás?','Szolból hűtéssel gél lesz, melegítéssel vissza szol (húsleves → kocsonya); a fehérjemolekulák hidrátburkai térhálót alkotnak, ezért a gél rugalmas.','szol;gél;hűtés|hűt,lehűl;melegít|melegítés;térháló|háló;rugalmas',''],
 ['d313','kolloid','Mi az adszorpció?','Felületi megkötődés; a kolloidokban jellemző a nagy fajlagos felületük miatt.','felület;megköt|kötődés,kötődik,megtapad;fajlagos|=nagy','!nonum']
+);
+D2.push(
+['g01','reszecskek','Mikor semleges egy atom? (Semleges atom)','Ha a protonok száma megegyezik az elektronok számával.','proton;elektron;egyenlő,megegyez|ugyanannyi,azonos,egyezik','neutron'],
+['g02','modellek','Milyennek képzelte Démokritosz az atomokat?','Oszthatatlan, szemmel nem látható, gömbszerű részecskéknek.','oszthatatlan|feloszthatatlan;láthat|láthatatlan,apró,kicsi;gömb|golyó,kerek','őselem'],
+['g03','modellek','Mi a négy őselem Arisztotelész szerint?','Víz, tűz, föld, levegő.','=víz;=tűz;=föld;levegő',''],
+['g04','modellek','Mi a mazsolás puding modell?','Thomson modellje: szétkenődött pozitív töltésű alapban vannak az elektronok (mint mazsolák).','thomson;pozitív,⊕|plusz;szétkenődött,alap|egyenletes,massza,eloszl;elektron','atommag,kering,bolygó'],
+['g05','bohr','Mit jelent, hogy az energia kvantált?','Csak meghatározott értéket vehet fel: pontosan annyit, amennyi a két héj között van.','meghatározott|bizonyos,adott,csak;érték|annyi,mennyiség;héj|szint,különbség','bármilyen,folytonos'],
+['g06','bohr','Mi a foton, és mikor keletkezik?','Fényrészecske; akkor keletkezik, amikor az elektron lejjebb ugrik, és leadja az energiát.','fény|energiacsomag,kvantum;lead|kibocsát,kisugároz;visszaugr,lejjebb|alacsonyabb,leugrik,visszaesik','felvesz'],
+['g07','kvantum','Mit jelent a részecske-hullám kettős természet?','Az elektron néha részecskeként, néha hullámként viselkedik (de Broglie).','részecske|test;hullám;elektron|=e','csak'],
+['g08','kvantum','Mi a tartózkodási valószínűség?','Az elektronnak nincs pontos helye, csak annak valószínűsége, hogy hol tartózkodik.','pontos|biztos,konkrét;hely|helyzet;valószínű|esély',''],
+['g09','palyak','Milyen az f-pálya? (cellák száma, max. elektron)','Összetett alakú, 7 féle állás → 7 cella, max. 14 elektron.','=7|hét;=14|tizennégy','!nonum'],
+['g10','szabalyok','Mi az alhéjak betöltési sorrendje (4p-ig)?','1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p.','1s;2s;2p;3s;3p;4s;3d;4p','!nonum'],
+['g11','tulaj','Mik az érzékszervi (organoleptikus) tulajdonságok?','Szín, szag, halmazállapot, íz.','szín;szag;halmazállapot|állapot;=íz,íze','sűrűség,olvadáspont'],
+['g12','tulaj','Mik a mérhető (műszeres) tulajdonságok?','Olvadáspont, forráspont, sűrűség, törésmutató stb.','olvadáspont|=op;forráspont|=fp;sűrűség;törésmutató','szín,szag'],
+['g13','tulaj','Mi a reakciókészség?','Kémiai tulajdonság: mennyire hajlamos az anyag kémiai reakcióra.','kémiai;reakció|reagál',''],
+['g14','tulaj','Mi az olvadás? Exo vagy endo?','Szilárd → folyadék halmazállapot-változás; endoterm.','szilárd;folyadék|folyékony;endoterm|hőfelvét','exoterm'],
+['g15','tulaj','Mi a fagyás? Exo vagy endo?','Folyadék → szilárd halmazállapot-változás; exoterm.','folyadék|folyékony;szilárd;exoterm|hőlead','endoterm'],
+['g16','tulaj','Mi a deszublimáció?','Légnemű anyag közvetlenül szilárddá alakul; a szublimáció fordítottja.','légnemű|gáz,gőz;szilárd;közvetlen|egyből,azonnal,fordított','folyadék'],
+['g17','tulaj','Mi a párolgás?','Halmazállapot-változás a folyadék felszínéről, Op < t < Fp hőmérsékleten.','felszín|felület,teteje;folyadék;forráspont,=fp|alatt,=op,olvadáspont','belsej'],
+['g18','tulaj','Mi a forrás?','Halmazállapot-változás a folyadék belsejéből, t = Fp hőmérsékleten.','belsej|egész,teljes;folyadék;forráspont,=fp|=t','felszín'],
+['g19','gazok','Melyek az atomos gázok?','A nemesgázok.','nemesgáz|=he,=ne,=ar,hélium,neon,argon','molekula'],
+['g20','gazok','Mik az elemmolekulás gázok? Példák?','Azonos atomokból álló molekulákból álló gázok: H₂, O₂, N₂, Cl₂, F₂, O₃.','=h₂,=h2,hidrogén;=o₂,=o2,oxigén;=n₂,=n2,nitrogén;=cl₂,=cl2,klór,=f₂,=f2,fluor,=o₃,=o3,ózon','nemesgáz'],
+['g21','gazok','Mi a termodinamikai hőmérséklet, és hogyan számoljuk?','Kelvinben mért hőmérséklet, jele T; T = t + 273.','kelvin,=k;273|+273','!nonum'],
+['g22','gazok','Mekkora a légköri nyomás?','0,101 MPa = 101 kPa = 101 000 Pa.','=0.101,=101,=101000|mpa,kpa','!nonum'],
+['g23','gaztorv','Mi a szobahőmérsékletű állapot?','20 °C és 0,101 MPa; a moláris térfogat 24,0 dm³/mol.','=20;=0.101,=101|mpa,kpa;=24.0,=24','!nonum'],
+['g24','gaztorv','Mi a normál állapot?','0 °C és 0,101 MPa; a moláris térfogat 22,41 dm³/mol.','=0;=0.101,=101|mpa,kpa;=22.41,=22.4','!nonum'],
+['g25','gaztorv','Mi az abszolút sűrűség?','ρ = m / V, mértékegysége g/cm³.','m/v,=m|tömeg;térfogat,=v|m/v;g/cm³,g/cm3|kg/m³,g/dm³','!nonum'],
+['g26','gaztorv','Mi a relatív sűrűség gázokra?','ρr = Mx / My; két gáz moláris tömegének aránya, mértékegysége nincs.','mx/my|moláris,tömeg;arány|hányados,osztva,=/;mértékegység|egység,dimenzió',''],
+['g27','szilard','Mi az elemi cella?','A kristályrács legkisebb, ismétlődő egysége.','kristályrács|rács;legkisebb|kicsi,alap;ismétlőd|ismétel,ismétlés',''],
+['g28','racsok','Mi a delokalizált elektron?','Olyan elektron, amely nem kötődik egy atomhoz, szabadon mozog (grafit, fémek).','=nem|egyik;kötőd|köt,tartoz;szabad|mozog,mozgékony,vándorol',''],
+['g29','racsok','Mi a diszperziós kötés? Hol van a grafitban?','Gyenge másodrendű kötés; a grafit síklapjai (rétegei) között.','gyenge|másodrendű;síklap|réteg,lap','kovalens'],
+['g30','racsok','Mi a félvezető? Példa?','Alapból nem vezeti az áramot, de hő hatására gerjeszthető; pl. szilícium.','=nem|alapból;hő|melegít,hevít;gerjeszt|vezet,vezető;szilícium,=si',''],
+['g31','racsok','Mi a vörösfoszfor (P∞)?','A foszfor atomrácsos módosulata.','foszfor|=p;atomrács|atom;módosulat|allotróp,változat','molekula'],
+['g32','racsok','Milyen rácsú a szilícium-dioxid (SiO₂)? Példa?','Atomrácsos; pl. homok.','atomrács|atom;homok|kvarc,üveg','molekula,ion'],
+['g33','racsok','Mi a másodfajú vezető?','Ionokkal vezeti az áramot, pl. az ionvegyületek oldata, olvadéka.','=ion,ionok|ionnal,ionokkal;oldat,olvadék|oldva,olvadva','elektron'],
+['g34','racsok','Mi a másodrendű kötés? Hol fordul elő?','Molekulák közötti gyenge kötés; a molekularácsot tartja össze.','gyenge|kis;molekul','kovalens,ionos'],
+['g35','racsok','Mi a fehérfoszfor (P₄)?','4 atomos foszformolekulákból álló, molekularácsos módosulat.','=4,p₄,p4|négy;molekul;foszfor|=p','atomrács'],
+['g36','racsok','Mi az elsőfajú vezető?','Elektronokkal (delokalizált e⁻) vezeti az áramot, pl. fémek, grafit.','elektron,=e|delokaliz;fém,grafit|vas,réz','ion'],
+['g37','racsok','Mi jellemzi a hexagonális rácsot? Példa?','Koordinációs szám 12, szoros illeszkedésű; pl. Mg, Zn.','=12|tizenkettő;szoros|sűrű;=mg,magnézium,=zn,cink','=8'],
+['g38','oldatok','Mi az oldat?','Az oldószer és az oldott anyag keveréke.','oldószer;oldott;keverék|elegy',''],
+['g39','oldatok','Mi az oldószer?','Az a komponens, amelyből több van.','komponens|összetevő,alkotó,anyag;több|nagyobb','kevesebb'],
+['g40','oldatok','Mi az oldott anyag?','Az a komponens, amelyből kevesebb van.','komponens|összetevő,alkotó,anyag;kevesebb|kisebb','több'],
+['g41','oldatok','Mi a komponens?','Összetevő, alkotó.','összetevő|rész;alkotó|alkotórész',''],
+['g42','oldatok','Mi az elegy?','Oldat, amelynél nem eldönthető, melyik az oldószer (hasonló mennyiségű komponensek).','eldönthető|eldönteni,megállapít,tudni,egyértelmű;oldószer|komponens',''],
+['g43','oldatok','Mi a homogén oldat?','Legalább 2 komponensű, de csak 1 fázisú oldat; nincs benne makroszkopikus határfelület.','=2|két,több;komponens|összetevő;=1|egy;fázis;határfelület|határ','!nonum'],
+['g44','oldatok','Mi a heterogén oldat?','Legalább 2 komponensű és 2 fázisú oldat; van benne makroszkopikus határfelület.','=2|két,több;komponens|összetevő;fázis;határfelület|határ','!nonum'],
+['g45','oldasho','Mi a hidratáció?','Olyan oldódás, amely során víz az oldószer.','oldód|old;=víz|=h2o;oldószer','nem víz'],
+['g46','oldasho','Mi a hidrátburok?','Az ionokat ellentétes pólusukkal körülvevő vízmolekulák burka.','=víz,vízmolekul|=h2o;körülvesz|körbevesz,körül,veszi;=ion,ionok|részecské;ellentétes|ellenkező','szolvát'],
+['g47','oldasho','Mit jelent az (aq) jelölés?','A hidratált részecske jele.','hidratál|hidrát,vizes;részecske|=ion,ionok',''],
+['g48','oldasho','Mi a szolvatáció?','Olyan oldódás, amely során nem víz az oldószer.','oldód|old;=nem|más;=víz|=h2o;oldószer',''],
+['g49','oldasho','Mi a szolvátburok?','Nem vizes oldószer molekuláiból álló burok a részecskék körül.','=nem|más;=víz|vizes;oldószer;burok|körülvesz,körül','hidrátburok'],
+['g50','oldasho','Mi az exoterm oldódás?','Hőleadással járó oldódás: −ΔoH, az oldat (és környezete) melegszik.','hőlead,lead|felszabadul,kibocsát;melegsz|melegedik,meleg;negatív,-δ|minusz','hűl,endoterm'],
+['g51','oldasho','Mi az endoterm oldódás?','Hőfelvétellel járó oldódás: +ΔoH, az oldat hűl.','hőfelvét,felvesz|elnyel,igényel;hűl|lehűl,hideg;pozitív,+δ|plusz','meleg,exoterm'],
+['g52','oldasho','Mit jelöl a H a ΔH-ban?','Az entalpiát.','entalpia|entalpiát',''],
+['g53','oldasho','Mit ábrázol az oldódás energiadiagramja?','Az oldódás energiaváltozásait: a rácsenergiát (+), a hidratációs energiát (−) és az eredő oldáshőt.','rácsenergia,rács;hidratáció,hidr;oldáshő|δoh,eredő',''],
+['g54','tomeny','Mi az anyagmennyiség-százalék (mólszázalék)?','x% = n(oldott anyag) / n(oldat) · 100.','anyagmennyiség,=n|mol;oldott;oldat;=100',''],
+['g55','kolloid','Mi jellemzi a valódi (homogén) oldatot?','Részecskemérete < 1 nm; átlátszó, magától nem ülepszik.','=1|nm;átlátszó|átenged;=nem|nem ülepszik','opálos,szórja'],
+['g56','kolloid','Mi a diszpergált részecske?','Az eloszlatott részecske.','eloszlatott|eloszlat,szétoszlatott,elosztott,szétszórt',''],
+['g57','kolloid','Mi a derítőszer?','Az opálosságot okozó kolloid részecskék pelyhesítésére (flokkulációjára) adjuk az oldathoz.','opálos|zavaros;kolloid;pelyhes|flokkul,ülep',''],
+['g58','kolloid','Mi a dekantálás?','Felkeverés nélküli leöntés.','felkeverés|kever,=nélkül;leönt|önt,öntés',''],
+['g59','kolloid','Mi a szűrés (a derítésnél)?','A felülúszó és a szediment elválasztásának egyik módja.','felülúszó|folyadék;szediment|üledék;elválaszt|szétválaszt,különít',''],
+['g60','kolloid','Mi a fejtés?','A felülúszó és a szediment (üledék) elválasztásának egyik módja.','felülúszó|folyadék,=bor;szediment|üledék,seprő;elválaszt|szétválaszt,különít,lefejt',''],
+['g61','kolloid','Mi a szedimentáció?','Ülepedés.','ülepedés|ülepszik,leülepszik',''],
+['g62','kolloid','Mi a felülúszó?','A szediment fölötti, tisztított fázis.','tisztított|tiszta;fázis|folyadék,rész;felül,fölött|felső,=fent',''],
+['g63','kolloid','Mi a szediment?','Üledék.','üledék|=alul,leülepedett',''],
+['g64','kolloid','Mi az amfipatikus molekula? Példa?','Hidrofób (apoláris) láncból és hidrofil (poláris) fejből álló molekula; pl. szappan.','hidrofób|víztaszító;hidrofil|vízkedvelő;poláris;apoláris;szappan',''],
+['g65','kolloid','Mit jelent a hidrofil?','Vízkedvelő, poláris.','vízkedvelő|vizet kedvel,=víz;poláris','apoláris'],
+['g66','kolloid','Mit jelent a hidrofób?','Víztaszító, apoláris.','víztaszító|vizet taszít,=víz;apoláris',''],
+['g67','kolloid','Mi az aeroszol?','Gáz közegben eloszlatott folyadék vagy szilárd anyag kolloid rendszere.','=gáz|levegő;folyadék;szilárd;eloszlatott|eloszl,közeg',''],
+['g68','kolloid','Mi a lioszol? Példa?','Folyadékban eloszlatott gáz kolloid rendszere; pl. tejszínhab.','folyadék|folyékony;=gáz|levegő;tejszínhab|=hab',''],
+['g69','kolloid','Mi az emulzió?','Folyadékban eloszlatott folyadék.','folyadék;folyadékban|közeg,eloszl','szilárd'],
+['g70','kolloid','Mi a szuszpenzió?','Folyadékban eloszlatott szilárd anyag durva diszperz rendszere.','folyadék;szilárd;durva|=d','kolloid'],
+['g71','kolloid','Mi a szol?','Folyadékban eloszlatott szilárd anyag kolloid rendszere.','folyadék;szilárd;kolloid','durva'],
+['g72','kolloid','Mi a gél?','Szilárd közegben eloszlatott folyadék kolloid rendszere; térhálós, rugalmas (pl. kocsonya).','szilárd;folyadék;kolloid|térháló,háló,rugalmas,kocsonya',''],
+['g73','kolloid','Mi a szilárd hab? Példa?','Szilárd közegben eloszlatott gáz; pl. szigetelőhab.','szilárd;=gáz|levegő;szigetelő|hungarocell,habszivacs,habkő',''],
+['g74','kolloid','Mi a zárvány?','Szilárd anyagban eloszlatott szilárd anyag durva diszperz rendszere.','szilárd;szilárdban|közeg,eloszl,=benne',''],
+['g75','gazok','Mi a gáz (a gőzhöz képest)?','Standard állapotban légnemű anyag.','standard;légnemű|gáz,gáznemű',''],
+['g76','gazok','Mi a gőz?','Standard állapotban szilárd vagy folyékony anyag, amely halmazállapot-változással vált légneművé.','standard;szilárd,folyékony,folyadék;halmazállapot|forr,párolg,szublim',''],
+['g77','oldhat','Mi a telített oldat?','Az adott oldószer az adott hőfokon már nem képes több anyagot feloldani.','oldószer|=víz;hőfok,hőmérséklet|=t;=nem|nem tud;=több|további,több anyag','még'],
+['g78','oldhat','Mi a telítetlen oldat?','Az adott oldószer az adott hőfokon még képes további anyagot feloldani.','oldószer|=víz;hőfok,hőmérséklet|=t;=még|képes,tud;további|=több','nem képes']
 );
 const PAIRS={
 'Tudósok és modellek':[['Démokritosz','oszthatatlan gömbök'],['Arisztotelész','4 őselem'],['Dalton','atomsúly mérése'],['Thomson','mazsolás puding'],['Rutherford','szórási kísérlet'],['Bohr','kvantált energiaszintek'],['de Broglie','részecske-hullám']],
@@ -1904,7 +1984,7 @@ function checkBuild(){
   if($('#nx'))$('#nx').onclick=()=>startBuild(B.z+1);
 }
 /* Fogalom-író */
-const nrm=s=>String(s).replace(/(\d),(\d)/g,'$1.$2').toLowerCase().replace(/ₛ/g,'s').replace(/ₚ/g,'p').replace(/[−–]/g,'-').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const nrm=s=>String(s).replace(/(\d),(\d)/g,'$1.$2').replace(/⁺/g,'+').replace(/⁻/g,'-').toLowerCase().replace(/ₛ/g,'s').replace(/ₚ/g,'p').replace(/[−–]/g,'-').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const DEFS=D.map(([id,topic,q,model,gs,wr])=>({id,topic,q,model,groups:gs.split(';').map(g=>{const [ex,syn]=g.split('|');const exs=ex.split(',').filter(Boolean);return{label:exs[0].replace(/^=/,''),ex:exs.map(nrm),syn:(syn||'').split(',').filter(Boolean).map(nrm)}}),wrong:wr.split(',').filter(x=>x&&x!=='!nonum').map(nrm),nonum:wr.includes('!nonum')}));
 const DBY=Object.fromEntries(DEFS.map(d=>[d.id,d]));
 const TOKRE=/(\d+[.,]\d+%?|[\p{L}\p{N}+\-−–\/½%=↑↓⊕⊖²³⁺⁻\u2080-\u2089]+)/u;
@@ -1914,8 +1994,9 @@ function grade(text,c){
   const parts=text.split(TOKRE);const hit=c.groups.map(()=>false);let reds=0;
   const hasNum=!c.nonum&&c.groups.some(g=>g.ex.concat(g.syn).some(s=>/\d/.test(s)));
   const html=parts.map((p,i)=>{if(i%2===0)return esc(p);const t=nrm(p);
-    for(let gi=0;gi<c.groups.length;gi++){const g=c.groups[gi];const ex=g.ex.some(s=>mt(t,s));const sy=!ex&&g.syn.some(s=>mt(t,s));
-      if(ex||sy){hit[gi]=true;return `<span class="g${sy?' syn':''}" title="${sy?'szinonima ('+esc(g.label)+')':'kulcsszó'}">${esc(p)}</span>`}}
+    {const rank=(s)=>s[0]==='='?(t===s.slice(1)?3:0):(t.startsWith(s)?3:(s.length>=6&&t.includes(s)?1:0));let best=null;
+     c.groups.forEach((g,gi)=>{const re=Math.max(0,...g.ex.map(rank)),rs=Math.max(0,...g.syn.map(rank));if(!re&&!rs)return;const sc=(hit[gi]?0:10)+(re?4:0)+Math.max(re,rs);if(!best||sc>best.sc)best={gi,sc,sy:!re}});
+     if(best){const g=c.groups[best.gi];hit[best.gi]=true;return `<span class="g${best.sy?' syn':''}" title="${best.sy?'szinonima ('+esc(g.label)+')':'kulcsszó'}">${esc(p)}</span>`}}
     if(c.wrong.some(s=>mt(t,s))||(hasNum&&NUMRE.test(t))){reds++;return `<span class="r" title="helytelen">${esc(p)}</span>`}
     return esc(p)}).join('');
   const got=hit.filter(Boolean).length;
