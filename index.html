@@ -224,6 +224,9 @@ body.reviewing main{padding-bottom:200px}
 .tw.good{background:var(--okbg);color:var(--ok);box-shadow:inset 0 -3px 0 var(--ok)}
 .tw.bad{background:var(--redbg);color:var(--red);text-decoration:line-through}
 .backgl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:24;min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--pen);color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.glch{font-size:22px;margin:22px 0 4px}
+.glsec{display:flex;align-items:center;font-size:19px;color:var(--ink)}
+.glsec .num{width:26px;height:26px;font-size:13px;vertical-align:0}
 .az{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
 .az a{min-width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:var(--card);border:1.5px solid var(--line);color:var(--pen);font-weight:700;text-decoration:none;font-size:15px}
 .glh{font-size:24px;margin:18px 0 8px;color:var(--pen);border-bottom:2px solid var(--pen);padding-bottom:2px}
@@ -1103,9 +1106,10 @@ body.reviewing main{padding-bottom:200px}
 
 <!-- ============ HALADÁS ============ -->
 <section class="view" id="v-fogalmak">
-  <div class="head"><h1>Fogalomtár</h1><p class="note">Minden fogalom külön, betűrendben. Koppints egyre, és a jegyzetben odaugrik, ahol szerepel.</p></div>
+  <div class="head"><h1>Fogalomtár</h1><p class="note">Minden fogalom külön, betűrendben vagy a jegyzet sorrendjében. Koppints egyre, és a jegyzetben odaugrik, ahol szerepel.</p></div>
   <div class="tools"><input class="search" id="glossSearch" type="search" placeholder="Keresés, pl. hidratáció" aria-label="Keresés a fogalmak között"></div>
   <div class="chsw" id="glossCh" style="padding-top:4px"><button data-gc="all" class="on">Mindkét fejezet</button><button data-gc="1">1. fejezet</button><button data-gc="2">2. fejezet</button><span class="note" id="glossCount" style="align-self:center"></span></div>
+  <div class="chsw" id="glossSort" style="padding-top:4px"><span class="note" style="align-self:center">Sorrend:</span><button data-gs="abc" class="on">A–Z betűrend</button><button data-gs="note">Jegyzet szerint</button></div>
   <div id="glossList"></div>
 </section>
 <section class="view" id="v-haladas">
@@ -2227,7 +2231,7 @@ function startPhase(){
 /* ---------- Fogalomtár ---------- */
 // [fogalom, rövid meghatározás, szakasz-id, keresendő szöveg a jegyzetben (ha más, mint a fogalom)]
 const GLOSS=[
-['Atommag','Az atom pozitív töltésű központi része, protonok és neutronok alkotják.','s-felepites','atommag'],
+['Atommag','Az atom pozitív töltésű központi része, protonok és neutronok alkotják.','s-felepites','atommag (⊕'],
 ['Elektronfelhő','Az atommagot körülvevő, elektronokból álló, negatív töltésű rész.','s-felepites','elektronfelhő'],
 ['Atomtörzs','Atommag + belső, lezárt elektronhéjak.','s-felepites'],
 ['Vegyértékhéj','A legkülső elektronhéj.','s-felepites'],
@@ -2254,7 +2258,7 @@ const GLOSS=[
 ['p-pálya','Piskóta alakú, 3 cella, max. 6 e⁻.','s-palyak','p-pálya'],
 ['d-pálya','Lóhere alakú, 5 cella, max. 10 e⁻.','s-palyak','d-pálya'],
 ['f-pálya','Összetett alakú, 7 cella, max. 14 e⁻.','s-palyak','f-pálya'],
-['Spin','Az elektron „forgásiránya”: ↑ (+) vagy ↓ (−).','s-palyak','spin'],
+['Spin','Az elektron „forgásiránya”: ↑ (+) vagy ↓ (−).','s-palyak','a spin szemléletesen'],
 ['Cellás ábrázolás','Egy cella = egy atompálya, benne max. 2 ellentétes spinű elektron.','s-palyak','Egy cellában'],
 ['Kvantumszámok','Az elektron helyének meghatározására szolgálnak.','s-kszamok','helyének meghatározására'],
 ['Főkvantumszám (n)','Az elektron magtól való távolsága; értékei 1–7.','s-kszamok','Főkvantumszám'],
@@ -2279,8 +2283,8 @@ const GLOSS=[
 ['Reakciókészség','Kémiai tulajdonság.','s2-tulaj','reakciókészség'],
 ['Olvadás','Szilárd → folyadék; endoterm.','s2-tulaj','#phase'],
 ['Fagyás','Folyadék → szilárd; exoterm.','s2-tulaj','#phase'],
-['Forrás','A folyadék belsejéből történő párolgás, t = Fₚ.','s2-tulaj','Forrás'],
-['Párolgás','A folyadék felszínéről, Oₚ < t < Fₚ.','s2-tulaj','Párolgás'],
+['Forrás','A folyadék belsejéből történő párolgás, t = Fₚ.','s2-tulaj','a folyadék belsejéből'],
+['Párolgás','A folyadék felszínéről, Oₚ < t < Fₚ.','s2-tulaj','a folyadék felszínéről'],
 ['Lecsapódás','Légnemű → folyadék; exoterm.','s2-tulaj','#phase'],
 ['Szublimáció','Szilárd → légnemű (I₂, kámfor, mentol); endoterm.','s2-tulaj','#phase'],
 ['Deszublimáció','Légnemű → szilárd, a szublimáció fordítottja.','s2-tulaj','#phase'],
@@ -2399,23 +2403,34 @@ const GLOSS=[
 ];
 const GL_CH=id=>id.startsWith('s2-')?2:1;
 let GLF={q:'',ch:'all'};
+function glTarget(sec,find){const s=document.getElementById(sec);if(!s)return null;if(find.startsWith('#'))return document.getElementById(find.slice(1));
+ const nf=norm(find);const cand=[...s.querySelectorAll('h2,h3,li,p,td,th,b,figcaption,span.mark,.leaf>b,.node')].filter(e=>norm(e.textContent).includes(nf));return cand.find(c=>!cand.some(o=>o!==c&&c.contains(o)))||s}
+let GLORD=null;
+function glOrder(){if(GLORD)return GLORD;const all=[...document.querySelectorAll('#ch1 *, #ch2 *')];const pos=new Map(all.map((e,i)=>[e,i]));
+ GLORD=new Map(GLOSS.map(g=>{const el=glTarget(g[2],g[3]||g[0]);return[g[0],el&&pos.has(el)?pos.get(el):1e9]}));return GLORD}
 function renderGloss(){
- const nq=norm(GLF.q.trim());
- const items=GLOSS.map(g=>({t:g[0],d:g[1],s:g[2],f:g[3]||g[0],ch:GL_CH(g[2])})).filter(g=>(GLF.ch==='all'||g.ch===GLF.ch)&&(!nq||norm(g.t+' '+g.d).includes(nq))).sort((a,b)=>a.t.localeCompare(b.t,'hu'));
- const groups={};items.forEach(g=>{const L=g.t.replace(/^[^\p{L}]+/u,'')[0].toUpperCase();(groups[L]=groups[L]||[]).push(g)});
- const letters=Object.keys(groups).sort((a,b)=>a.localeCompare(b,'hu'));
- $('#glossList').innerHTML=items.length?`<div class="az">${letters.map(L=>`<a href="#gl-${encodeURIComponent(L)}" data-az="${L}">${L}</a>`).join('')}</div>`+letters.map(L=>`<h3 class="glh" id="gl-${encodeURIComponent(L)}">${L}</h3><div class="glgrid">${groups[L].map(g=>`<button class="glc" data-s="${g.s}" data-f="${esc(g.f)}"><b>${esc(g.t)}</b><span>${esc(g.d)}</span><small>${g.ch}. fejezet · ${esc(document.getElementById(g.s)?.dataset.t||'')} →</small></button>`).join('')}</div>`).join(''):'<p class="note">Nincs ilyen fogalom.</p>';
- $('#glossCount').textContent=`${items.length} fogalom`;
+ const nq=norm(GLF.q.trim());const byNote=S.glsort==='note';
+ document.querySelectorAll('#glossSort button').forEach(b=>b.classList.toggle('on',(b.dataset.gs==='note')===byNote));
+ let items=GLOSS.map(g=>({t:g[0],d:g[1],s:g[2],f:g[3]||g[0],ch:GL_CH(g[2])})).filter(g=>(GLF.ch==='all'||g.ch===GLF.ch)&&(!nq||norm(g.t+' '+g.d).includes(nq)));
+ const card=g=>`<button class="glc" data-s="${g.s}" data-f="${esc(g.f)}"><b>${esc(g.t)}</b><span>${esc(g.d)}</span><small>${g.ch}. fejezet · ${esc(document.getElementById(g.s)?.dataset.t||'')} →</small></button>`;
+ let html='';
+ if(!items.length)html='<p class="note">Nincs ilyen fogalom.</p>';
+ else if(byNote){const O=glOrder();items.sort((a,b)=>O.get(a.t)-O.get(b.t));const groups=[];items.forEach(g=>{const last=groups[groups.length-1];if(last&&last.s===g.s)last.items.push(g);else groups.push({s:g.s,ch:g.ch,items:[g]})});
+  html=groups.map((G,k)=>{const sec=document.getElementById(G.s);const num=sec?.querySelector('.num')?.textContent||'';return `${k===0||groups[k-1].ch!==G.ch?`<h2 class="glch">${G.ch}. fejezet</h2>`:''}<h3 class="glh glsec"><span class="num">${num}</span>${esc(sec?.dataset.t||'')}</h3><div class="glgrid">${G.items.map(card).join('')}</div>`}).join('')}
+ else{items.sort((a,b)=>a.t.localeCompare(b.t,'hu'));const groups={};items.forEach(g=>{const L=g.t.replace(/^[^\p{L}]+/u,'')[0].toUpperCase();(groups[L]=groups[L]||[]).push(g)});
+  const letters=Object.keys(groups).sort((a,b)=>a.localeCompare(b,'hu'));
+  html=`<div class="az">${letters.map(L=>`<a href="#gl-${encodeURIComponent(L)}" data-az="${L}">${L}</a>`).join('')}</div>`+letters.map(L=>`<h3 class="glh" id="gl-${encodeURIComponent(L)}">${L}</h3><div class="glgrid">${groups[L].map(card).join('')}</div>`).join('')}
+ $('#glossList').innerHTML=html;$('#glossCount').textContent=`${items.length} fogalom`;
 }
 let GLY=0;
 function jumpTo(sec,find){GLY=window.scrollY;
- const s=document.getElementById(sec);if(!s)return;const byId=find.startsWith('#')?document.getElementById(find.slice(1)):null;setCh(GL_CH(sec));location.hash='jegyzet';
- setTimeout(()=>{const nf=norm(find);const cand=[...s.querySelectorAll('h2,h3,li,p,td,th,b,figcaption,span.mark,.leaf>b,.node')].filter(e=>norm(e.textContent).includes(nf));
-  const el=byId||cand.find(c=>!cand.some(o=>o!==c&&c.contains(o)))||s;
+ const s=document.getElementById(sec);if(!s)return;setCh(GL_CH(sec));location.hash='jegyzet';
+ setTimeout(()=>{const el=glTarget(sec,find)||s;
   window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-Math.max(140,innerHeight*0.3)});
   el.classList.add('flashsec');setTimeout(()=>el.classList.remove('flashsec'),2200);$('#backgl').hidden=false},160);
 }
 $('#backgl').onclick=()=>{$('#backgl').hidden=true;location.hash='fogalmak';setTimeout(()=>window.scrollTo(0,GLY),120)};
+$('#glossSort').addEventListener('click',e=>{const b=e.target.closest('[data-gs]');if(!b)return;S.glsort=b.dataset.gs;save();renderGloss();window.scrollTo(0,0)});
 $('#glossSearch').addEventListener('input',e=>{GLF.q=e.target.value;renderGloss()});
 $('#glossCh').addEventListener('click',e=>{const b=e.target.closest('[data-gc]');if(!b)return;GLF.ch=b.dataset.gc==='all'?'all':+b.dataset.gc;document.querySelectorAll('#glossCh button').forEach(x=>x.classList.toggle('on',x===b));renderGloss()});
 $('#glossList').addEventListener('click',e=>{const a=e.target.closest('[data-az]');if(a){e.preventDefault();const t=document.getElementById('gl-'+encodeURIComponent(a.dataset.az));window.scrollTo({top:t.getBoundingClientRect().top+scrollY-130});return}
