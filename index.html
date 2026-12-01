@@ -223,6 +223,16 @@ body.reviewing main{padding-bottom:200px}
 .tw.miss{background:var(--line);opacity:.7}
 .tw.good{background:var(--okbg);color:var(--ok);box-shadow:inset 0 -3px 0 var(--ok)}
 .tw.bad{background:var(--redbg);color:var(--red);text-decoration:line-through}
+.backgl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:24;min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--pen);color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.az{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.az a{min-width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:var(--card);border:1.5px solid var(--line);color:var(--pen);font-weight:700;text-decoration:none;font-size:15px}
+.glh{font-size:24px;margin:18px 0 8px;color:var(--pen);border-bottom:2px solid var(--pen);padding-bottom:2px}
+.glgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+.glc{display:grid;gap:3px;text-align:left;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:inherit;min-height:44px}
+.glc:hover,.glc:focus-visible{border-color:var(--pen);outline:none}
+.glc b{font-size:16px}
+.glc span{font-size:14px;color:var(--soft);line-height:1.4}
+.glc small{font-size:12px;color:var(--pen);font-weight:600}
 .sortbins{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:10px 0}
 .bin{min-height:64px;border:2px dashed var(--line);border-radius:14px;padding:8px;background:var(--bg);text-align:left}
 .bin b{display:block;font-size:15px}
@@ -338,6 +348,7 @@ body.reviewing main{padding-bottom:200px}
   <button class="x" id="closeMenu" aria-label="Menü bezárása">×</button>
   <button class="nav" data-go="jegyzet"><svg viewBox="0 0 24 24"><path d="M4 4h11l5 5v11H4z M15 4v5h5 M8 13h8 M8 17h6"/></svg><span>Jegyzet<small>A digitalizált füzet ábrákkal</small></span></button>
   <button class="nav" data-go="jatekok"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10v5 M5.5 12.5h5"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg><span>Játékok<small>Kvíz, kártyák, párosító és társai</small></span></button>
+  <button class="nav" data-go="fogalmak"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z M5 17a3 3 0 0 1 3-3h11 M9 8h6"/></svg><span>Fogalomtár<small>Minden fogalom A–Z, ugrás a jegyzetbe</small></span></button>
   <button class="nav" data-go="haladas"><svg viewBox="0 0 24 24"><path d="M4 20V10 M10 20V4 M16 20v-7 M22 20H2"/></svg><span>Haladás<small>Szint, sorozat, témakörök</small></span></button>
   <h4>Fejezetek és témakörök</h4>
   <div id="chapnav"></div>
@@ -1091,6 +1102,12 @@ body.reviewing main{padding-bottom:200px}
 </section>
 
 <!-- ============ HALADÁS ============ -->
+<section class="view" id="v-fogalmak">
+  <div class="head"><h1>Fogalomtár</h1><p class="note">Minden fogalom külön, betűrendben. Koppints egyre, és a jegyzetben odaugrik, ahol szerepel.</p></div>
+  <div class="tools"><input class="search" id="glossSearch" type="search" placeholder="Keresés, pl. hidratáció" aria-label="Keresés a fogalmak között"></div>
+  <div class="chsw" id="glossCh" style="padding-top:4px"><button data-gc="all" class="on">Mindkét fejezet</button><button data-gc="1">1. fejezet</button><button data-gc="2">2. fejezet</button><span class="note" id="glossCount" style="align-self:center"></span></div>
+  <div id="glossList"></div>
+</section>
 <section class="view" id="v-haladas">
   <div class="head" style="grid-template-columns:minmax(0,1fr)"><div><h1>Haladás</h1><p>Témakörönként látod, mennyire megy, és mit érdemes gyakorolni.</p></div></div>
   <div id="prog"></div>
@@ -1098,6 +1115,7 @@ body.reviewing main{padding-bottom:200px}
 </main>
 <div class="toast" id="toast"></div>
 <div class="rev" id="rev" hidden></div>
+<button class="backgl" id="backgl" hidden>← Vissza a fogalomtárhoz</button>
 
 <script>
 {
@@ -1519,7 +1537,7 @@ function pick(items,bag,n){
 }
 
 /* ---------- menü és nézetek ---------- */
-const VIEWS=['jegyzet','jatekok','haladas'];
+const VIEWS=['jegyzet','jatekok','fogalmak','haladas'];
 const openMenu=o=>{document.body.classList.toggle('open',o);$('#burger').setAttribute('aria-expanded',o)};
 $('#burger').addEventListener('click',()=>openMenu(true));
 $('#closeMenu').addEventListener('click',()=>openMenu(false));
@@ -1532,6 +1550,8 @@ function route(){
   document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));
   if(v!=='jegyzet'&&REV.on)revClose(false);
   if(v==='haladas')renderProgress();
+  if(v==='fogalmak')renderGloss();
+  if(v!=='jegyzet')$('#backgl').hidden=true;
   if(v==='jatekok'&&$('#stage').hidden)renderHub();
   window.scrollTo(0,0);
 }
@@ -2203,6 +2223,203 @@ function startPhase(){
   gameDone('phase');$('#fb').innerHTML=`<div class="feedback ${good===12?'ok':'no'}"><b>${good}/12 helyes mező.</b> ${good===12?'Hibátlan!':'A pirosaknál odaírtam a helyes választ.'}</div>`;
   $('#pchk').textContent='Újra';$('#pchk').onclick=startPhase};
 }
+
+/* ---------- Fogalomtár ---------- */
+// [fogalom, rövid meghatározás, szakasz-id, keresendő szöveg a jegyzetben (ha más, mint a fogalom)]
+const GLOSS=[
+['Atommag','Az atom pozitív töltésű központi része, protonok és neutronok alkotják.','s-felepites','atommag'],
+['Elektronfelhő','Az atommagot körülvevő, elektronokból álló, negatív töltésű rész.','s-felepites','elektronfelhő'],
+['Atomtörzs','Atommag + belső, lezárt elektronhéjak.','s-felepites'],
+['Vegyértékhéj','A legkülső elektronhéj.','s-felepites'],
+['Proton','p⁺; relatív töltése +1, relatív tömege 1; az atommagban van.','s-felepites','proton'],
+['Neutron','n⁰; relatív töltése 0, relatív tömege 1; az atommagban van.','s-felepites','neutron'],
+['Elektron','e⁻; relatív töltése −1, relatív tömege 1/1840; az elektronfelhőben van.','s-felepites','elektronfelhő ('],
+['Semleges atom','A protonok száma megegyezik az elektronok számával.','s-felepites','semleges'],
+['Démokritosz atomképe','Az atomok oszthatatlan, szemmel nem látható, gömbszerű részecskék.','s-modellek','oszthatatlan, szemmel'],
+['Négy őselem (Arisztotelész)','Víz, tűz, föld, levegő.','s-modellek','őselem'],
+['Dalton atomelmélete','Különböző méretű, oszthatatlan atomok; kölcsönhatás köztük; az atom súlyát mérte.','s-modellek','különböző méretű'],
+['Mazsolás puding modell','Thomson modellje: szétkenődött pozitív alapban vannak az elektronok.','s-modellek','Mazsolás puding'],
+['Szórási kísérlet','Rutherford: α-részecskékkel bombázott aranyfólia, szcintillációs ernyő.','s-modellek','Szórási kísérlet'],
+['Bolygómodell','Az elektronok a pozitív atommag körül keringenek, mint bolygók a Nap körül.','s-modellek','Bolygómodell'],
+['Bohr-modell','Az elektron állandó energiájú, meghatározott sugarú pályákon kering.','s-bohr','E = állandó'],
+['Kvantum','Energiacsomag.','s-bohr','Kvantum'],
+['Kvantált energia','Csak meghatározott értéket vehet fel: pontosan a két héj közti különbséget.','s-bohr','Kvantált'],
+['Foton','Fényrészecske; visszaugráskor az elektron fotonként adja le az energiát.','s-bohr','fotonként'],
+['Gerjesztett állapot','Az elektron nagyobb energiájú héjon van.','s-bohr','Gerjesztett'],
+['Alapállapot','Az elektron a lehető legkisebb energiájú héjon van.','s-bohr','Alapállapot'],
+['Részecske-hullám kettős természet','de Broglie: az elektron részecske és hullám is.','s-kvantum','kettős természet'],
+['Tartózkodási valószínűség','Az elektronnak nincs pontos helye, csak tartózkodási valószínűsége.','s-kvantum','tartózkodási valószínűsége'],
+['Atompálya','Az a térrész, ahol az elektron 90% valószínűséggel megtalálható.','s-kvantum','Atompálya:'],
+['s-pálya','Gömb alakú, 1 cella, max. 2 e⁻.','s-palyak','s-pálya'],
+['p-pálya','Piskóta alakú, 3 cella, max. 6 e⁻.','s-palyak','p-pálya'],
+['d-pálya','Lóhere alakú, 5 cella, max. 10 e⁻.','s-palyak','d-pálya'],
+['f-pálya','Összetett alakú, 7 cella, max. 14 e⁻.','s-palyak','f-pálya'],
+['Spin','Az elektron „forgásiránya”: ↑ (+) vagy ↓ (−).','s-palyak','spin'],
+['Cellás ábrázolás','Egy cella = egy atompálya, benne max. 2 ellentétes spinű elektron.','s-palyak','Egy cellában'],
+['Kvantumszámok','Az elektron helyének meghatározására szolgálnak.','s-kszamok','helyének meghatározására'],
+['Főkvantumszám (n)','Az elektron magtól való távolsága; értékei 1–7.','s-kszamok','Főkvantumszám'],
+['Mellékkvantumszám (l)','Az atompálya alakja: s 0, p 1, d 2, f 3.','s-kszamok','Mellékkvantumszám'],
+['Mágneses kvantumszám (m)','Az atompálya állása a külső mágneses térhez képest: −l … +l.','s-kszamok','Mágneses kvantumszám'],
+['Spinkvantumszám (mₛ)','Az elektron állása a külső mágneses térhez képest: +½ vagy −½.','s-kszamok','Spinkvantumszám'],
+['Héj','Az azonos főkvantumszámú elektronok összessége (K, L, M, N).','s-iras','Héj:'],
+['Alhéj','Egy héjon belül az azonos mellékkvantumszámú elektronok.','s-iras','Alhéj:'],
+['Energiaminimum elve','Az elektronok a lehető legkisebb energiájú atompályát foglalják el.','s-szabalyok','Energiaminimum'],
+['Pályaenergia','A felszabaduló energia, ha az e⁻ a végtelenből az atompályára kerül, 1 mol atomra; Eₚ [kJ/mol].','s-szabalyok','Pályaenergia:'],
+['Betöltési sorrend','1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p …','s-szabalyok','Betöltési sorrend'],
+['Hund-szabály','Az elektronok igyekeznek párosítatlanul elhelyezkedni („busz-szabály”).','s-szabalyok','Hund-szabály'],
+['Pauli-elv','Egy atompályán max. 2 elektron lehet, ellentétes spinnel.','s-szabalyok','Pauli-elv'],
+['Anyag','Sok részecskéből álló halmaz.','s2-anyag','Anyag:'],
+['Elem','Azonos p⁺ számú atomok halmaza.','s2-anyag','elemek'],
+['Keverék','Különböző p⁺ számú atomok halmaza fizikai kölcsönhatással (pl. levegő).','s2-anyag','keverékek'],
+['Vegyület','Különböző p⁺ számú atomok halmaza kémiai kötéssel (pl. FeS).','s2-anyag','vegyületek'],
+['Érzékszervi (organoleptikus) tulajdonság','Szín, szag, halmazállapot, íz.','s2-tulaj','érzékszervi'],
+['Mérhető (műszeres) tulajdonság','Olvadáspont, forráspont, sűrűség, törésmutató stb.','s2-tulaj','mérhető'],
+['Fizikai változás','Olyan változás, ami során nem keletkezik új anyag.','s2-tulaj','Fizikai változás:'],
+['Kémiai változás','Új anyag keletkezik: a régi kötések felszakadnak, újak alakulnak ki.','s2-tulaj','Kémiai változás:'],
+['Reakciókészség','Kémiai tulajdonság.','s2-tulaj','reakciókészség'],
+['Olvadás','Szilárd → folyadék; endoterm.','s2-tulaj','#phase'],
+['Fagyás','Folyadék → szilárd; exoterm.','s2-tulaj','#phase'],
+['Forrás','A folyadék belsejéből történő párolgás, t = Fₚ.','s2-tulaj','Forrás'],
+['Párolgás','A folyadék felszínéről, Oₚ < t < Fₚ.','s2-tulaj','Párolgás'],
+['Lecsapódás','Légnemű → folyadék; exoterm.','s2-tulaj','#phase'],
+['Szublimáció','Szilárd → légnemű (I₂, kámfor, mentol); endoterm.','s2-tulaj','#phase'],
+['Deszublimáció','Légnemű → szilárd, a szublimáció fordítottja.','s2-tulaj','#phase'],
+['Exoterm változás','Hőleadással jár; −ΔH, a környezet melegszik.','s2-ho','Exoterm'],
+['Endoterm változás','Hőfelvétellel jár; +ΔH.','s2-ho','Endoterm'],
+['Szilárd halmazállapot','Helyhez kötött rezgő mozgás, önálló alak és térfogat, nem összenyomható.','s2-halmaz','helyhez kötött'],
+['Folyadék halmazállapot','Gördülő mozgás, nincs önálló alak, van önálló térfogat.','s2-halmaz','gördülő'],
+['Légnemű halmazállapot','Rendezetlen mozgás, nincs önálló alak és térfogat, összenyomható.','s2-halmaz','rendezetlen'],
+['Gáz','Standard állapotban légnemű anyag.','s2-gaz','gázok'],
+['Gőz','Standard állapotban szilárd/folyékony anyag, amely halmazállapot-változással lett légnemű.','s2-gaz','gőzök'],
+['Atomos gázok','A nemesgázok.','s2-gaz','atomos gázok'],
+['Elemmolekulás gázok','H₂, O₂, N₂, Cl₂, F₂, O₃.','s2-gaz','elemmolekulás'],
+['Standard állapot','t = 25 °C, p = 0,101 MPa.','s2-gaz','Standard állapot'],
+['Állapotjelzők','Térfogat, hőmérséklet, nyomás, anyagmennyiség / részecskeszám.','s2-gaz','Állapotjelzők'],
+['Termodinamikai hőmérséklet','Kelvinben mérjük; T = t + 273.','s2-gaz','termodinamikai'],
+['Nyomás','p = F / A; mértékegysége Pa (N/m²).','s2-gaz','Nyomás:'],
+['Légköri nyomás','0,101 MPa = 101 kPa.','s2-gaz','légköri'],
+['Avogadro törvénye','Azonos V, T, p mellett a gázok azonos számú részecskét tartalmaznak.','s2-torv','Avogadro'],
+['Moláris térfogat','1 mol anyag térfogata, Vₘ = V / n [dm³/mol].','s2-torv','Moláris térfogat'],
+['Normál állapot','0 °C, 0,101 MPa; Vₘ = 22,41 dm³/mol.','s2-torv','normál'],
+['Szobahőmérsékletű állapot','20 °C, 0,101 MPa; Vₘ = 24,0 dm³/mol.','s2-torv','szobahőm'],
+['Levegő átlagos moláris tömege','78% N₂, 21% O₂, 1% Ar → ≈ 29 g/mol.','s2-torv','A levegő átlagos moláris tömege'],
+['Ideális gázok állapotegyenlete','pV = nRT.','s2-torv','Ideális gázok'],
+['Gázállandó','R = 8,314 J/(mol·K).','s2-torv','gázállandó'],
+['Abszolút sűrűség','ρ = m / V [g/cm³].','s2-torv','abszolút'],
+['Relatív sűrűség','ρᵣ = Mₓ / Mᵧ, mértékegység nélküli.','s2-torv','relatív:'],
+['Kristályos anyag','Kristályrács, szabályos rendezettség, éles olvadáspont.','s2-szilard','kristályos anyagok'],
+['Amorf anyag','Alaktalan: nincs kristályrács, lágyulási hőmérséklete van (pl. üveg).','s2-szilard','amorf anyagok'],
+['Elemi cella','A kristályrács legkisebb ismétlődő egysége.','s2-szilard','elemi cella'],
+['Atomrács','Rácspontokban atomok, kovalens kötés; magas Oₚ, kemény.','s2-szilard','Atomrács'],
+['Allotróp módosulatok','Egy elem különböző szerkezetű, tulajdonságú változatai.','s2-szilard','Allotróp'],
+['Gyémánt','Minden C 4 kovalens kötést létesít; kemény, szigetelő, színtelen.','s2-szilard','C – gyémánt'],
+['Grafit','Réteges atomrács; 3 kovalens kötés, delokalizált e⁻; puha, elsőfajú vezető.','s2-szilard','C – grafit'],
+['Delokalizált elektron','Nem kötődik egy atomhoz sem, szabadon mozog (grafit, fémek).','s2-szilard','delokalizálódik'],
+['Diszperziós kötés','Gyenge másodrendű kötés, pl. a grafit síklapjai között.','s2-szilard','diszperziós'],
+['Félvezető','Alapból nem vezet, hő hatására gerjeszthető (szilícium).','s2-szilard','félvezető'],
+['Vörösfoszfor (P∞)','A foszfor atomrácsos módosulata.','s2-szilard','P vörös'],
+['Szilícium-dioxid (SiO₂)','Atomrácsos vegyület, pl. homok.','s2-szilard','SiO₂'],
+['Ionrács','Rácspontokban ionok, ionos kötés; magas Oₚ, kemény; olvadéka, oldata vezet.','s2-ion','rácspontokban'],
+['Másodfajú vezető','Ionokkal vezeti az áramot (ionvegyületek oldata, olvadéka).','s2-ion','másodfajú'],
+['Molekularács','Rácspontokban molekulák, másodrendű kötések; alacsony Oₚ, puha.','s2-molek','rácspontokban'],
+['Másodrendű kötés','Gyenge kötés molekulák között.','s2-molek','másodrendű'],
+['Fehérfoszfor (P₄)','4 atomos foszformolekulákból álló molekularácsos módosulat.','s2-molek','P₄ (fehérfoszfor)'],
+['Fémrács','Rácspontokban fém atomtörzsek, fémes kötés, delokalizált e⁻.','s2-fem','fém atomtörzs'],
+['Fémes kötés','Erőssége a mag töltésétől és a delokalizált e⁻ számától függ.','s2-fem','fémes kötés erőssége'],
+['Elsőfajú vezető','Elektronokkal vezeti az áramot (fémek, grafit).','s2-fem','elsőfajú'],
+['Koordinációs szám','A szomszédos fématomok száma.','s2-fem','koordinációs szám'],
+['Tércentrált kockarács','Koordinációs szám 8; legkevésbé megmunkálható; alkálifémek, vas.','s2-fem','tércentrált'],
+['Lapcentrált kockarács','Koordinációs szám 12; legjobban megmunkálható; Cu, Ag, Au, Al.','s2-fem','lapcentrált'],
+['Hexagonális rács','Koordinációs szám 12; pl. Mg, Zn.','s2-fem','hexagonális'],
+['Oldat','Az oldószer és az oldott anyag keveréke.','s2-oldat','oldat:'],
+['Oldószer','Az a komponens, amelyből több van.','s2-oldat','oldószer:'],
+['Oldott anyag','Az a komponens, amelyből kevesebb van.','s2-oldat','oldott anyag:'],
+['Komponens','Összetevő, alkotó.','s2-oldat','komponens:'],
+['Elegy','Ha nem eldönthető, melyik az oldószer.','s2-oldat','elegy:'],
+['Az oldódás általános szabálya','Hasonló a hasonlóban oldódik (polaritás).','s2-oldat','hasonló a hasonlóban'],
+['Fázis','Az anyag azon része, amelyen belül összes tulajdonsága megegyezik.','s2-oldat','Fázis:'],
+['Homogén oldat','Legalább 2 komponens, 1 fázis, nincs makroszkopikus határfelület.','s2-oldat','Homogén (egynemű)'],
+['Heterogén oldat','Legalább 2 komponens, 2 fázis, van makroszkopikus határfelület.','s2-oldat','Heterogén (különnemű)'],
+['Hidratáció','Olyan oldódás, amely során víz az oldószer.','s2-hidr','Hidratáció:'],
+['Hidrátburok','Az ionokat ellentétes pólusukkal körülvevő vízmolekulák.','s2-hidr','hidrátburok'],
+['Diffúzió','Az anyag áramlása a töményebb hely felől a hígabb felé.','s2-hidr','diffúzió'],
+['aq (jelölés)','A hidratált részecske jele.','s2-hidr','aq:'],
+['Szolvatáció','Olyan oldódás, amely során nem víz az oldószer.','s2-hidr','Szolvatáció:'],
+['Szolvátburok','A nem vizes oldószer molekuláiból álló burok.','s2-hidr','szolvátburok'],
+['Exoterm oldódás','Hőleadással jár: −ΔₒH, az oldat melegszik.','s2-oldasho','Exoterm oldódás'],
+['Endoterm oldódás','Hőfelvétellel jár: +ΔₒH, az oldat hűl.','s2-oldasho','Endoterm oldódás'],
+['Entalpia (H)','A ΔH jelölésben szereplő mennyiség.','s2-oldasho','entalpia'],
+['Oldáshő','1 mol anyagból végtelen híg oldat készítésekor felszabaduló vagy elnyelődő hő, ±ΔₒH [kJ/mol].','s2-oldasho','Oldáshő:'],
+['Végtelen híg oldat','Újabb oldószer hozzáadására már nincs további hőváltozás.','s2-oldasho','végtelen híg oldat:'],
+['Rácsenergia','1 mol szilárd anyag részecskéire bontásához szükséges energia, +E [kJ/mol].','s2-oldasho','Rácsenergia:'],
+['Hidratációs energia','1 mol szabad részecske hidratálódásakor felszabaduló energia, −E [kJ/mol].','s2-oldasho','Hidratációs energia:'],
+['Energiadiagram','Az oldódás energiaváltozásait ábrázolja (NaOH, KNO₃).','s2-oldasho','Energiadiagramok'],
+['Telítetlen oldat','Az adott hőfokon még képes további anyagot feloldani.','s2-oldhat','Telítetlen oldat:'],
+['Telített oldat','Az adott hőfokon már nem képes több anyagot feloldani.','s2-oldhat','Telített oldat:'],
+['Oldhatóság (S)','x g oldott anyag / 100 g oldószer, adott hőmérsékleten; a telített oldat adata.','s2-oldhat','S = x g'],
+['Dinamikus egyensúly','Folyamatos oldódás és kiválás ugyanannyi; nincs látható változás.','s2-oldhat','dinamikus egyensúly'],
+['Túltelített oldat','Több anyagot old, mint az oldhatósága alapján várnánk; nem stabil.','s2-oldhat','Túltelített'],
+['Kristályosodás','Két lépése: gócképződés, kristálynövekedés.','s2-oldhat','kristályosodás 2 lépése'],
+['Tömegszázalék (w%)','m(oldott anyag) / m(oldat) · 100.','s2-tomeny','Tömegszázalék'],
+['Térfogatszázalék (φ%)','V(oldott anyag) / V(oldat) · 100; a térfogatokat ne add össze.','s2-tomeny','Térfogatszázalék'],
+['Anyagmennyiség-százalék (x%)','n(oldott anyag) / n(oldat) · 100.','s2-tomeny','Anyagmennyiség-százalék'],
+['Tömegkoncentráció (cₘ)','m(oldott anyag) / V(oldat) [g/dm³].','s2-tomeny','Tömegkoncentráció'],
+['Anyagmennyiség-koncentráció (cₙ)','n(oldott anyag) / V(oldat) [mol/dm³].','s2-tomeny','Anyagmennyiség-koncentráció'],
+['Keverési egyenlet','m₁w₁ + m₂w₂ = m₃w₃.','s2-tomeny','Keverési egyenlet'],
+['Valódi (homogén) oldat','Részecskeméret < 1 nm; átlátszó, nem ülepszik.','s2-homhet','Homogén (valódi)'],
+['Kolloid','Részecskeméret 1–1000 nm; szórja a fényt, opálos, nem ülepszik.','s2-homhet','Kolloid'],
+['Durva diszperz rendszer','Részecskeméret > 1000 nm; átlátszatlan, ülepszik.','s2-homhet','Durva diszperz'],
+['Diszpergált részecske','Az eloszlatott részecske.','s2-homhet','Diszpergált'],
+['Tyndall-jelenség','A kolloid részecskék szórják a fényt → opálos.','s2-homhet','Tyndall'],
+['Derítés','Kolloid részecskék eltávolítása: derítőszer → flokkuláció → szedimentáció.','s2-homhet','Derítés'],
+['Derítőszer','Az opálosságot okozó kolloid részecskék pelyhesítésére adjuk.','s2-homhet','derítőszert'],
+['Flokkuláció','Pelyhesedés (ellentétes töltések, adszorpció).','s2-homhet','Flokkuláció'],
+['Szedimentáció','Ülepedés.','s2-homhet','Szedimentáció'],
+['Felülúszó','A tisztított fázis az üledék fölött.','s2-homhet','felülúszó'],
+['Szediment','Üledék.','s2-homhet','szediment = üledék'],
+['Dekantálás','Felkeverés nélküli leöntés.','s2-homhet','dekantálás'],
+['Szűrés','A felülúszó és a szediment elválasztásának egyik módja.','s2-homhet','szűrés'],
+['Fejtés','A felülúszó és a szediment elválasztásának egyik módja.','s2-homhet','fejtés'],
+['Makromolekulás kolloid','Kolloid méretű molekulák oldata (fehérje, keményítő).','s2-kolloid','Makromolekulás'],
+['Asszociációs kolloid','Amfipatikus molekulákból (pl. szappan) álló kolloid.','s2-kolloid','Asszociációs'],
+['Amfipatikus molekula','Hidrofób (apoláris) lánc + hidrofil (poláris) fej.','s2-kolloid','amfipatikus'],
+['Hidrofil','Vízkedvelő, poláris.','s2-kolloid','amfipatikus'],
+['Hidrofób','Víztaszító, apoláris.','s2-kolloid','amfipatikus'],
+['Micella','Gömb alakú, kolloid méretű molekulaasszociátum.','s2-kolloid','Micella:'],
+['Aeroszol','Gáz közegben eloszlatott folyadék vagy szilárd anyag.','s2-kolloid','aeroszol'],
+['Lioszol','Folyadékban eloszlatott gáz kolloid rendszere (tejszínhab).','s2-kolloid','lioszol'],
+['Emulzió','Folyadékban eloszlatott folyadék.','s2-kolloid','emulzió'],
+['Szol','Folyadékban eloszlatott szilárd anyag kolloid rendszere.','s2-kolloid','K: szol'],
+['Szuszpenzió','Folyadékban eloszlatott szilárd anyag durva diszperz rendszere.','s2-kolloid','szuszpenzió'],
+['Gél','Szilárd közegben eloszlatott folyadék kolloid rendszere; térhálós, rugalmas.','s2-kolloid','gél'],
+['Szilárd hab','Szilárd közegben eloszlatott gáz (szigetelőhab).','s2-kolloid','szilárd hab'],
+['Zárvány','Szilárdban eloszlatott szilárd anyag durva diszperz rendszere.','s2-kolloid','zárványok'],
+['Szol–gél átalakulás','Hűtéssel szolból gél, melegítéssel vissza (húsleves ⇄ kocsonya).','s2-szolgel','szol'],
+['Adszorpció','Felületi megkötődés; kolloidoknál a nagy fajlagos felület miatt jellemző.','s2-szolgel','Adszorpció']
+];
+const GL_CH=id=>id.startsWith('s2-')?2:1;
+let GLF={q:'',ch:'all'};
+function renderGloss(){
+ const nq=norm(GLF.q.trim());
+ const items=GLOSS.map(g=>({t:g[0],d:g[1],s:g[2],f:g[3]||g[0],ch:GL_CH(g[2])})).filter(g=>(GLF.ch==='all'||g.ch===GLF.ch)&&(!nq||norm(g.t+' '+g.d).includes(nq))).sort((a,b)=>a.t.localeCompare(b.t,'hu'));
+ const groups={};items.forEach(g=>{const L=g.t.replace(/^[^\p{L}]+/u,'')[0].toUpperCase();(groups[L]=groups[L]||[]).push(g)});
+ const letters=Object.keys(groups).sort((a,b)=>a.localeCompare(b,'hu'));
+ $('#glossList').innerHTML=items.length?`<div class="az">${letters.map(L=>`<a href="#gl-${encodeURIComponent(L)}" data-az="${L}">${L}</a>`).join('')}</div>`+letters.map(L=>`<h3 class="glh" id="gl-${encodeURIComponent(L)}">${L}</h3><div class="glgrid">${groups[L].map(g=>`<button class="glc" data-s="${g.s}" data-f="${esc(g.f)}"><b>${esc(g.t)}</b><span>${esc(g.d)}</span><small>${g.ch}. fejezet · ${esc(document.getElementById(g.s)?.dataset.t||'')} →</small></button>`).join('')}</div>`).join(''):'<p class="note">Nincs ilyen fogalom.</p>';
+ $('#glossCount').textContent=`${items.length} fogalom`;
+}
+let GLY=0;
+function jumpTo(sec,find){GLY=window.scrollY;
+ const s=document.getElementById(sec);if(!s)return;const byId=find.startsWith('#')?document.getElementById(find.slice(1)):null;setCh(GL_CH(sec));location.hash='jegyzet';
+ setTimeout(()=>{const nf=norm(find);const cand=[...s.querySelectorAll('h2,h3,li,p,td,th,b,figcaption,span.mark,.leaf>b,.node')].filter(e=>norm(e.textContent).includes(nf));
+  const el=byId||cand.find(c=>!cand.some(o=>o!==c&&c.contains(o)))||s;
+  window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-Math.max(140,innerHeight*0.3)});
+  el.classList.add('flashsec');setTimeout(()=>el.classList.remove('flashsec'),2200);$('#backgl').hidden=false},160);
+}
+$('#backgl').onclick=()=>{$('#backgl').hidden=true;location.hash='fogalmak';setTimeout(()=>window.scrollTo(0,GLY),120)};
+$('#glossSearch').addEventListener('input',e=>{GLF.q=e.target.value;renderGloss()});
+$('#glossCh').addEventListener('click',e=>{const b=e.target.closest('[data-gc]');if(!b)return;GLF.ch=b.dataset.gc==='all'?'all':+b.dataset.gc;document.querySelectorAll('#glossCh button').forEach(x=>x.classList.toggle('on',x===b));renderGloss()});
+$('#glossList').addEventListener('click',e=>{const a=e.target.closest('[data-az]');if(a){e.preventDefault();const t=document.getElementById('gl-'+encodeURIComponent(a.dataset.az));window.scrollTo({top:t.getBoundingClientRect().top+scrollY-130});return}
+ const b=e.target.closest('.glc');if(b)jumpTo(b.dataset.s,b.dataset.f)});
 
 /* ---------- haladás ---------- */
 function mastery(t){const items=[...Q.filter(q=>q[1]===t).map(q=>S.q[q[0]]),...CARDS.filter(c=>c[1]===t).map(c=>S.c[c[0]]),...D.filter(d=>d[1]===t).map(d=>S.d[d[0]])];return Math.round(items.reduce((a,it)=>a+Math.min(it?it.b:0,3)/3,0)/items.length*100)}
