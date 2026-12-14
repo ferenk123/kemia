@@ -59,6 +59,14 @@ main{max-width:1040px;margin:0 auto;padding:0 max(16px,4vw) 64px}
 .sec{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px clamp(14px,2.5vw,22px);margin:10px 0}
 .sec.hide{display:none}
 .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pen);color:#fff;font:800 16px Archivo,sans-serif;margin-right:8px;vertical-align:4px}
+.eq{font:600 clamp(16px,4.4vw,20px)/1.5 Inter,sans-serif;margin:8px 0}
+.eqb{display:inline-block;margin:6px 0}.eqb .eq{margin:0}
+.eqlab{display:flex;gap:14px;font-size:14px;color:var(--pen);font-weight:600}.eqlab span{flex:1;border-top:2px solid var(--pen);padding-top:2px;text-align:center}
+.oxeq{font:600 clamp(16px,4.4vw,20px)/1.5 Inter,sans-serif;white-space:nowrap;padding-top:20px;margin:4px 0 10px}
+.ox{position:relative;display:inline-block}.ox i{position:absolute;top:-18px;left:2px;font-style:normal;font-size:13px;color:var(--red);font-weight:700}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.15}.frac i{font-style:normal}.frac i:first-child{border-bottom:1.5px solid currentColor}
+table.hesst{width:auto;max-width:100%}table.hesst td{padding:4px 3px;text-align:center;font-size:15px;white-space:nowrap;vertical-align:bottom}table.hesst td.op{padding:4px 1px;color:var(--soft)}table.hesst caption{caption-side:bottom;text-align:left;font-size:12px;color:var(--soft);padding-top:2px}table.hesst tr+tr td{font-weight:700;color:var(--pen)}@media(max-width:420px){table.hesst td{font-size:13.5px;padding:3px 2px}.box{padding:12px 12px}}
+table.eqt{border:0;margin:6px 0}table.eqt td{border:0;padding:0 4px;text-align:center;white-space:nowrap;font:600 clamp(16px,4.4vw,20px)/1.4 Inter,sans-serif}table.eqt tr+tr td{font:600 13px/1.3 Inter,sans-serif;color:var(--pen);padding-top:2px}table.eqt tr+tr td:not(:empty){border-top:2px solid var(--pen)}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
 .fig svg{width:100%;height:auto;display:block;max-height:210px}
 svg text{font:600 14px Inter,sans-serif;fill:var(--ink)}
@@ -360,7 +368,7 @@ body.reviewing main{padding-bottom:200px}
 <main>
 <!-- ============ JEGYZET ============ -->
 <section class="view" id="v-jegyzet">
-  <div class="chsw" id="chsw"><button data-ch="1">1. fejezet</button><button data-ch="2">2. fejezet</button></div>
+  <div class="chsw" id="chsw"><button data-ch="1">1. fejezet</button><button data-ch="2">2. fejezet</button><button data-ch="3">3. fejezet</button></div>
   <div class="tools"><input class="search" id="search" type="search" placeholder="Keresés a fejezetben" aria-label="Keresés a jegyzetben"></div>
   <div class="toc" id="toc"></div>
   <p class="note" id="noHit" hidden>Nincs találat erre a szóra.</p>
@@ -1091,6 +1099,217 @@ body.reviewing main{padding-bottom:200px}
   </article>
 </div>
 
+<div class="chapter" id="ch3" data-ch="3">
+  <div class="head">
+    <h1>3. fejezet: Kémiai reakciók, termokémia</h1>
+    <p class="note">A füzet 8 oldala. A szaggatott kék keretben gyakorló feladatok vannak.</p>
+  </div>
+  <div id="errs3"></div>
+
+  <article class="sec" id="s3-reakcio" data-t="Kémiai reakciók">
+    <h2><span class="num">1</span>Kémiai reakciók</h2>
+    <ul class="pen">
+      <li>Új anyag keletkezik → a régi kötések felbomlanak, és újak alakulnak ki.</li>
+      <li><b>A reakció feltétele:</b> a reaktánsok <span class="mark">rugalmatlan ütközése</span>
+        <ul><li>↳ feltétele: <b>megfelelő E-val</b></li><li>↳ <b>megfelelő szögben</b></li></ul></li>
+      <li><b>Reaktánsok:</b> kiindulási anyagok.</li>
+    </ul>
+  </article>
+
+  <article class="sec" id="s3-egyenlet" data-t="Reakcióegyenletek">
+    <h2><span class="num">2</span>Reakcióegyenletek</h2>
+    <h3>1. Sztöchiometriai egyenlet</h3>
+    <div class="scroll"><table class="eqt"><tr><td>2 A + B</td><td>⟶</td><td>C + D</td></tr><tr><td>reaktáns(ok)</td><td></td><td>termék(ek)</td></tr></table></div>
+    <p>ν<sub>A</sub> (mól) = 2 mol, &nbsp; ν<sub>B</sub> = 1 mol</p>
+    <h3>2. Termokémiai egyenlet</h3>
+    <p class="eq">2 A(sz) + B(f) ⟶ C(g) + D(f) &nbsp;| −Δ<sub>r</sub>H</p>
+    <div class="scroll"><table style="max-width:600px">
+      <thead><tr><th>1. halmazállapot</th><th>2. nyíl</th><th>3. reakcióhő</th></tr></thead>
+      <tbody>
+      <tr><td><b>sz / s</b>: szilárd</td><td><b>⟶</b> egyirányú</td><td rowspan="3"><b>Δ<sub>r</sub>H</b>: reakcióhő</td></tr>
+      <tr><td><b>f / l</b>: folyadék</td><td rowspan="2"><b>⇌</b> egyensúlyi</td></tr>
+      <tr><td><b>g</b>: légnemű</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+
+  <article class="sec" id="s3-eges" data-t="Égés">
+    <h2><span class="num">3</span>Égés</h2>
+    <p><span class="mark"><b>Égés:</b> oxigénnel való egyesülés.</span></p>
+    <p><b>Feltételei:</b></p>
+    <ul class="pen"><li>éghető anyag</li><li>égést tápláló közeg (ált. O₂)</li><li>gyulladási hőmérséklet</li></ul>
+    <h3>1. Gyorsaság alapján</h3>
+    <div class="duo" style="align-items:start">
+      <div class="leaf"><b>lassú égés</b><p>nincs tapasztalható fényjelenség</p><p class="note">pl. fa korhadása, vas rozsdásodása</p></div>
+      <div class="leaf"><b>gyors égés</b><p>tapasztalható fényjelenség</p><p class="note">pl. fa égése stb.</p></div>
+    </div>
+    <h3>2. Tökéletesség alapján</h3>
+    <div class="duo" style="align-items:start">
+      <div class="leaf"><b>tökéletes égés</b><p>nem marad vissza éghető anyag</p><p>↳ levegőfeleslegben történő égés</p></div>
+      <div class="leaf"><b>tökéletlen égés</b><p>marad vissza éghető anyag</p><p>↳ levegőhiányban történő égés</p></div>
+    </div>
+    <h3>Égési egyenletek</h3>
+    <div class="eqs">
+      <p class="eq">CH₄ + 2 O₂ ⟶ CO₂ + 2 H₂O</p>
+      <p class="eq">C<sub>n</sub>H<sub>2n+2</sub> + <span class="frac"><i>3n+1</i><i>2</i></span> O₂ ⟶ n CO₂ + (n+1) H₂O</p>
+      <p class="note" style="margin:0 0 8px 0">O-atomok jobb oldalon: 2n + n + 1 = 3n + 1</p>
+      <p class="eq">CH₃OH + 1,5 O₂ ⟶ CO₂ + 2 H₂O</p>
+      <p class="eq">C₆H₁₂O₆ + 6 O₂ ⟶ 6 CO₂ + 6 H₂O</p>
+    </div>
+  </article>
+
+  <article class="sec" id="s3-csop" data-t="Reakciók csoportosítása">
+    <h2><span class="num">4</span>Reakciók csoportosítása</h2>
+    <h3>1. Részecskeszám-változás alapján</h3>
+    <ul class="pen"><li><b>egyesülés</b></li><li><b>bomlás</b></li></ul>
+    <h3>2. Részecskeátmenet alapján</h3>
+    <ul class="pen"><li><b>redoxireakciók</b> (e⁻-átmenet)</li><li><b>sav–bázis reakciók</b> (H⁺-átmenet)</li></ul>
+    <p class="note">Mindkettőt külön témakörben írtam le, ahogy a füzetben is részletesen szerepelnek.</p>
+  </article>
+
+  <article class="sec" id="s3-redox" data-t="Redoxireakciók">
+    <h2><span class="num">5</span>Redoxireakciók</h2>
+    <p><span class="mark"><b>Redoxireakció:</b> e⁻-átmenettel járó reakció.</span></p>
+    <p><b>2 lépés:</b></p>
+    <ul class="pen">
+      <li><b>redukció:</b> e⁻-felvétel &nbsp;<span class="note">(LEO és GER)</span></li>
+      <li><b>oxidáció:</b> e⁻-leadás</li>
+      <li><b>oxidálószer:</b> az a részecske, amelyik redukálódik</li>
+      <li><b>redukálószer:</b> az a részecske, amelyik oxidálódik</li>
+    </ul>
+    <h3>Cink réz(II)-szulfát-oldatban</h3>
+    <div class="fig wide"><svg viewBox="0 0 470 250" role="img" aria-label="Cink réz-szulfát-oldatban, redoxireakció"><g id="zncu"></g></svg></div>
+    <p><b>ionegyenlet:</b></p>
+    <div class="scroll"><div class="oxeq">
+      <span class="ox"><i>+2</i>Cu²⁺(aq)</span> + <span class="ox"><i>0</i>Zn(sz)</span> ⟶ <span class="ox"><i>0</i>Cu(sz)</span> + <span class="ox"><i>+2</i>Zn²⁺(aq)</span>
+    </div></div>
+    <div class="duo" style="align-items:start">
+      <div class="leaf"><b>Cu²⁺</b><p>↑ redukálódik, <b>oxidálószer</b></p><p class="note">kék oldat</p></div>
+      <div class="leaf"><b>Zn</b><p>↑ oxidálódik, <b>redukálószer</b></p><p class="note">2 e⁻ megy át a Zn-ről a Cu²⁺-ra; a Zn felülete: szürke → vörös</p></div>
+    </div>
+    <p class="note">A végén az oldat színtelen, és vörös kupac (réz) van az alján.</p>
+    <p><b>nem ionegyenlet:</b> CuSO₄ + Zn ⟶ ZnSO₄ + Cu</p>
+  </article>
+
+  <article class="sec" id="s3-savbazis" data-t="Sav–bázis reakciók">
+    <h2><span class="num">6</span>Sav–bázis reakciók</h2>
+    <p><span class="mark"><b>Sav–bázis reakció / protolitikus folyamat:</b> H⁺-ion (proton) átmenettel járó reakció.</span></p>
+    <div class="duo" style="align-items:start">
+      <ul class="pen"><li><b>sav:</b> aki adja</li><li><b>bázis:</b> aki fogadja</li></ul>
+      <p class="big" style="font-size:26px;text-align:center">SAV ⟶ H⁺ ⟶ bázis</p>
+    </div>
+    <div class="duo">
+      <div>
+        <div class="scroll"><table class="eqt"><tr><td>HCl</td><td>+</td><td>NH₃</td><td>⟶</td><td>NH₄Cl</td></tr><tr><td>SAV</td><td></td><td>BÁZIS</td><td></td><td></td></tr></table></div>
+        <p class="note">A H⁺ a HCl-ről az NH₃-ra kerül.</p>
+      </div>
+      <div class="fig"><svg viewBox="0 0 260 170" role="img" aria-label="Protonátmenet a HCl-ről az ammóniára"><g id="proton"></g></svg></div>
+    </div>
+    <p class="eq">NH₃ + H₂O ⇌ NH₄OH</p>
+    <p class="eq">HCl + NH₄OH ⇌ H₂O + NH₄Cl</p>
+    <p class="note">A HCl H-ja és az NH₄OH OH-ja (bekarikázva a füzetben) adja a vizet.</p>
+  </article>
+
+  <article class="sec" id="s3-termek" data-t="Termék minősége szerint">
+    <h2><span class="num">7</span>3. Termék minősége alapján</h2>
+    <h3>Gázképződéssel járó reakció</h3>
+    <ul class="pen"><li>↳ legalább 1 gáz a termékek között</li><li>↳ pl. vízbontás, égés</li></ul>
+    <p class="eq">Zn + 2 HCl ⟶ ZnCl₂ + H₂(g)</p>
+    <h3>Csapadékképződéssel járó reakció</h3>
+    <ul class="pen"><li>↳ a termékek között legalább 1 csapadék</li>
+      <li><span class="mark"><b>Csapadék:</b> adott oldószerben nagyon rosszul oldódó szilárd anyag.</span></li></ul>
+    <p>↳ <b>ionegyenlettel:</b></p><p class="eq">Ag⁺ + Cl⁻ ⟶ <u>AgCl</u> <span class="note" style="font-weight:500">(aláhúzott anyag: csapadék)</span></p>
+    <p>↳ <b>nem ionegyenlettel:</b></p><p class="eq">AgNO₃ + NaCl ⟶ <u>AgCl</u> + NaNO₃</p>
+    <h3>Komplexképződéssel járó reakció</h3>
+    <p class="eq">Cu(OH)₂ + 4 NH₃ ⇌ [Cu(NH₃)₄](OH)₂</p>
+    <div class="duo" style="align-items:start">
+      <ul class="pen"><li><b>Cu(OH)₂</b> (a Cu): e⁻-akceptor</li><li><b>NH₃</b>: e⁻-donor</li></ul>
+      <ul class="pen"><li><b>[tetraamin-réz(II)]-hidroxid</b></li><li>mélykék színű</li><li>vízoldható</li></ul>
+    </div>
+    <div class="fig"><svg viewBox="0 0 330 220" role="img" aria-label="Tetraamin-réz(II)-ion szerkezete"><g id="cuam"></g></svg></div>
+  </article>
+
+  <article class="sec" id="s3-fazisho" data-t="Fázis, hőváltozás szerint">
+    <h2><span class="num">8</span>4–5. Fázis és hőváltozás alapján</h2>
+    <h3>4. Reakciók fázisa alapján</h3>
+    <ul class="pen"><li><b>homogén</b> / <b>heterogén</b> fázisú reakciók</li></ul>
+    <h3>5. Hőváltozás alapján</h3>
+    <div class="duo" style="align-items:start">
+      <div class="leaf"><b>exoterm reakció</b><p>hőfelszabadulással járó reakció</p><p>jele: <b>−Δ<sub>r</sub>H</b></p></div>
+      <div class="leaf"><b>endoterm reakció</b><p>hőfelvétellel járó reakció</p><p>jele: <b>+Δ<sub>r</sub>H</b></p></div>
+    </div>
+  </article>
+
+  <article class="sec" id="s3-reakciho" data-t="Termokémia: reakcióhő">
+    <h2><span class="num">9</span>Termokémia: reakcióhő</h2>
+    <p><span class="mark"><b>Reakcióhő:</b> az a hő, ami felszabadul vagy elnyelődik, ha az egyenletben feltüntetett minőségű és mennyiségű anyagok átalakulnak.</span></p>
+    <p class="eq">H₂ + ½ O₂ ⟶ H₂O &nbsp;| −Δ<sub>r</sub>H</p>
+    <p class="eq"><span data-err="e10" data-n="1" data-a="H₂ + 2 O₂ ⟶ 2 H₂O" data-b="2 H₂ + O₂ ⟶ 2 H₂O"></span> &nbsp;| −2 Δ<sub>r</sub>H</p>
+    <p>↳ jele: <b>−Δ<sub>r</sub>H / −Q<sub>r</sub></b></p>
+  </article>
+
+  <article class="sec" id="s3-aktiv" data-t="Aktivált komplex, E-diagram">
+    <h2><span class="num">10</span>Aktivált komplex elmélet</h2>
+    <div class="scroll"><table class="eqt"><tr><td>A–B + C</td><td>⟶</td><td>[A···B···C]</td><td>⟶</td><td>A + B–C</td></tr><tr><td>reaktánsok</td><td></td><td>aktivált komplex</td><td></td><td>termékek</td></tr></table></div>
+    <p>↳ az aktivált komplex: <b>nem stabil, nagy energiájú állapot</b>, amiben a régi kötések lazulnak és az új kötések erősödnek.</p>
+    <p><span class="mark"><b>E<sub>a</sub>: aktiválási energia:</b> az az E, ami ahhoz szükséges, hogy 1 mol reaktánsból aktivált komplex keletkezzen.</span></p>
+    <div class="duo">
+      <div><h3>Exoterm reakció E-diagramja</h3><div class="fig"><svg viewBox="0 0 340 250" role="img" aria-label="Exoterm reakció energiadiagramja"><g id="exo3"></g></svg></div></div>
+      <div><h3>Endoterm reakció E-diagramja</h3><div class="fig"><svg viewBox="0 0 340 250" role="img" aria-label="Endoterm reakció energiadiagramja"><g id="endo3"></g></svg></div></div>
+    </div>
+    <p class="note">1. a reaktánsok E-je, 2. az aktivált komplex E-szintje, 3. a termékek E-je.</p>
+  </article>
+
+  <article class="sec" id="s3-hess" data-t="Hess-tétel, képződéshő">
+    <h2><span class="num">11</span>Hess-tétel (termodinamika I. főtétele)</h2>
+    <p><span class="mark">A reakcióhőt csak a termékek és a reaktánsok E-szintje határozza meg.</span></p>
+    <p><span class="mark"><b>Képződéshő:</b> annak a folyamatnak a reakcióhője, amely során 1 mol vegyület standard állapotú, stabilis elemeiből képződik.</span></p>
+    <p>↳ jele: <b>±Δ<sub>k</sub>H</b> (kJ/mol)</p>
+    <p class="eq">H₂(g) + ½ O₂(g) ⟶ H₂O(g) &nbsp;| −Δ<sub>r</sub>H = −Δ<sub>k</sub>H<sub>H₂O</sub></p>
+    <ul class="pen"><li>az elemek képződéshője <b>0 kJ/mol</b></li>
+      <li>A Hess-tétel értelmében a Δ<sub>r</sub>H a Δ<sub>k</sub>H-k ismeretében meghatározható:</li></ul>
+    <p class="box" style="border-color:var(--pen);font-size:19px"><b>Δ<sub>r</sub>H = (Σ ν·Δ<sub>k</sub>H)<sub>termékek</sub> − (Σ ν·Δ<sub>k</sub>H)<sub>reaktánsok</sub></b></p>
+    <div class="box task"><span class="tag">🏋️ Gyakorló feladat ①</span>
+      <div class="scroll"><table class="hesst"><caption>Δ<sub>k</sub>H (kJ/mol) az anyagok alatt</caption><tbody><tr><td>CH₄(g)</td><td class="op">+</td><td>2 O₂(g)</td><td class="op">⟶</td><td>CO₂(g)</td><td class="op">+</td><td>2 H₂O(g)</td></tr><tr><td>−74,9</td><td></td><td>0</td><td></td><td>−393,5</td><td></td><td>−241,8</td></tr></tbody></table></div>
+      <p>Δ<sub>r</sub>H = (−393,5) + 2·(−241,8) − (−74,9) = <b>−802,2 kJ/mol</b></p>
+    </div>
+  </article>
+
+  <article class="sec" id="s3-feladat" data-t="Számolási feladatok">
+    <h2><span class="num">12</span>Számolási feladatok (reakcióhő)</h2>
+    <div class="box task"><span class="tag">🏋️ Gyakorló feladat ②</span>
+      <p>V = 4 m³ = 4000 dm³ CH₄, standard állapot</p>
+      <p>V<sub>m</sub> = 24,5 dm³/mol &nbsp;&nbsp; Δ<sub>k</sub>H = −74,9</p>
+      <p>n = 4000 / 24,5 = <b>163,27 mol</b></p>
+      <p><span data-err="e11" data-n="2" data-a="Δ<sub>k</sub>H = 163,27 · (−74,9)" data-b="Q = n · Δ<sub>r</sub>H = 163,27 · (−802,2)"></span> = −130 975,194 kJ = <b>−131 MJ</b></p>
+    </div>
+    <div class="box task"><span class="tag">🏋️ Gyakorló feladat ③</span>
+      <div class="scroll"><table class="hesst"><caption>Δ<sub>k</sub>H (kJ/mol) az anyagok alatt</caption><tbody><tr><td>C₆H₁₂O₆(sz)</td><td class="op">⟶</td><td>2 C₂H₅OH(f)</td><td class="op">+</td><td>2 CO₂(g)</td></tr><tr><td>−1271</td><td></td><td>−277,8</td><td></td><td>−393,5</td></tr></tbody></table></div>
+      <p><b>a)</b> Δ<sub>r</sub>H = 2·(−393,5) + 2·(−277,8) − (−1271) = <b>−71,6 kJ/mol</b></p>
+      <p><b>b)</b> m = 640 g glükóz, &nbsp;M = 6·12 + 12 + 6·16 = 180 g/mol</p>
+      <p>n = m / M = 640 / 180 = 3,56 mol</p>
+      <p>Δ<sub>r</sub>H = 3,56 · (−71,6) = <b>−254,896 kJ</b></p>
+    </div>
+    <div class="box task"><span class="tag">🏋️ Gyakorló feladat ④</span>
+      <div class="duo" style="align-items:start">
+        <div><p><b>CH₄ + O₂</b></p><p>V = 24,5 dm³</p><p>Δ<sub>r</sub>H = <b>−802,2 kJ/mol</b></p></div>
+        <div><p><b>50% C₃H₈ + 50% C₄H₁₀</b> (V/V) + O₂</p></div>
+      </div>
+      <div class="scroll"><table class="hesst"><caption>Δ<sub>k</sub>H (kJ/mol) az anyagok alatt</caption><tbody><tr><td>C₃H₈(g)</td><td class="op">+</td><td>5 O₂(g)</td><td class="op">⟶</td><td>3 CO₂(g)</td><td class="op">+</td><td>4 H₂O(g)</td></tr><tr><td>−104</td><td></td><td>0</td><td></td><td>−393,5</td><td></td><td>−241,8</td></tr></tbody></table></div>
+      <p>Δ<sub>r</sub>H<sub>1</sub> = 3·(−393,5) + 4·(−241,8) − (−104) = <b>−2043,7 kJ/mol</b></p>
+      <div class="scroll"><table class="hesst"><caption>Δ<sub>k</sub>H (kJ/mol) az anyagok alatt</caption><tbody><tr><td>C₄H₁₀(g)</td><td class="op">+</td><td>6,5 O₂(g)</td><td class="op">⟶</td><td>4 CO₂(g)</td><td class="op">+</td><td>5 H₂O(g)</td></tr><tr><td>−124</td><td></td><td>0</td><td></td><td>−393,5</td><td></td><td>−241,8</td></tr></tbody></table></div>
+      <p>Δ<sub>r</sub>H<sub>2</sub> = 4·(−393,5) + 5·(−241,8) − (−124) = <b>−2659 kJ/mol</b></p>
+      <p>Δ<sub>r</sub>H = 0,5·Δ<sub>r</sub>H<sub>1</sub> + 0,5·Δ<sub>r</sub>H<sub>2</sub> = <b>−2351,35 kJ</b></p>
+    </div>
+  </article>
+
+  <article class="sec" id="s3-kotes" data-t="Reakcióhő kötési energiából">
+    <h2><span class="num">13</span>Reakcióhő meghatározása kötési energiából</h2>
+    <div class="scroll"><table class="hesst"><caption>E<sub>kötés</sub> (kJ/mol) az anyagok alatt</caption><tbody><tr><td>N₂</td><td class="op">+</td><td>3 H₂</td><td class="op">⇌</td><td>2 NH₃</td></tr><tr><td>945</td><td></td><td>436</td><td></td><td>388</td></tr></tbody></table></div>
+    <p>Δ<sub>r</sub>H = 945 + 3·436 − 2·3·388 = <b>−75 kJ/mol</b></p>
+  </article>
+</div>
+
 
 
 </section>
@@ -1108,7 +1327,7 @@ body.reviewing main{padding-bottom:200px}
 <section class="view" id="v-fogalmak">
   <div class="head"><h1>Fogalomtár</h1><p class="note">Minden fogalom külön, betűrendben vagy a jegyzet sorrendjében. Koppints egyre, és a jegyzetben odaugrik, ahol szerepel.</p></div>
   <div class="tools"><input class="search" id="glossSearch" type="search" placeholder="Keresés, pl. hidratáció" aria-label="Keresés a fogalmak között"></div>
-  <div class="chsw" id="glossCh" style="padding-top:4px"><button data-gc="all" class="on">Mindkét fejezet</button><button data-gc="1">1. fejezet</button><button data-gc="2">2. fejezet</button><span class="note" id="glossCount" style="align-self:center"></span></div>
+  <div class="chsw" id="glossCh" style="padding-top:4px"><button data-gc="all" class="on">Összes</button><button data-gc="1">1. fejezet</button><button data-gc="2">2. fejezet</button><button data-gc="3">3. fejezet</button><span class="note" id="glossCount" style="align-self:center"></span></div>
   <div class="chsw" id="glossSort" style="padding-top:4px"><span class="note" style="align-self:center">Sorrend:</span><button data-gs="abc" class="on">A–Z betűrend</button><button data-gs="note">Jegyzet szerint</button></div>
   <div id="glossList"></div>
 </section>
@@ -1566,8 +1785,212 @@ const PAIRS={
 'Héjak':[['K','n = 1'],['L','n = 2'],['M','n = 3'],['N','n = 4'],['M-héj','9 atompálya'],['L-héj','2 alhéj'],['N-héj','4 alhéj']]
 };
 const PAIRTOPIC={'Tudósok és modellek':'modellek','Pályák':'palyak','Kvantumszámok':'kszamok','Héjak':'szerkezet'};
-const TOPIC_CH={};Object.keys(TOPICS).forEach(t=>TOPIC_CH[t]=1);Object.keys(TOPICS2).forEach(t=>TOPIC_CH[t]=2);Object.assign(TOPICS,TOPICS2);
+const TOPICS3={reakcio:'Reakciók, reakcióegyenletek',eges:'Égés',redox:'Redoxireakciók',savbazis:'Sav–bázis reakciók',rtipus:'Reakciótípusok (termék, fázis, hő)',termo:'Reakcióhő, aktiválási energia',hess:'Hess-tétel, képződéshő'};
+const Q3=[
+['q301','reakcio',1,'Mi történik a kötésekkel kémiai reakció során?',['A régi kötések felbomlanak, és újak alakulnak ki','Csak új kötések alakulnak ki, a régiek megmaradnak','Csak a halmazállapot változik','A kötések változatlanok maradnak'],'Új anyag keletkezik → a régi kötések felbomlanak, újak alakulnak ki.'],
+['q302','reakcio',2,'Mi kell ahhoz, hogy két részecske ütközése reakcióhoz vezessen?',['Megfelelő energia és megfelelő szög','Csak nagy sebesség','Elég, ha összeütköznek','Mindig katalizátor'],'A reakció feltétele a rugalmatlan ütközés: megfelelő E-val, megfelelő szögben.'],
+['q303','reakcio',1,'Mit jelent a reaktáns?',['kiindulási anyag','keletkező anyag','oldószer','katalizátor'],'Reaktánsok: kiindulási anyagok.'],
+['q304','reakcio',1,'Mit jelöl a ⇌ nyíl?',['egyensúlyi reakciót','egyirányú reakciót','csapadékképződést','gázfejlődést'],'⟶ egyirányú, ⇌ egyensúlyi.'],
+['q305','reakcio',1,'Mit jelent a (g) jelölés a termokémiai egyenletben?',['légnemű','gyors','folyadék','szilárd'],'sz/s: szilárd, f/l: folyadék, g: légnemű.'],
+['q306','reakcio',2,'A 2 A + B ⟶ C + D egyenletben mennyi ν(A)?',['2 mol','1 mol','3 mol','0,5 mol'],'ν(A) = 2 mol, ν(B) = 1 mol.'],
+['q307','reakcio',2,'Mit tüntet fel a termokémiai egyenlet a sztöchiometriai egyenleten felül?',['a halmazállapotokat és a reakcióhőt','csak a reakció sebességét','csak a katalizátort','az aktiválási energiát'],'Pl. 2 A(sz) + B(f) ⟶ C(g) + D(f) | −ΔᵣH'],
+['q308','eges',1,'Mi az égés?',['Oxigénnel való egyesülés','Hidrogénnel való egyesülés','Bomlás hő hatására','Oldódás vízben'],'Égés: oxigénnel való egyesülés.'],
+['q309','eges',1,'Melyik NEM az égés feltétele?',['katalizátor','éghető anyag','égést tápláló közeg (ált. O₂)','gyulladási hőmérséklet'],'Feltételek: éghető anyag, égést tápláló közeg, gyulladási hőmérséklet.'],
+['q310','eges',1,'Melyik lassú égés (a füzet példája)?',['vas rozsdásodása','fa égése','gyertya égése','benzin égése'],'Lassú égés: nincs tapasztalható fényjelenség (fa korhadása, vas rozsdásodása).'],
+['q311','eges',2,'Mikor tökéletlen az égés?',['levegőhiányban, éghető anyag marad vissza','levegőfeleslegben','ha nincs fényjelenség','ha nagyon gyors'],'Tökéletlen égés: marad vissza éghető anyag → levegőhiányban.'],
+['q312','eges',2,'Hány mol O₂ kell 1 mol propán (C₃H₈) tökéletes égéséhez?',['5','3,5','6,5','4'],'(3n + 1)/2 = (3·3 + 1)/2 = 5'],
+['q313','eges',3,'Hány mol O₂ kell 1 mol bután (C₄H₁₀) tökéletes égéséhez?',['6,5','5','13','8'],'(3·4 + 1)/2 = 6,5'],
+['q314','eges',2,'Mennyi O₂ kell 1 mol metanol (CH₃OH) elégetéséhez?',['1,5 mol','2 mol','1 mol','3 mol'],'CH₃OH + 1,5 O₂ ⟶ CO₂ + 2 H₂O'],
+['q315','eges',2,'Mi keletkezik a glükóz (C₆H₁₂O₆) tökéletes égésekor?',['6 CO₂ + 6 H₂O','6 CO + 6 H₂O','6 C + 6 H₂O','2 C₂H₅OH + 2 CO₂'],'C₆H₁₂O₆ + 6 O₂ ⟶ 6 CO₂ + 6 H₂O'],
+['q316','redox',1,'Mi a redukció?',['e⁻-felvétel','e⁻-leadás','H⁺-leadás','H⁺-felvétel'],'Redukció: e⁻-felvétel; oxidáció: e⁻-leadás.'],
+['q317','redox',1,'Mi az oxidáció?',['e⁻-leadás','e⁻-felvétel','H⁺-felvétel','H⁺-leadás'],'Oxidáció: e⁻-leadás.'],
+['q318','redox',2,'Mi az oxidálószer?',['az a részecske, amelyik redukálódik','az a részecske, amelyik oxidálódik','mindig az oxigén','az, amelyik protont ad le'],'Oxidálószer: az a részecske, amelyik redukálódik.'],
+['q319','redox',2,'A Cu²⁺ + Zn ⟶ Cu + Zn²⁺ reakcióban mi a redukálószer?',['Zn','Cu²⁺','Cu','Zn²⁺'],'A Zn oxidálódik (e⁻-t ad le), ezért ő a redukálószer.'],
+['q320','redox',2,'Hány elektron megy át a Cu²⁺ + Zn reakcióban?',['2','1','4','0'],'Zn (0) ⟶ Zn²⁺ (+2): 2 e⁻ kerül a Cu²⁺-ra.'],
+['q321','redox',2,'Milyen lesz a réz(II)-szulfát-oldat, ha elég cinket teszünk bele?',['színtelen, az alján vörös réz','mélykék','zöld','fehér csapadékos'],'A kék Cu²⁺ elfogy, az oldat színtelen lesz, vörös réz válik ki.'],
+['q322','redox',3,'Mi a cink oxidációs száma a fémben és a Zn²⁺-ionban?',['0 és +2','+2 és 0','+2 és +2','0 és −2'],'Elemi állapotban 0, a Zn²⁺-ban +2.'],
+['q323','savbazis',1,'Mi a sav–bázis reakció?',['H⁺ (proton) átmenettel járó reakció','e⁻-átmenettel járó reakció','csapadékképződés','égés'],'Sav–bázis reakció = protolitikus folyamat.'],
+['q324','savbazis',1,'A HCl + NH₃ ⟶ NH₄Cl reakcióban melyik a bázis?',['NH₃','HCl','NH₄Cl','Cl⁻'],'A bázis fogadja a H⁺-t: az NH₃.'],
+['q325','savbazis',2,'Mi a protolitikus folyamat másik neve?',['sav–bázis reakció','redoxireakció','komplexképzés','égés'],'Sav–bázis reakció / protolitikus folyamat.'],
+['q326','savbazis',2,'Mi keletkezik a HCl + NH₄OH reakcióban?',['H₂O + NH₄Cl','H₂ + NH₄Cl','Cl₂ + NH₃','NH₃ + HClO'],'HCl + NH₄OH ⇌ H₂O + NH₄Cl'],
+['q327','rtipus',1,'Mi a csapadék?',['adott oldószerben nagyon rosszul oldódó szilárd anyag','jól oldódó gáz','folyadékban oldott só','bármilyen szilárd anyag'],'Csapadék: adott oldószerben nagyon rosszul oldódó szilárd anyag.'],
+['q328','rtipus',1,'Mi keletkezik, ha AgNO₃- és NaCl-oldatot öntünk össze?',['AgCl csapadék','Cl₂ gáz','H₂ gáz','komplex'],'AgNO₃ + NaCl ⟶ AgCl + NaNO₃; ionegyenlet: Ag⁺ + Cl⁻ ⟶ AgCl'],
+['q329','rtipus',2,'Melyik gázképződéssel járó reakció?',['Zn + 2 HCl ⟶ ZnCl₂ + H₂','Ag⁺ + Cl⁻ ⟶ AgCl','HCl + NH₃ ⟶ NH₄Cl','Cu(OH)₂ + 4 NH₃ ⇌ [Cu(NH₃)₄](OH)₂'],'A H₂ gáz a termékek között van.'],
+['q330','rtipus',2,'Milyen a [Cu(NH₃)₄](OH)₂?',['mélykék, vízoldható','fehér csapadék','vörös fém','színtelen gáz'],'Tetraamin-réz(II)-hidroxid: mélykék színű, vízoldható.'],
+['q331','rtipus',3,'A Cu(OH)₂ + 4 NH₃ komplexképzésben melyik az e⁻-donor?',['NH₃','Cu(OH)₂','OH⁻','H₂O'],'Cu(OH)₂: e⁻-akceptor, NH₃: e⁻-donor.'],
+['q332','rtipus',1,'Mi az exoterm reakció jele?',['−ΔᵣH','+ΔᵣH','Eₐ','ΔₖH = 0'],'Exoterm: hőfelszabadulás, −ΔᵣH; endoterm: hőfelvétel, +ΔᵣH.'],
+['q333','rtipus',1,'Mi a bomlás ellentéte a részecskeszám-változás szerint?',['egyesülés','oxidáció','égés','redukció'],'Részecskeszám-változás alapján: egyesülés és bomlás.'],
+['q334','rtipus',2,'Mi a homogén fázisú reakció?',['a résztvevők egy fázisban vannak','a résztvevők különböző fázisokban vannak','mindig csapadék keletkezik','mindig gáz keletkezik'],'Homogén: egy fázis; heterogén: több, egymással érintkező fázis.'],
+['q335','termo',1,'Mi az aktivált komplex?',['nem stabil, nagy energiájú állapot','stabil végtermék','a katalizátor','kis energiájú kiindulási anyag'],'Benne a régi kötések lazulnak, az újak erősödnek.'],
+['q336','termo',2,'Mi az aktiválási energia?',['az az E, ami ahhoz kell, hogy 1 mol reaktánsból aktivált komplex keletkezzen','a reakcióhő ellentettje','a termékek energiája','a kötési energia'],'Eₐ: az aktivált komplex és a reaktánsok E-szintjének különbsége.'],
+['q337','termo',2,'Exoterm reakció E-diagramján hol van a termékek E-szintje?',['a reaktánsoké alatt','a reaktánsoké felett','az aktivált komplex felett','ugyanott, mint a reaktánsoké'],'Exoterm: a termékek energiája kisebb, a különbség felszabadul (−ΔᵣH).'],
+['q338','termo',2,'H₂ + ½ O₂ ⟶ H₂O reakcióhője −ΔᵣH. Mennyi a 2 H₂ + O₂ ⟶ 2 H₂O reakcióhője?',['−2ΔᵣH','−ΔᵣH','−½ΔᵣH','+2ΔᵣH'],'Kétszeres anyagmennyiség → kétszeres reakcióhő.'],
+['q339','termo',1,'Mi a reakcióhő?',['az a hő, ami felszabadul vagy elnyelődik, ha az egyenletben feltüntetett minőségű és mennyiségű anyagok átalakulnak','1 mol anyag olvadáshője','a reakció sebessége','az aktiválási energia'],'Jele: ΔᵣH (−Qᵣ).'],
+['q340','hess',1,'Mennyi a stabilis, standard állapotú elemek képződéshője?',['0 kJ/mol','1 kJ/mol','−1 kJ/mol','mindig pozitív'],'Az elemek képződéshője 0 kJ/mol.'],
+['q341','hess',2,'Mit mond ki a Hess-tétel?',['a reakcióhőt csak a termékek és a reaktánsok E-szintje határozza meg','a reakcióhő a reakcióúttól függ','minden reakció exoterm','az aktiválási energia állandó'],'Nem számít, milyen úton jutunk a kiindulási anyagokból a termékekig.'],
+['q342','hess',2,'Hogyan számoljuk a reakcióhőt képződéshőkből?',['ΣνΔₖH(termékek) − ΣνΔₖH(reaktánsok)','ΣνΔₖH(reaktánsok) − ΣνΔₖH(termékek)','ΣνΔₖH(termékek) + ΣνΔₖH(reaktánsok)','ΔₖH(termékek) · ΔₖH(reaktánsok)'],'ΔᵣH = (ΣνΔₖH)termékek − (ΣνΔₖH)reaktánsok'],
+['q343','hess',3,'CH₄ + 2 O₂ ⟶ CO₂ + 2 H₂O(g); ΔₖH: CH₄ −74,9; CO₂ −393,5; H₂O(g) −241,8 kJ/mol. ΔᵣH = ?',['−802,2 kJ/mol','−560,4 kJ/mol','−710,2 kJ/mol','+802,2 kJ/mol'],'(−393,5) + 2·(−241,8) − (−74,9) = −802,2'],
+['q344','hess',3,'N₂ + 3 H₂ ⇌ 2 NH₃; E(N≡N) = 945, E(H–H) = 436, E(N–H) = 388 kJ/mol. ΔᵣH = ?',['−75 kJ/mol','+75 kJ/mol','−1475 kJ/mol','+993 kJ/mol'],'945 + 3·436 − 2·3·388 = −75'],
+['q345','hess',2,'Mi a képződéshő?',['annak a folyamatnak a reakcióhője, amely során 1 mol vegyület standard állapotú, stabilis elemeiből képződik','1 mol anyag elégetésekor felszabaduló hő','1 mol anyag olvadáshője','a kötések felbontásához szükséges energia'],'Jele: ΔₖH (kJ/mol).'],
+['q346','hess',3,'Hány mol a 4 m³ standard állapotú CH₄? (Vₘ = 24,5 dm³/mol)',['163,27 mol','0,163 mol','98 mol','1632,7 mol'],'4000 dm³ / 24,5 dm³/mol = 163,27 mol'],
+['q347','hess',3,'C₆H₁₂O₆ ⟶ 2 C₂H₅OH + 2 CO₂; ΔₖH: glükóz −1271, etanol −277,8, CO₂ −393,5 kJ/mol. ΔᵣH = ?',['−71,6 kJ/mol','+71,6 kJ/mol','−599,7 kJ/mol','−1942,3 kJ/mol'],'2·(−393,5) + 2·(−277,8) − (−1271) = −71,6'],
+['q348','hess',3,'Mennyi hő szabadul fel 1 mol 50–50 V/V%-os propán–bután elegy elégetésekor (ΔᵣH₁ = −2043,7; ΔᵣH₂ = −2659 kJ/mol)?',['2351,35 kJ','4702,7 kJ','2043,7 kJ','615,3 kJ'],'0,5·(−2043,7) + 0,5·(−2659) = −2351,35 kJ']
+];
+const CARDS3=[
+['c301','reakcio','Reaktánsok','Kiindulási anyagok'],['c302','reakcio','A reakció feltétele','Rugalmatlan ütközés: megfelelő E-val, megfelelő szögben'],['c303','reakcio','Termokémiai egyenlet','Halmazállapotok + reakcióhő, pl. 2 A(sz) + B(f) ⟶ C(g) + D(f) | −ΔᵣH'],['c304','reakcio','⟶ és ⇌','egyirányú és egyensúlyi reakció'],
+['c305','eges','Égés','Oxigénnel való egyesülés'],['c306','eges','Az égés feltételei','Éghető anyag, égést tápláló közeg (ált. O₂), gyulladási hőmérséklet'],['c307','eges','Lassú és gyors égés','Lassú: nincs tapasztalható fényjelenség (rozsdásodás, korhadás); gyors: van (fa égése)'],['c308','eges','Tökéletes és tökéletlen égés','Tökéletes: nem marad éghető anyag, levegőfelesleg; tökéletlen: marad, levegőhiány'],['c309','eges','Alkánok égése','CₙH₂ₙ₊₂ + (3n+1)/2 O₂ ⟶ n CO₂ + (n+1) H₂O'],
+['c310','redox','Redoxireakció','e⁻-átmenettel járó reakció'],['c311','redox','Redukció és oxidáció','Redukció: e⁻-felvétel; oxidáció: e⁻-leadás'],['c312','redox','Oxidálószer','Az a részecske, amelyik redukálódik'],['c313','redox','Redukálószer','Az a részecske, amelyik oxidálódik'],['c314','redox','Zn réz(II)-szulfát-oldatban','Cu²⁺(aq) + Zn(sz) ⟶ Cu(sz) + Zn²⁺(aq); kék → színtelen, vörös kupac az alján'],
+['c315','savbazis','Sav–bázis reakció','H⁺-ion (proton) átmenettel járó reakció = protolitikus folyamat'],['c316','savbazis','Sav és bázis','Sav: aki a H⁺-t adja; bázis: aki fogadja'],
+['c317','rtipus','Csapadék','Adott oldószerben nagyon rosszul oldódó szilárd anyag'],['c318','rtipus','Ag⁺ + Cl⁻','⟶ AgCl (csapadék)'],['c319','rtipus','[Cu(NH₃)₄](OH)₂','tetraamin-réz(II)-hidroxid: mélykék, vízoldható'],['c320','rtipus','Exoterm és endoterm','Exoterm: hőfelszabadulás, −ΔᵣH; endoterm: hőfelvétel, +ΔᵣH'],
+['c321','termo','Reakcióhő','Az a hő, ami felszabadul vagy elnyelődik, ha az egyenletben feltüntetett minőségű és mennyiségű anyagok átalakulnak'],['c322','termo','Aktivált komplex','Nem stabil, nagy energiájú állapot: a régi kötések lazulnak, az újak erősödnek'],['c323','termo','Aktiválási energia (Eₐ)','Az az E, ami ahhoz kell, hogy 1 mol reaktánsból aktivált komplex keletkezzen'],
+['c324','hess','Hess-tétel','A reakcióhőt csak a termékek és a reaktánsok E-szintje határozza meg'],['c325','hess','Képződéshő (ΔₖH)','Annak a folyamatnak a reakcióhője, amely során 1 mol vegyület standard állapotú, stabilis elemeiből képződik'],['c326','hess','ΔᵣH képződéshőkből','(ΣνΔₖH)termékek − (ΣνΔₖH)reaktánsok'],['c327','hess','ΔᵣH kötési energiákból','Σ E(felbomló kötések) − Σ E(kialakuló kötések)']
+];
+const PAIRS3={
+'Reakciótípusok':[['redoxireakció','e⁻-átmenet'],['sav–bázis reakció','H⁺-átmenet'],['csapadékképződés','Ag⁺ + Cl⁻ ⟶ AgCl'],['gázképződés','Zn + 2 HCl ⟶ ZnCl₂ + H₂'],['komplexképződés','Cu(OH)₂ + 4 NH₃'],['exoterm','−ΔᵣH'],['endoterm','+ΔᵣH']],
+'Részecskeátmenet':[['oxidáció','e⁻-leadás'],['redukció','e⁻-felvétel'],['oxidálószer','amelyik redukálódik'],['redukálószer','amelyik oxidálódik'],['sav','H⁺-t ad'],['bázis','H⁺-t fogad']],
+'Termokémia jelei':[['ΔᵣH','reakcióhő'],['ΔₖH','képződéshő'],['Eₐ','aktiválási energia'],['[A···B···C]','aktivált komplex'],['(g)','légnemű'],['(f)','folyadék'],['(sz)','szilárd']]
+};
+const PAIRTOPIC3={'Reakciótípusok':'rtipus','Részecskeátmenet':'redox','Termokémia jelei':'termo'};
+const D3=[
+['h01','reakcio','Mi történik kémiai reakció során a kötésekkel?','Új anyag keletkezik: a régi kötések felbomlanak, és újak alakulnak ki.','régi|eredeti,meglévő,korábbi;kötés|kapcsolat;felbomlan|felszakad,megszűn,bomlan,szakad,felbont;újak,=új|=uj;kialakul|létrejön,keletkez,képződ,alakul','megmarad'],
+['h02','reakcio','Mi a reakció feltétele?','A reaktánsok rugalmatlan ütközése: megfelelő energiával és megfelelő szögben.','rugalmatlan|hatásos,hatékony,eredményes;ütközés|ütköz,ütköző;energi|=e;szög|irány,orientáció','rugalmas'],
+['h03','reakcio','Mik a reaktánsok?','A kiindulási anyagok.','kiindulási|kiinduló,kezdeti,eredeti,=kiindulo;anyag|vegyület,részecsk','termék,keletkez'],
+['h04','reakcio','Mik a termékek?','A reakcióban keletkező anyagok (az egyenlet jobb oldala).','keletkez|képződ,létrejö,=új,kapott;anyag|vegyület,részecsk','kiindulási,kiinduló,reaktáns'],
+['h05','reakcio','Mit mutat meg a sztöchiometriai egyenlet? (pl. 2 A + B ⟶ C + D)','A reaktánsok és termékek anyagmennyiség-arányát: ν(A) = 2 mol, ν(B) = 1 mol.','reaktáns|kiindulási;termék|keletkez;anyagmennyiség|mol,együttható,arány,=ν,mennyiség',''],
+['h06','reakcio','Mit tüntet fel a termokémiai egyenlet a sztöchiometriai egyenleten felül?','A halmazállapotokat (sz, f, g) és a reakcióhőt (ΔᵣH).','halmazállapot|állapot,=sz,=f,=g,szilárd,folyadék,légnemű;reakcióhő|=drh,=dh,=h,entalpia,hőváltozás,hő','!nonum'],
+['h07','reakcio','Mit jelöl a ⟶ nyíl?','Egyirányú reakciót.','egyirány|=egy;reakció|folyamat,=irány,irányú','egyensúly'],
+['h08','reakcio','Mit jelöl a ⇌ nyíl?','Egyensúlyi reakciót.','egyensúly|kétirány,megfordíthat,=oda-vissza;reakció|folyamat','egyirány'],
+['h09','eges','Mi az égés?','Oxigénnel való egyesülés.','oxigén|=o2,levegő;egyesül|reakció,reagál,kapcsolód,egyesítés,vegyül','hidrogén'],
+['h10','eges','Mik az égés feltételei?','Éghető anyag, égést tápláló közeg (ált. O₂) és a gyulladási hőmérséklet.','éghető|gyúlékony,tüzelő;tápláló|=o2,oxigén,levegő,közeg;gyulladási|gyulladás,lobbanás,gyulladáspont;hőmérséklet|hőfok,=t','katalizátor'],
+['h11','eges','Mi a lassú égés? Példa?','Nincs tapasztalható fényjelenség; pl. fa korhadása, vas rozsdásodása.','=nincs|=nem,nélkül,nélküli;fényjelenség|fény,láng,világít,izzás;korhad|rozsd,rozsdásod','!nonum'],
+['h12','eges','Mi a gyors égés? Példa?','Tapasztalható fényjelenség kíséri; pl. fa égése.','tapasztalható|=van,látható,észlelhető,megfigyelhető,=jár,kíséri;fényjelenség|fény,láng,világít,izzás;=fa|gyertya,papír,=tűz,benzin,=ég,égése','nincs,korhad,rozsd'],
+['h13','eges','Mi a tökéletes égés?','Nem marad vissza éghető anyag; levegőfeleslegben történő égés.','=nem|=nincs,semmi,teljesen;marad|visszamarad,megmarad,vissza;éghető;levegőfelesleg|felesleg,sok,=bőven','hiány'],
+['h14','eges','Mi a tökéletlen égés?','Marad vissza éghető anyag; levegőhiányban történő égés.','marad|visszamarad,megmarad,vissza;éghető;levegőhiány|hiány,kevés,=nincs','felesleg'],
+['h15','rtipus','Mi az egyesülés (részecskeszám-változás szerint)?','Több anyagból egy új anyag keletkezik (a részecskeszám csökken).','több|=két,2;=egy|=1,egyetlen,csökken;keletkez|képződ,létrejö,lesz,=új','bomlás,egyből'],
+['h16','rtipus','Mi a bomlás (részecskeszám-változás szerint)?','Egy anyagból több új anyag keletkezik (a részecskeszám nő).','=egy|=1,egyetlen;több|=két,2,=nő,növeksz;keletkez|képződ,létrejö,lesz,szétes,=új','egyesül'],
+['h17','redox','Mi a redoxireakció?','e⁻-átmenettel járó reakció.','elektron|=e,e-;átmenet|átad,átvitel,átkerül,vándorl,csere,átmen,leadás','proton,=h+'],
+['h18','redox','Mi a redukció?','e⁻-felvétel.','elektron|=e,e-;felvét|felvesz,felvesz,=fogad,kap,nyer,=felvétele','lead,adás'],
+['h19','redox','Mi az oxidáció?','e⁻-leadás.','elektron|=e,e-;lead|=ad,=adja,veszít,=adás,leadás','felvét,felvesz,fogad'],
+['h20','redox','Mi az oxidálószer?','Az a részecske, amelyik redukálódik.','redukálód|redukál,felvesz,felvét,=fogad','oxidálód'],
+['h21','redox','Mi a redukálószer?','Az a részecske, amelyik oxidálódik.','oxidálód|oxidál,lead,=ad,veszít','redukálód'],
+['h22','redox','Mi az ionegyenlet? (pl. Zn + CuSO₄)','Csak a ténylegesen átalakuló ionokat és részecskéket írja fel: Cu²⁺(aq) + Zn(sz) ⟶ Cu(sz) + Zn²⁺(aq).','=ion|ionok,ionokat,ionos,cu2+,zn2+;átalakul|reagál,részt,ténylegesen,változ,=csak','!nonum'],
+['h23','savbazis','Mi a sav–bázis reakció?','H⁺-ion (proton) átmenettel járó reakció; más néven protolitikus folyamat.','proton|=h+,=h,hidrogénion,h+-ion;átmenet|átad,átvitel,átkerül,vándorl,csere,átmen','elektron,=e-'],
+['h24','savbazis','Mi a sav (a sav–bázis reakcióban)?','Az, aki a H⁺-t (protont) adja.','proton|=h+,=h,hidrogénion;=ad|adja,lead,leadja,leadó,=adó','fogad,felvesz,felvét'],
+['h25','savbazis','Mi a bázis (a sav–bázis reakcióban)?','Az, aki a H⁺-t (protont) fogadja.','proton|=h+,=h,hidrogénion;fogad|felvesz,felvét,=kap,megköt','=ad,adja,lead'],
+['h26','savbazis','Mi a protolitikus folyamat?','Sav–bázis reakció: H⁺-ion (proton) átmenettel járó reakció.','sav|bázis,sav-bázis;proton|=h+,=h,hidrogénion;átmenet|átad,átvitel,átkerül,csere,átmen','elektron'],
+['h27','rtipus','Mi a gázképződéssel járó reakció? Példa?','A termékek között legalább 1 gáz van; pl. vízbontás, égés, Zn + 2 HCl ⟶ ZnCl₂ + H₂.','=gáz|gázt,légnemű,=h2,hidrogén;termék|keletkez,képződ;vízbont|égés,=zn,=hcl,elektrolízis','!nonum'],
+['h28','rtipus','Mi a csapadékképződéssel járó reakció?','A termékek között legalább 1 csapadék van.','csapadék|rosszul oldódó,kiválik,kicsap;termék|keletkez,képződ','!nonum'],
+['h29','rtipus','Mi a csapadék?','Adott oldószerben nagyon rosszul oldódó szilárd anyag.','oldószer|=víz,vízben,folyadék;rosszul|=nem,alig,nehezen,gyengén;oldód|=old,oldható;szilárd','jól'],
+['h30','rtipus','Mi a komplexképződéssel járó reakció? (példa a füzetből)','Pl. Cu(OH)₂ + 4 NH₃ ⇌ [Cu(NH₃)₄](OH)₂: komplex vegyület keletkezik.','komplex|tetraamin;=cu|réz,rézhidroxid,=oh;=nh3|ammónia,=4nh3','!nonum'],
+['h31','rtipus','A Cu(OH)₂ + 4 NH₃ komplexképzésben mi a Cu(OH)₂ szerepe?','e⁻-akceptor (a Cu fogadja az elektronokat).','akceptor|fogad,felvesz,=fogadja;elektron|=e,e-','donor'],
+['h32','rtipus','A Cu(OH)₂ + 4 NH₃ komplexképzésben mi az NH₃ szerepe?','e⁻-donor (az NH₃ adja az elektronokat).','donor|=ad,adja,lead;elektron|=e,e-','akceptor'],
+['h33','rtipus','Milyen a tetraamin-réz(II)-hidroxid?','[Cu(NH₃)₄](OH)₂: mélykék színű, vízoldható.','mélykék|kék,sötétkék;vízoldható|oldódik,oldható,=old','csapadék,fehér'],
+['h34','rtipus','Mi a homogén fázisú reakció?','Olyan reakció, amelyben a résztvevők egy fázisban vannak.','=egy|=1,azonos,ugyanabban,egyetlen;fázis|halmazállapot,közeg','különböző,több'],
+['h35','rtipus','Mi a heterogén fázisú reakció?','Olyan reakció, amelyben a résztvevők különböző, egymással érintkező fázisokban vannak.','különböző|több,eltérő;fázis|halmazállapot,közeg','=egy,azonos'],
+['h36','rtipus','Mi az exoterm reakció? Mi a jele?','Hőfelszabadulással járó reakció; jele −ΔᵣH.','hőfelszabadul|felszabadul,hőlead,lead,hőt ad,=ad,termel;=-drh|negatív,=-dh,=-,minusz,mínusz,=-h,=-dr','felvét,elnyel'],
+['h37','rtipus','Mi az endoterm reakció? Mi a jele?','Hőfelvétellel járó reakció; jele +ΔᵣH.','hőfelvét|felvét,felvesz,elnyel,hőelnyel,igényel;=+drh|pozitív,=+dh,=+,plusz,=+h,=+dr','felszabadul,lead'],
+['h38','termo','Mi a reakcióhő?','Az a hő, ami felszabadul vagy elnyelődik, ha az egyenletben feltüntetett minőségű és mennyiségű anyagok átalakulnak.','=hő|energia,=hőt,=hőmennyiség;felszabadul|lead,termel;elnyel|felvesz,felvét,elnyelőd;egyenlet;minőség|fajta,milyen,anyagi;mennyiség|=mol,anyagmennyiség,mennyi;átalakul|reagál,reakció,=végbe',''],
+['h39','termo','Mi az aktivált komplex?','Nem stabil, nagy energiájú állapot, amiben a régi kötések lazulnak és az új kötések erősödnek.','=nem|instabil,bizonytalan,labilis;stabil|instabil;=nagy|magas,legnagyobb,maximum;energi|=e;régi|eredeti;laz|gyengül,felbomló,bomlik;=új|=újak,uj;erősöd|kialakul,alakul,képződ','kis'],
+['h40','termo','Mit ír le az aktivált komplex elmélet?','A–B + C ⟶ [A···B···C] ⟶ A + B–C: a reaktánsokból az aktivált komplexen át keletkeznek a termékek.','reaktáns|kiindulási,=a-b;aktivált|komplex,átmeneti,[a…b…c],=[abc];termék|=b-c,keletkez','!nonum'],
+['h41','termo','Mi az aktiválási energia (Eₐ)?','Az az E, ami ahhoz szükséges, hogy 1 mol reaktánsból aktivált komplex keletkezzen.','energi|=e;szükség|kell,kellő,=minimális;=1|=egy;mol;reaktáns|kiindulási;aktivált|komplex,átmeneti;keletkez|képződ,létrejö,=jöjjön,alakul,legyen,=lesz','termék'],
+['h42','termo','Mit mutat az E-diagram 1., 2. és 3. pontja?','1. a reaktánsok E-je, 2. az aktivált komplex E-szintje, 3. a termékek E-je.','reaktáns|kiindulási;aktivált|komplex,csúcs;termék|keletkez','!nonum'],
+['h43','hess','Mit mond ki a Hess-tétel?','A reakcióhőt csak a termékek és a reaktánsok E-szintje határozza meg (a reakcióúttól nem függ).','reakcióhő|=drh,hő,=dh;termék|kezdeti,végállapot,vég;reaktáns|kiindulási,kezdeti,kezdő;energiaszint|szint,e-szint,energi,=e',''],
+['h44','hess','Mi a képződéshő (ΔₖH)?','Annak a folyamatnak a reakcióhője, amely során 1 mol vegyület standard állapotú, stabilis elemeiből képződik.','reakcióhő|=hő,energia,=drh;=1|=egy;mol;vegyület|anyag;standard;stabil|stabilis;elem|elemeiből;képződ|keletkez,létrejö,=előáll,előállít','!nonum'],
+['h45','hess','Mennyi az elemek képződéshője?','0 kJ/mol (stabilis, standard állapotú elemeké).','=0|=nulla,nulla,=zéró;kj|=kj/mol','!nonum'],
+['h46','hess','Hogyan számolható a reakcióhő képződéshőkből?','ΔᵣH = (ΣνΔₖH)termékek − (ΣνΔₖH)reaktánsok.','termék|keletkez,jobb;reaktáns|kiindulási,bal;különbség|=-,kivon,mínusz,minusz;képződéshő|=dkh,=dh,=dkh-k,képződési,σνdkh,σν','!nonum'],
+['h47','hess','Hogyan számolható a reakcióhő kötési energiákból?','ΔᵣH = Σ E(felbomló kötések) − Σ E(kialakuló kötések).','felbomló|felbomlik,felbont,felszakad,reaktáns,kiindulási,szétszak;kialakuló|kialakul,képződ,keletkez,termék,létrejö;különbség|=-,kivon,mínusz,minusz;kötés|kötési','!nonum']
+];
+const TFX3=[
+['reakcio','Kémiai reakcióban a régi kötések felbomlanak, és újak alakulnak ki.'],
+['reakcio','A reakció feltétele a reaktánsok {rugalmas|rugalmatlan} ütközése.'],
+['reakcio','A reakcióhoz az ütközésnek megfelelő energiával és megfelelő {sebességgel|szögben;irányban;szöggel} kell történnie.'],
+['reakcio','A reaktánsok a {keletkező|kiindulási;kiinduló} anyagok.'],
+['reakcio','A ⇌ jel {egyirányú|egyensúlyi} reakciót jelöl.'],
+['reakcio','A termokémiai egyenletben a (g) jelölés légnemű anyagot jelent.'],
+['eges','Az égés {hidrogénnel|oxigénnel;O2;O₂} való egyesülés.'],
+['eges','A vas rozsdásodása {gyors|lassú} égés.'],
+['eges','Lassú égésnél nincs tapasztalható fényjelenség.'],
+['eges','A tökéletes égés {levegőhiányban|levegőfeleslegben;oxigénfeleslegben} történik.'],
+['eges','Tökéletlen égés után marad vissza éghető anyag.'],
+['eges','1 mol propán (C₃H₈) tökéletes égéséhez {3,5|5} mol O₂ kell.'],
+['eges','A metanol égése: CH₃OH + {2|1,5;1.5} O₂ ⟶ CO₂ + 2 H₂O.'],
+['eges','Az égés egyik feltétele a {katalizátor|gyulladási hőmérséklet;gyulladási hőmérséklet elérése;gyulladási hő}.'],
+['redox','A redukció elektron{leadás|felvétel}.'],
+['redox','Az oxidálószer az a részecske, amelyik {oxidálódik|redukálódik}.'],
+['redox','A Cu²⁺ + Zn reakcióban a cink {oxidálószer|redukálószer}.'],
+['redox','A Cu²⁺ + Zn reakcióban 2 elektron megy át a cinkről a réz(II)-ionra.'],
+['redox','Ha cinket teszünk réz(II)-szulfát-oldatba, az oldat a végén {mélykék|színtelen} lesz.'],
+['savbazis','A sav–bázis reakcióban {elektronok|protonok;H+ ionok;H⁺-ionok;hidrogénionok} mennek át.'],
+['savbazis','A bázis az a részecske, amelyik {leadja|fogadja;felveszi} a protont.'],
+['savbazis','A HCl + NH₃ ⟶ NH₄Cl reakcióban az NH₃ a bázis.'],
+['rtipus','A csapadék az adott oldószerben nagyon {jól|rosszul} oldódó szilárd anyag.'],
+['rtipus','A Zn + 2 HCl reakció {csapadékképződéssel|gázképződéssel;gázfejlődéssel} jár.'],
+['rtipus','A tetraamin-réz(II)-hidroxid {világoskék|mélykék;sötétkék} színű.'],
+['rtipus','A Cu(OH)₂ + 4 NH₃ komplexképzésben az NH₃ az {e⁻-akceptor|e⁻-donor;donor;elektrondonor}.'],
+['rtipus','Az exoterm reakció hőfelszabadulással jár.'],
+['rtipus','Az endoterm reakció {hőfelszabadulással|hőfelvétellel;hőelnyeléssel} jár.'],
+['termo','Az aktivált komplex {stabil|nem stabil;instabil}, nagy energiájú állapot.'],
+['termo','Az aktiválási energia az az energia, ami ahhoz szükséges, hogy 1 mol reaktánsból aktivált komplex keletkezzen.'],
+['termo','Exoterm reakcióban a termékek energiája {nagyobb|kisebb}, mint a reaktánsoké.'],
+['termo','Ha H₂ + ½ O₂ ⟶ H₂O reakcióhője −ΔᵣH, akkor 2 H₂ + O₂ ⟶ 2 H₂O reakcióhője {ugyanannyi|kétszer akkora;kétszerese;kétszeres;−2ΔᵣH}.'],
+['hess','Az elemek képződéshője {1|0} kJ/mol.'],
+['hess','A Hess-tétel szerint a reakcióhőt csak a termékek és a reaktánsok energiaszintje határozza meg.'],
+['hess','Képződéshőkből: ΔᵣH = a termékek ΣνΔₖH-ja {plusz|mínusz;minusz;kivonva} a reaktánsok ΣνΔₖH-ja.'],
+['hess','A képződéshő 1 mol vegyület {oldott ionjaiból|elemeiből;stabilis elemeiből;standard állapotú elemeiből} való képződésének reakcióhője.'],
+['hess','A N₂ + 3 H₂ ⇌ 2 NH₃ reakció reakcióhője a kötési energiákból −75 kJ/mol.']
+];
+const GLOSS3=[
+['Kémiai reakció','Új anyag keletkezik: a régi kötések felbomlanak, és újak alakulnak ki.','s3-reakcio','Új anyag keletkezik'],
+['Rugalmatlan ütközés','A reakció feltétele: a reaktánsok ütközése megfelelő energiával és megfelelő szögben.','s3-reakcio','rugalmatlan ütközése'],
+['Reaktánsok','Kiindulási anyagok.','s3-reakcio','Reaktánsok:'],
+['Termékek','A reakcióban keletkező anyagok (az egyenlet jobb oldala).','s3-egyenlet','termék(ek)'],
+['Sztöchiometriai egyenlet','A reaktánsok és termékek anyagmennyiség-arányát mutatja, pl. 2 A + B ⟶ C + D (ν(A) = 2 mol, ν(B) = 1 mol).','s3-egyenlet','1. Sztöchiometriai egyenlet'],
+['Termokémiai egyenlet','A halmazállapotokat és a reakcióhőt is feltünteti: 2 A(sz) + B(f) ⟶ C(g) + D(f) | −ΔᵣH.','s3-egyenlet','2. Termokémiai egyenlet'],
+['Egyirányú reakció','Jele: ⟶','s3-egyenlet','egyirányú'],
+['Egyensúlyi reakció','Jele: ⇌','s3-egyenlet','egyensúlyi'],
+['Égés','Oxigénnel való egyesülés.','s3-eges','Égés: oxigénnel'],
+['Az égés feltételei','Éghető anyag, égést tápláló közeg (ált. O₂), gyulladási hőmérséklet.','s3-eges','Feltételei'],
+['Lassú égés','Nincs tapasztalható fényjelenség; pl. fa korhadása, vas rozsdásodása.','s3-eges','lassú égés'],
+['Gyors égés','Tapasztalható fényjelenség; pl. fa égése.','s3-eges','gyors égés'],
+['Tökéletes égés','Nem marad vissza éghető anyag; levegőfeleslegben történik.','s3-eges','tökéletes égés'],
+['Tökéletlen égés','Marad vissza éghető anyag; levegőhiányban történik.','s3-eges','tökéletlen égés'],
+['Egyesülés','Részecskeszám-változás szerinti reakciótípus: több anyagból egy keletkezik.','s3-csop','egyesülés'],
+['Bomlás','Részecskeszám-változás szerinti reakciótípus: egy anyagból több keletkezik.','s3-csop','bomlás'],
+['Redoxireakció','e⁻-átmenettel járó reakció.','s3-redox','Redoxireakció:'],
+['Redukció','e⁻-felvétel.','s3-redox','redukció:'],
+['Oxidáció','e⁻-leadás.','s3-redox','oxidáció:'],
+['Oxidálószer','Az a részecske, amelyik redukálódik.','s3-redox','oxidálószer:'],
+['Redukálószer','Az a részecske, amelyik oxidálódik.','s3-redox','redukálószer:'],
+['Ionegyenlet','Csak a ténylegesen átalakuló ionokat, részecskéket írja fel: Cu²⁺(aq) + Zn(sz) ⟶ Cu(sz) + Zn²⁺(aq).','s3-redox','ionegyenlet:'],
+['Sav–bázis reakció','H⁺-ion (proton) átmenettel járó reakció.','s3-savbazis','Sav–bázis reakció'],
+['Protolitikus folyamat','A sav–bázis reakció másik neve.','s3-savbazis','protolitikus folyamat'],
+['Sav','Aki a H⁺-t (protont) adja.','s3-savbazis','sav:'],
+['Bázis','Aki a H⁺-t (protont) fogadja.','s3-savbazis','bázis:'],
+['Gázképződéssel járó reakció','Legalább 1 gáz a termékek között; pl. vízbontás, égés, Zn + 2 HCl.','s3-termek','Gázképződéssel járó reakció'],
+['Csapadékképződéssel járó reakció','A termékek között legalább 1 csapadék, pl. Ag⁺ + Cl⁻ ⟶ AgCl.','s3-termek','Csapadékképződéssel járó reakció'],
+['Csapadék','Adott oldószerben nagyon rosszul oldódó szilárd anyag.','s3-termek','Csapadék:'],
+['Komplexképződéssel járó reakció','Pl. Cu(OH)₂ + 4 NH₃ ⇌ [Cu(NH₃)₄](OH)₂.','s3-termek','Komplexképződéssel járó reakció'],
+['Elektronakceptor (e⁻-akceptor)','A komplexképzésben az elektronokat fogadó részecske: a Cu(OH)₂ (a Cu).','s3-termek','e⁻-akceptor'],
+['Elektrondonor (e⁻-donor)','A komplexképzésben az elektronokat adó részecske: az NH₃.','s3-termek','e⁻-donor'],
+['Tetraamin-réz(II)-hidroxid','[Cu(NH₃)₄](OH)₂: mélykék színű, vízoldható.','s3-termek','tetraamin-réz'],
+['Homogén fázisú reakció','A résztvevők egy fázisban vannak.','s3-fazisho','homogén'],
+['Heterogén fázisú reakció','A résztvevők különböző, egymással érintkező fázisokban vannak.','s3-fazisho','heterogén'],
+['Exoterm reakció','Hőfelszabadulással járó reakció, jele −ΔᵣH.','s3-fazisho','exoterm reakció'],
+['Endoterm reakció','Hőfelvétellel járó reakció, jele +ΔᵣH.','s3-fazisho','endoterm reakció'],
+['Reakcióhő (ΔᵣH)','Az a hő, ami felszabadul vagy elnyelődik, ha az egyenletben feltüntetett minőségű és mennyiségű anyagok átalakulnak.','s3-reakciho','Reakcióhő:'],
+['Aktivált komplex elmélet','A–B + C ⟶ [A···B···C] ⟶ A + B–C','s3-aktiv','Aktivált komplex elmélet'],
+['Aktivált komplex','Nem stabil, nagy energiájú állapot, amiben a régi kötések lazulnak és az újak erősödnek.','s3-aktiv','nem stabil, nagy energiájú'],
+['Aktiválási energia (Eₐ)','Az az E, ami ahhoz szükséges, hogy 1 mol reaktánsból aktivált komplex keletkezzen.','s3-aktiv','aktiválási energia'],
+['Energiadiagram (E-diagram)','1. a reaktánsok E-je, 2. az aktivált komplex E-szintje, 3. a termékek E-je.','s3-aktiv','1. a reaktánsok E-je'],
+['Hess-tétel','A reakcióhőt csak a termékek és a reaktánsok E-szintje határozza meg.','s3-hess','csak a termékek és a reaktánsok'],
+['Képződéshő (ΔₖH)','Annak a folyamatnak a reakcióhője, amely során 1 mol vegyület standard állapotú, stabilis elemeiből képződik.','s3-hess','Képződéshő:'],
+['Az elemek képződéshője','0 kJ/mol.','s3-hess','0 kJ/mol'],
+['Reakcióhő képződéshőkből','ΔᵣH = (ΣνΔₖH)termékek − (ΣνΔₖH)reaktánsok.','s3-hess','termékek − (Σ'],
+['Reakcióhő kötési energiából','ΔᵣH = Σ E(felbomló kötések) − Σ E(kialakuló kötések), pl. N₂ + 3 H₂ ⇌ 2 NH₃: −75 kJ/mol.','s3-kotes','945 + 3·436']
+];
+const TOPIC_CH={};Object.keys(TOPICS).forEach(t=>TOPIC_CH[t]=1);Object.keys(TOPICS2).forEach(t=>TOPIC_CH[t]=2);Object.keys(TOPICS3).forEach(t=>TOPIC_CH[t]=3);Object.assign(TOPICS,TOPICS2,TOPICS3);
 Q.push(...Q2);CARDS.push(...CARDS2);D.push(...D2);Object.assign(PAIRS,PAIRS2);Object.assign(PAIRTOPIC,PAIRTOPIC2);
+Q.push(...Q3);CARDS.push(...CARDS3);D.push(...D3);Object.assign(PAIRS,PAIRS3);Object.assign(PAIRTOPIC,PAIRTOPIC3);
 let GCH='all';const inCh=t=>GCH==='all'||TOPIC_CH[t]===GCH;
 const TIMELINE=[['Démokritosz','oszthatatlan atomok','ókor'],['Arisztotelész','4 őselem','ókor'],['Dalton','modern atomelmélet','1803'],['Thomson','elektron, mazsolás puding','1897'],['Rutherford','atommag, bolygómodell','1911'],['Bohr','kvantált pályák','1913'],['Heisenberg, Schrödinger','kvantummechanikai modell','1925–26']];
 const ELS=[['H','hidrogén'],['He','hélium'],['Li','lítium'],['Be','berillium'],['B','bór'],['C','szén'],['N','nitrogén'],['O','oxigén'],['F','fluor'],['Ne','neon'],['Na','nátrium'],['Mg','magnézium'],['Al','alumínium'],['Si','szilícium'],['P','foszfor'],['S','kén'],['Cl','klór'],['Ar','argon'],['K','kálium'],['Ca','kalcium']];
@@ -1656,6 +2079,8 @@ const ERRS=[
  {id:'e5',ch:2,n:5,t:'Sűrűségek sorrendje fordított',d:'A füzetben <b>ρ(CCl₄) &lt; ρ(H₂O) &lt; ρ(benzin)</b> áll. A valóságban fordítva: benzin ≈ 0,7 g/cm³, víz 1,0 g/cm³, CCl₄ ≈ 1,6 g/cm³, tehát <b>ρ(benzin) &lt; ρ(H₂O) &lt; ρ(CCl₄)</b>. Ezért a benzin a legfelső, a CCl₄ a legalsó réteg.'},
  {id:'e9',ch:2,n:6,t:'Rácsenergia vs. hidratációs energia: csak az egyik irány igaz',d:'A füzet szerint ha E<sub>rács</sub> és E<sub>hidr</sub> több nagyságrenddel <b>eltér</b>, az anyag nem oldódik. Ez csak akkor igaz, ha a <b>rácsenergia a nagyobb</b>. Ha a hidratációs energia lenne sokkal nagyobb, az oldódás erősen exoterm lenne, és az anyag jól oldódna (a füzet táblázata szerint is: |E<sub>rács</sub>| &lt; |E<sub>hidr</sub>| → exoterm oldódás).'},
  {id:'e6',ch:2,n:7,t:'Az oldhatóság nem függ az oldószer mennyiségétől',d:'A füzetben az oldhatóság függ „az <b>oldószer mennyiségétől</b>”. Az oldhatóságot éppen 100 g oldószerre adjuk meg, így az oldószer mennyiségétől <b>nem</b> függ (több oldószerben több anyag oldódik, de az arány ugyanaz). Helyesen: az <b>oldószer minőségétől</b> (anyagi minőségétől) függ, a hőmérséklettől, és gázoknál a nyomástól.'}
+ ,{id:'e10',ch:3,n:1,t:'H₂ + 2 O₂ ⟶ 2 H₂O nincs rendezve',d:'A füzetben a második egyenlet <b>H₂ + 2 O₂ ⟶ 2 H₂O</b>. Ez nincs rendezve: bal oldalon 2 H és 4 O, jobb oldalon 4 H és 2 O atom van. Az első egyenlet (H₂ + ½ O₂ ⟶ H₂O) kétszerese kell, ahogy a −2Δ<sub>r</sub>H is mutatja: <b>2 H₂ + O₂ ⟶ 2 H₂O</b>.'}
+ ,{id:'e11',ch:3,n:2,t:'② feladat: rossz szorzó (a ΔkH helyett a ΔrH kell)',d:'A füzetben <b>Δ<sub>k</sub>H = 163,27 · (−74,9)</b> áll, de 163,27 · (−74,9) ≈ −12 229 kJ, nem −130 975 kJ. A leírt eredmény a metán égésének reakcióhőjével (az ① feladat Δ<sub>r</sub>H = −802,2 kJ/mol értékével) jön ki: 163,27 · (−802,2) = −130 975,194 kJ. A 4 m³ metán elégetésekor felszabaduló hő tehát <b>Q = n · Δ<sub>r</sub>H = 163,27 · (−802,2) ≈ −131 MJ</b>. (Ha a feladat a metán elemeiből való képződéséről szólt volna, akkor a végeredmény lenne rossz: ≈ −12,2 MJ.)'}
 ];
 const REV={on:false,i:0,list:[]};
 const BAKED=new Set(['e1','e2','e3','e4','e5','e6','e7','e8','e9']);
@@ -1681,6 +2106,7 @@ function renderEls(){
  document.querySelectorAll('[data-err]').forEach(el=>{const id=el.dataset.err;el.innerHTML=errSpan(id,el.dataset.n,fx(id)==='f'?el.dataset.b:el.dataset.a)});
 }
 function renderStatic(){
+ renderStatic3();
  $('#catch').innerHTML=[['H₂',2],['CO',28],['CO₂',44],['C₃H₈',44],['SO₂',64]].map(([g,m])=>{const up=m<29;
   const tube=up?'<path d="M12 6V48a10 10 0 0 0 20 0V6" transform="rotate(180 22 32)" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M22 54V22M15 29l7-7 7 7" fill="none" stroke="var(--pen)" stroke-width="2.5"/>':'<path d="M12 6V48a10 10 0 0 0 20 0V6" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M22 10V42M15 35l7 7 7-7" fill="none" stroke="var(--red)" stroke-width="2.5"/>';
   return `<div><b>${g}</b><svg viewBox="0 0 44 64">${tube}</svg><span class="note">${m} g/mol</span><br><b style="font-size:13px">${up?'szájával lefelé':'szájával felfelé'}</b></div>`}).join('');
@@ -1749,7 +2175,7 @@ function renderStatic(){
 }
 const stchip=id=>fx(id)==='f'?'<span class="st f">javítjuk</span>':fx(id)==='k'?'<span class="st k">marad</span>':'<span class="st w">döntésre vár</span>';
 function renderErrs(){
- [1,2].forEach(ch=>{const L=ERRS.filter(e=>e.ch===ch&&!BAKED.has(e.id));if(!L.length){const b=$('#errs'+ch);if(b)b.innerHTML='';return}const open=L.filter(e=>!fx(e.id));const box=$('#errs'+ch);if(!box)return;
+ [1,2,3].forEach(ch=>{const L=ERRS.filter(e=>e.ch===ch&&!BAKED.has(e.id));if(!L.length){const b=$('#errs'+ch);if(b)b.innerHTML='';return}const open=L.filter(e=>!fx(e.id));const box=$('#errs'+ch);if(!box)return;
   const copyTxt=`Kémia füzetlabor, ${ch}. fejezet hibái:\n`+L.map(e=>`${e.n}. ${e.t} → ${fx(e.id)==='f'?'javítsuk':fx(e.id)==='k'?'maradjon így':'nincs döntés'}`).join('\n');
   if(!open.length){box.innerHTML=`<p class="note" style="margin:6px 0">✓ A füzet hibáiról (${L.length}) döntöttél: ${L.filter(e=>fx(e.id)==='f').length} javítva, ${L.filter(e=>fx(e.id)==='k').length} maradt. <button class="back" data-rev="${ch}" style="min-height:36px">Újra megnézem</button> <button class="back" data-cp="${ch}" style="min-height:36px">Döntések másolása</button></p><pre data-cpt="${ch}" hidden style="white-space:pre-wrap;font-size:14px"></pre>`}
   else box.innerHTML=`<div class="errp"><h2>Hibák a füzetben: ${L.length}</h2><p class="note" style="margin:0">Csak ott jelöltem, ahol a füzet ténylegesen hibás. Végigviszlek rajtuk, és eldöntheted, javítsuk-e.</p><ol>${L.map(e=>`<li><b>${e.t}</b>${stchip(e.id)}</li>`).join('')}</ol><button class="go" data-rev="${ch}" style="margin-top:4px">Végignézem egyesével</button></div>`;
@@ -1788,10 +2214,10 @@ function setCh(ch,keep){CH=ch;S.ch=ch;save();document.querySelectorAll('.chapter
  if($('#chapnav').innerHTML)renderChapNav()}
 $('#chsw').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b){setCh(+b.dataset.ch);window.scrollTo(0,0)}});
 // oldalsó menü: fejezetek → témakörök → altémák
-const CHNAMES={1:'Atomszerkezet és elektronszerkezet',2:'Anyagi halmazok'};
+const CHNAMES={1:'Atomszerkezet és elektronszerkezet',2:'Anyagi halmazok',3:'Kémiai reakciók, termokémia'};
 secs.forEach(s=>s.querySelectorAll('h3').forEach((x,i)=>{if(!x.id)x.id=s.id+'-'+(i+1)}));
 function renderChapNav(){
- $('#chapnav').innerHTML=[1,2].map(ch=>{const cs=secs.filter(s=>s.closest('.chapter').dataset.ch==ch);
+ $('#chapnav').innerHTML=[1,2,3].map(ch=>{const cs=secs.filter(s=>s.closest('.chapter').dataset.ch==ch);
   return `<details ${ch===CH?'open':''}><summary class="chap" data-ch="${ch}">${ch}. ${CHNAMES[ch]}</summary><div class="subnav">${cs.map(s=>`<button class="sn" data-ch="${ch}" data-to="${s.id}">${s.dataset.t}</button>${[...s.querySelectorAll('h3')].map(x=>`<button class="sn2" data-ch="${ch}" data-to="${x.id}">${esc(x.textContent.trim())}</button>`).join('')}`).join('')}</div></details>`}).join('');
  document.querySelectorAll('#chapnav summary').forEach(b=>b.classList.toggle('on',+b.dataset.ch===CH));
 }
@@ -1806,6 +2232,11 @@ $('#search').addEventListener('input',e=>{const q=norm(e.target.value.trim());le
 
 /* ---------- játékok ---------- */
 const ICON={
+hess:'<svg viewBox="0 0 56 56"><path d="M8 40h12M8 40V30M20 40V16M32 40V24M44 40V34" stroke="var(--pen)" stroke-width="5" stroke-linecap="round"/><path d="M6 48H50" stroke="var(--ink)" stroke-width="2.5"/><text x="28" y="12" text-anchor="middle" style="font:800 11px Archivo,sans-serif;fill:var(--red)">ΔH</text></svg>',
+bond:'<svg viewBox="0 0 56 56"><circle cx="14" cy="28" r="9" fill="var(--penbg)" stroke="var(--pen)" stroke-width="2.5"/><circle cx="42" cy="28" r="9" fill="var(--penbg)" stroke="var(--pen)" stroke-width="2.5"/><path d="M23 28h4M30 28h3" stroke="var(--ink)" stroke-width="3"/><path d="M27 18l3 -8M27 38l3 8" stroke="var(--red)" stroke-width="2.5"/></svg>',
+redox:'<svg viewBox="0 0 56 56"><circle cx="14" cy="34" r="10" fill="#9aa3ad" stroke="var(--ink)" stroke-width="2"/><circle cx="42" cy="34" r="10" fill="#2f7fe0" opacity=".6" stroke="var(--ink)" stroke-width="2"/><path d="M14 20C20 6 36 6 42 20" fill="none" stroke="var(--red)" stroke-width="2.5"/><path d="M42 20l-6 -2M42 20l1 -6" stroke="var(--red)" stroke-width="2.5"/><text x="28" y="14" text-anchor="middle" style="font:800 10px Inter,sans-serif;fill:var(--red)">e⁻</text></svg>',
+burn:'<svg viewBox="0 0 56 56"><path d="M28 6c4 10 14 14 14 26a14 14 0 0 1-28 0c0-8 6-10 8-18 3 4 4 7 6 8z" fill="#f5a623" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 30c2 4 6 6 6 11a6 6 0 0 1-12 0c0-4 4-6 6-11z" fill="var(--hl)"/></svg>',
+rtype:'<svg viewBox="0 0 56 56"><rect x="4" y="8" width="22" height="18" rx="4" fill="var(--penbg)" stroke="var(--pen)" stroke-width="2"/><rect x="30" y="8" width="22" height="18" rx="4" fill="var(--okbg)" stroke="var(--ok)" stroke-width="2"/><rect x="4" y="30" width="22" height="18" rx="4" fill="var(--hlbg)" stroke="var(--ink)" stroke-width="2"/><rect x="30" y="30" width="22" height="18" rx="4" fill="var(--redbg)" stroke="var(--red)" stroke-width="2"/></svg>',
 def:'<svg viewBox="0 0 56 56"><rect x="6" y="8" width="44" height="40" rx="8" fill="var(--card)" stroke="var(--pen)" stroke-width="2.5"/><path d="M13 20h14" stroke="var(--ok)" stroke-width="5" stroke-linecap="round"/><path d="M31 20h12M13 30h8" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/><path d="M25 30h18" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/><path d="M13 40h20" stroke="var(--ok)" stroke-width="5" stroke-linecap="round"/></svg>',
 quiz:'<svg viewBox="0 0 56 56"><rect x="6" y="8" width="44" height="40" rx="10" fill="var(--penbg)" stroke="var(--pen)" stroke-width="2.5"/><path d="M22 23a6 6 0 1 1 8 5.6c-1.6.6-2 1.6-2 3.4" fill="none" stroke="var(--pen)" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="38" r="2.2" fill="var(--pen)"/></svg>',
 flash:'<svg viewBox="0 0 56 56"><rect x="14" y="6" width="32" height="40" rx="7" fill="var(--hlbg)" stroke="var(--ink)" stroke-width="2" transform="rotate(10 30 26)"/><rect x="8" y="10" width="32" height="40" rx="7" fill="var(--card)" stroke="var(--pen)" stroke-width="2.5"/><path d="M15 24h18M15 31h12" stroke="var(--pen)" stroke-width="3" stroke-linecap="round"/></svg>',
@@ -1840,6 +2271,11 @@ const GAMES=[
 ['tab','Diszperz-táblázat','Közeg + diszpergált anyag → írd be a rendszer nevét',()=>startTab(),2],
 ['sort','Rácsválogató','Sorold be az anyagokat a rácstípusukba',()=>startSort(),2],
 ['phase','Halmazállapot-felirató','Írd a nyilakra a változás nevét, és hogy exo vagy endo',()=>startPhase(),2],
+['hess','Hess-labor ★★★','Képződéshőkből reakcióhő, felszabaduló hő, hiányzó ΔkH',()=>startMulti('hess','Hess-labor',genHess,5),3],
+['bond','Kötésienergia-labor ★★★','Felbomló és kialakuló kötések → reakcióhő',()=>startMulti('bond','Kötésienergia-labor',genBond,5),3],
+['redox','Redox-nyomozó ★★','Ki oxidálódik, mi az oxidálószer, hány e⁻ megy át?',()=>startMulti('redox','Redox-nyomozó',genRedox,6),3],
+['burn','Égés-mérleg ★★','Rendezd az égési egyenletet: O₂, CO₂, H₂O együtthatók',()=>startMulti('burn','Égés-mérleg',genBurn,6),3],
+['rtype','Reakció-osztályozó ★★','Redoxi vagy sav–bázis? Gáz, csapadék vagy komplex?',()=>startMulti('rtype','Reakció-osztályozó',genRtype,8),3],
 ['flash','Szókártyák','Fordítsd meg, mondd, tudtad-e',()=>startFlash(),0],
 ['match','Párosító','Kösd össze, ami összetartozik',()=>startMatch(),0],
 ['time','Idővonal','Tedd sorba az atommodelleket',()=>startTimeline(),1],
@@ -1848,7 +2284,7 @@ const GAMES=[
 let timer=null;
 const stopTimer=()=>{if(timer){clearInterval(timer);timer=null}};
 function renderHub(){stopTimer();$('#stage').hidden=true;$('#hub').hidden=false;
-  const chips=`<div class="chsw" id="gch" style="grid-column:1/-1;padding:0"><span class="note" style="align-self:center">Anyag:</span>${[['all','Mindkét fejezet'],[1,'1. fejezet'],[2,'2. fejezet']].map(([v,l])=>`<button data-gc="${v}" class="${GCH==v?'on':''}">${l}</button>`).join('')}</div>`;
+  const chips=`<div class="chsw" id="gch" style="grid-column:1/-1;padding:0"><span class="note" style="align-self:center">Anyag:</span>${[['all','Összes'],[1,'1. fejezet'],[2,'2. fejezet'],[3,'3. fejezet']].map(([v,l])=>`<button data-gc="${v}" class="${GCH==v?'on':''}">${l}</button>`).join('')}</div>`;
   $('#hub').innerHTML=chips+GAMES.filter(g=>!g[4]||GCH==='all'||g[4]===GCH).map(([k,t,d],i)=>`<button class="game${i===0?' top':''}" data-g="${k}">${ICON[k]}<div><b>${t}</b><span>${d}</span></div></button>`).join('')}
 $('#hub').addEventListener('click',e=>{const c=e.target.closest('[data-gc]');if(c){GCH=c.dataset.gc==='all'?'all':+c.dataset.gc;S.gch=GCH;save();renderHub();return}const b=e.target.closest('[data-g]');if(!b)return;const g=GAMES.find(x=>x[0]===b.dataset.g);$('#hub').hidden=true;$('#stage').hidden=false;g[3]();$('#stage').scrollIntoView({block:'start'})});
 const numIn=s=>parseFloat(String(s).replace(/\s/g,'').replace(/[−–—‒]/g,'-').replace(',','.'));
@@ -1984,7 +2420,8 @@ function checkBuild(){
   if($('#nx'))$('#nx').onclick=()=>startBuild(B.z+1);
 }
 /* Fogalom-író */
-const nrm=s=>String(s).replace(/(\d),(\d)/g,'$1.$2').replace(/⁺/g,'+').replace(/⁻/g,'-').toLowerCase().replace(/ₛ/g,'s').replace(/ₚ/g,'p').replace(/[−–]/g,'-').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const SUPD={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ᵣ':'r','ₖ':'k','ₐ':'a','ₘ':'m','ₙ':'n'};
+const nrm=s=>String(s).replace(/(\d),(\d)/g,'$1.$2').replace(/⁺/g,'+').replace(/⁻/g,'-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹₀-₉ᵣₖₐₘₙ]/g,c=>SUPD[c]).toLowerCase().replace(/δ/g,'d').replace(/ₛ/g,'s').replace(/ₚ/g,'p').replace(/[−–]/g,'-').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const DEFS=D.map(([id,topic,q,model,gs,wr])=>({id,topic,q,model,groups:gs.split(';').map(g=>{const [ex,syn]=g.split('|');const exs=ex.split(',').filter(Boolean);return{label:exs[0].replace(/^=/,''),ex:exs.map(nrm),syn:(syn||'').split(',').filter(Boolean).map(nrm)}}),wrong:wr.split(',').filter(x=>x&&x!=='!nonum').map(nrm),nonum:wr.includes('!nonum')}));
 const DBY=Object.fromEntries(DEFS.map(d=>[d.id,d]));
 const TOKRE=/(\d+[.,]\d+%?|[\p{L}\p{N}+\-−–\/½%=↑↓⊕⊖²³⁺⁻\u2080-\u2089]+)/u;
@@ -1996,7 +2433,7 @@ function grade(text,c){
   const html=parts.map((p,i)=>{if(i%2===0)return esc(p);const t=nrm(p);
     {const rank=(s)=>s[0]==='='?(t===s.slice(1)?3:0):(t.startsWith(s)?3:(s.length>=6&&t.includes(s)?1:0));let best=null;
      c.groups.forEach((g,gi)=>{const re=Math.max(0,...g.ex.map(rank)),rs=Math.max(0,...g.syn.map(rank));if(!re&&!rs)return;const sc=(hit[gi]?0:10)+(re?4:0)+Math.max(re,rs);if(!best||sc>best.sc)best={gi,sc,sy:!re}});
-     if(best){const g=c.groups[best.gi];hit[best.gi]=true;return `<span class="g${best.sy?' syn':''}" title="${best.sy?'szinonima ('+esc(g.label)+')':'kulcsszó'}">${esc(p)}</span>`}}
+     if(best){const g=c.groups[best.gi];hit[best.gi]=true;c.groups.forEach((g2,gi)=>{if(hit[gi])return;if(g2.ex.concat(g2.syn).some(x=>x[0]!=='='&&((x.length>=5&&(t.startsWith(x)||t.includes(x)))||(x.endsWith('-')&&t.startsWith(x)))))hit[gi]=true});return `<span class="g${best.sy?' syn':''}" title="${best.sy?'szinonima ('+esc(g.label)+')':'kulcsszó'}">${esc(p)}</span>`}}
     if(c.wrong.some(s=>mt(t,s))||(hasNum&&NUMRE.test(t))){reds++;return `<span class="r" title="helytelen">${esc(p)}</span>`}
     return esc(p)}).join('');
   const got=hit.filter(Boolean).length;
@@ -2116,6 +2553,7 @@ const TFX=[
 ['tomeny','A tömegszázaléknál az oldott anyag tömegét az {oldószer|oldat} tömegével osztjuk.'],['tomeny','Tiszta víz esetén a keverési egyenletben w = {100|0} %.'],['tomeny','Az anyagmennyiség-koncentráció mértékegysége mol/dm³.'],
 ['kolloid','A kolloid részecskék mérete {1 nm alatti|1–1000 nm;1-1000 nm;1-1000}.'],['kolloid','A durva diszperz rendszerek magától {nem ülepszenek|ülepszenek;leülepszenek}.'],['kolloid','A flokkuláció jelentése {ülepedés|pelyhesedés}.'],['kolloid','Hűtéssel a szolból {szuszpenzió|gél} lesz.'],['kolloid','A kolloidok szórják a fényt (Tyndall-jelenség).'],['kolloid','A micella gömb alakú, kolloid méretű molekulaasszociátum.']
 ];
+TFX.push(...TFX3);
 const tfParse=s=>{const m=s.match(/\{([^|}]+)\|([^}]+)\}/);if(!m)return{ok:true,pre:s};return{ok:false,pre:s.slice(0,m.index),wrong:m[1],right:m[2].split(';'),post:s.slice(m.index+m[0].length).replace(/^ +/,' ')}};
 const tfClean=s=>nrm(s).replace(/[\s,.\-–()]/g,'');
 let TX;
@@ -2311,6 +2749,167 @@ function startPhase(){
 
 /* ---------- Fogalomtár ---------- */
 // [fogalom, rövid meghatározás, szakasz-id, keresendő szöveg a jegyzetben (ha más, mint a fogalom)]
+/* ===== 3. fejezet: rajzok ===== */
+function renderStatic3(){
+ const mk=(id,c)=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker></defs>`;
+ {const bk=(x,liq,inner)=>`<rect x="${x+2}" y="70" width="126" height="118" fill="${liq}"/><path d="M${x} 40V190H${x+130}V40" fill="none" stroke="var(--ink)" stroke-width="2.5"/>${inner}`;
+  const zn=(x,y,red)=>`<path d="M${x} ${y}q6 -14 22 -10q14 2 12 14q-4 10 -18 8q-14 -1 -16 -12Z" fill="#9aa3ad" stroke="${red?'#c0392b':'var(--ink)'}" stroke-width="${red?4:1.5}"/>`;
+  const t=(x,y,s,st='')=>`<text x="${x}" y="${y}" text-anchor="middle" style="font-size:12px;${st}">${s}</text>`;
+  $('#zncu').innerHTML=mk('mzc','var(--ink)')+
+   bk(20,'color-mix(in srgb,#2f7fe0 32%,transparent)',zn(52,172,0)+t(52,100,'Cu²⁺','fill:#1f5fb0;font-weight:700')+t(112,95,'SO₄²⁻')+t(95,140,'Cu²⁺','fill:#1f5fb0;font-weight:700')+t(45,135,'SO₄²⁻'))+
+   t(85,28,'CuSO₄-oldat','font-weight:700;font-size:13px')+t(85,210,'Cu²⁺(aq): kék')+t(85,226,'SO₄²⁻(aq)')+t(85,242,'Zn: szürke')+
+   `<path d="M160 112H300" stroke="var(--ink)" stroke-width="2" marker-end="url(#mzc)"/>`+t(230,100,'2 e⁻: Zn ⟶ Cu²⁺','font-weight:700;fill:var(--pen)')+
+   bk(320,'color-mix(in srgb,var(--soft) 10%,transparent)',zn(352,166,1)+`<path d="M392 188q18 -16 40 0Z" fill="#c0392b"/>`+t(355,100,'Zn²⁺','font-weight:700')+t(415,120,'SO₄²⁻'))+
+   t(385,28,'ZnSO₄-oldat','font-weight:700;font-size:13px')+t(385,210,'színtelen')+t(385,226,'+ vörös kupac az alján')+t(385,242,'Zn felülete: szürke ⟶ vörös')}
+ {const at=(x,y,s,r=14,f='var(--card)')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="var(--ink)" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font-weight:800;font-size:13px">${s}</text>`;
+  $('#proton').innerHTML=mk('mpr','var(--red)')+
+   `<path d="M90 40H166" stroke="var(--ink)" stroke-width="2.5"/>`+at(90,40,'H',13)+at(170,40,'Cl',18,'#d9f2d9')+
+   `<text x="90" y="18" text-anchor="middle" style="font-size:12px;fill:var(--red)">δ+</text><text x="170" y="14" text-anchor="middle" style="font-size:12px;fill:var(--red)">δ−</text>`+
+   `<path d="M130 120L95 146M130 120L130 156M130 120L165 146" stroke="var(--ink)" stroke-width="2.5"/>`+at(95,146,'H',11)+at(130,156,'H',11)+at(165,146,'H',11)+at(130,120,'N',15,'#dde6ff')+
+   `<circle cx="124" cy="99" r="2.6" fill="var(--ink)"/><circle cx="136" cy="99" r="2.6" fill="var(--ink)"/>`+
+   `<path d="M84 56C60 84 92 104 118 100" fill="none" stroke="var(--red)" stroke-width="2.5" marker-end="url(#mpr)"/><text x="52" y="90" style="font-size:13px;font-weight:700;fill:var(--red)">H⁺</text>`+
+   `<text x="222" y="45" style="font-size:13px;font-weight:700">HCl</text><text x="185" y="126" style="font-size:13px;font-weight:700">NH₃</text>`}
+ {const C=[160,112];let s=mk('mcu','var(--ink)');const Ns=[[160,50],[222,112],[160,174],[98,112]];
+  const at=(x,y,t,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="var(--ink)" stroke-width="1.8"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="font-weight:800;font-size:${r>12?14:11}px">${t}</text>`;
+  Ns.forEach(([x,y])=>{const dx=(x-C[0])/62,dy=(y-C[1])/62;[0,60,-60].forEach(a=>{const r=a*Math.PI/180,hx=x+28*(dx*Math.cos(r)-dy*Math.sin(r)),hy=y+28*(dx*Math.sin(r)+dy*Math.cos(r));s+=`<path d="M${x} ${y}L${hx} ${hy}" stroke="var(--ink)" stroke-width="2"/>`+at(hx,hy,'H',9,'var(--card)')});
+   s+=`<path d="M${x-dx*14} ${y-dy*14}L${C[0]+dx*22} ${C[1]+dy*22}" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#mcu)"/>`+at(x,y,'N',12,'#dde6ff')});
+  s+=at(C[0],C[1],'Cu',18,'var(--hlbg)');
+  s+=`<path d="M58 12H46V212H58M262 12H274V212H262" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="278" y="14" style="font-size:14px;font-weight:700">2+</text><text x="282" y="118" style="font-size:16px;font-weight:700">(OH)₂</text>`;
+  $('#cuam').innerHTML=s}
+ const ed=(el,exo)=>{const yr=exo?150:190,yp=exo?200:120,yt=45,id='me'+(exo?'x':'n');
+  const CL=['var(--red)','var(--pen)','var(--ink)'];const ar=(x,y1,y2,c)=>`<path d="M${x} ${y1}V${y2+(y2<y1?4:-4)}" stroke="${c}" stroke-width="2.5" marker-end="url(#${id+CL.indexOf(c)})"/>`;
+  $(el).innerHTML=`<defs>${CL.map((c,i)=>`<marker id="${id+i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}</defs>
+  <path d="M30 232V14" stroke="var(--ink)" stroke-width="2" marker-end="url(#${id}2)"/><path d="M30 232H330" stroke="var(--ink)" stroke-width="2" marker-end="url(#${id}2)"/><text x="38" y="20" style="font-size:12px">E</text>
+  <path d="M36 ${yr}H95C125 ${yr} 130 ${yt} 170 ${yt}C210 ${yt} 215 ${yp} 245 ${yp}H320" fill="none" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M95 ${yr}H${exo?300:290}" stroke="var(--soft)" stroke-dasharray="4 4"/><path d="M150 ${yt}H190" stroke="var(--soft)" stroke-dasharray="3 3"/>
+  ${ar(170,yr,yt,'var(--red)')}${ar(272,yr,yp,'var(--pen)')}
+  <g style="font-size:12px"><text x="38" y="${yr+16}">1. reaktánsok E-je</text><text x="170" y="${yt-10}" text-anchor="middle">2. aktivált komplex E-szintje</text><text x="330" y="${yp+(exo?18:-8)}" text-anchor="end">${exo?'3. termékek E-je':'3. termékek'}</text>
+  <text x="176" y="${(yr+yt)/2+4}" style="fill:var(--red);font-weight:700">${exo?'+':''}Eₐ</text><text x="${exo?279:279}" y="${(yr+yp)/2+5}" style="fill:var(--pen);font-weight:700">${exo?'−':'+'}ΔᵣH</text></g>`};
+ ed('#exo3',1);ed('#endo3',0);
+}
+/* ===== 3. fejezet: nehéz játékok ===== */
+const RECENT={};const pickNR=(a,key)=>{const r=RECENT[key]=RECENT[key]||[];const keep=Math.min(4,a.length-1);let x,t=0;do{x=pickA(a);t++}while(r.includes(x)&&t<30);r.push(x);while(r.length>keep)r.shift();return x};
+const sgnf=x=>(x>0?'+':'')+fmt(x,2);
+const HS={CH4:['CH₄(g)',-74.9],C2H6:['C₂H₆(g)',-84.0],C3H8:['C₃H₈(g)',-104],C4H10:['C₄H₁₀(g)',-124],C2H4:['C₂H₄(g)',52.4],C2H2:['C₂H₂(g)',226.7],CH3OH:['CH₃OH(f)',-238.4],C2H5OH:['C₂H₅OH(f)',-277.8],GLU:['C₆H₁₂O₆(sz)',-1271],
+ CO2:['CO₂(g)',-393.5],H2Og:['H₂O(g)',-241.8],H2Ol:['H₂O(f)',-285.8],O2:['O₂(g)',0],H2:['H₂(g)',0],N2:['N₂(g)',0],NH3:['NH₃(g)',-45.9],CO:['CO(g)',-110.5],CaCO3:['CaCO₃(sz)',-1207.6],CaO:['CaO(sz)',-634.9],HCl:['HCl(g)',-92.3],NH4Cl:['NH₄Cl(sz)',-314.4]};
+// [reaktánsok],[termékek],fűtőanyag-kulcs (amire mennyiséget adunk), M g/mol, gáz-e
+const HR=[
+ [[[1,'CH4'],[2,'O2']],[[1,'CO2'],[2,'H2Og']],'CH4',16,1],
+ [[[1,'C2H6'],[3.5,'O2']],[[2,'CO2'],[3,'H2Og']],'C2H6',30,1],
+ [[[1,'C3H8'],[5,'O2']],[[3,'CO2'],[4,'H2Og']],'C3H8',44,1],
+ [[[1,'C4H10'],[6.5,'O2']],[[4,'CO2'],[5,'H2Og']],'C4H10',58,1],
+ [[[1,'C2H4'],[3,'O2']],[[2,'CO2'],[2,'H2Og']],'C2H4',28,1],
+ [[[1,'C2H2'],[2.5,'O2']],[[2,'CO2'],[1,'H2Og']],'C2H2',26,1],
+ [[[1,'CH3OH'],[1.5,'O2']],[[1,'CO2'],[2,'H2Ol']],'CH3OH',32,0],
+ [[[1,'C2H5OH'],[3,'O2']],[[2,'CO2'],[3,'H2Ol']],'C2H5OH',46,0],
+ [[[1,'GLU']],[[2,'C2H5OH'],[2,'CO2']],'GLU',180,0],
+ [[[1,'GLU'],[6,'O2']],[[6,'CO2'],[6,'H2Ol']],'GLU',180,0],
+ [[[1,'CaCO3']],[[1,'CaO'],[1,'CO2']],'CaCO3',100,0],
+ [[[1,'CO'],[0.5,'O2']],[[1,'CO2']],'CO',28,1],
+ [[[1,'C2H4'],[1,'H2']],[[1,'C2H6']],'C2H4',28,1],
+ [[[1,'N2'],[3,'H2']],[[2,'NH3']],'N2',28,1],
+ [[[1,'NH3'],[1,'HCl']],[[1,'NH4Cl']],'NH3',17,1]
+];
+const coefS=c=>c===1?'':String(c).replace('.',',')+' ';
+const hsum=L=>L.reduce((a,[c,k])=>a+c*HS[k][1],0);
+const hEq=R=>R[0].map(([c,k])=>coefS(c)+HS[k][0]).join(' + ')+' ⟶ '+R[1].map(([c,k])=>coefS(c)+HS[k][0]).join(' + ');
+const hTab=(R,hide)=>{const all=[...R[0],...R[1]];return `<div class="scroll"><table class="hesst"><caption>Δ<sub>k</sub>H (kJ/mol) az anyagok alatt</caption><tbody><tr>${all.map(([c,k],i)=>`${i?`<td class="op">${i===R[0].length?'⟶':'+'}</td>`:''}<td>${coefS(c)}${HS[k][0]}</td>`).join('')}</tr><tr>${all.map(([c,k],i)=>`${i?'<td></td>':''}<td>${k===hide?'<b>?</b>':fmt(HS[k][1],1)}</td>`).join('')}</tr></tbody></table></div>`};
+function genHess(){
+ const R=pickNR(HR,'hess'),dH=r2(hsum(R[1])-hsum(R[0])),exo=dH<0,k=rnd(0,2);
+ const ee={l:'Exoterm vagy endoterm?',u:'',acc:[exo?'exoterm':'endoterm',exo?'exo':'endo'],kind:'text'};
+ const tm=L=>{const z=L.map(([c,k])=>(c===1?'':fmt(c,1)+'·')+'('+fmt(HS[k][1],1)+')');return z.length>1?'['+z.join(' + ')+']':z[0]};const sol=`Δ<sub>r</sub>H = ${tm(R[1])} − ${tm(R[0])} = <b>${sgnf(dH)} kJ/mol</b> → ${exo?'exoterm':'endoterm'}.`;
+ if(k===0)return{topic:'hess',q:`Számold ki a reakcióhőt a képződéshőkből!<br><b>${hEq(R)}</b>${hTab(R)}`,fields:[{l:'Δ<sub>r</sub>H',u:'kJ/mol',a:dH,kind:'num'},ee],
+  hints:['Δ<sub>r</sub>H = (ΣνΔ<sub>k</sub>H)<sub>termékek</sub> − (ΣνΔ<sub>k</sub>H)<sub>reaktánsok</sub>','Az elemek (O₂, H₂, N₂) képződéshője 0. Az együtthatóval szorozni kell!'],sol};
+ if(k===1){const [,key,M,gas]=[0,R[2],R[3],R[4]];const c0=R[0].find(([c,kk])=>kk===key)[0];
+  let n,given;if(gas&&rnd(0,1)){const V=pickA([24.5,49,12.25,98,245,4000]);n=V/24.5;given=`${fmt(V,2)} dm³ standard állapotú ${HS[key][0].replace(/\(.*\)/,'')}`}else{const m=key==='GLU'&&rnd(0,1)?640:r2(M*pickA([0.25,0.5,1,2,2.5,4,10]));n=m/M;given=`${m} g ${HS[key][0].replace(/\(.*\)/,'')} (M = ${M} g/mol)`}
+  const Q=r2(n/c0*dH);
+  return{topic:'hess',q:`<b>${hEq(R)}</b>${hTab(R)}<p style="margin:8px 0 0">Mennyi hő szabadul fel / nyelődik el, ha ${given} alakul át?</p>`,fields:[{l:'Δ<sub>r</sub>H',u:'kJ/mol',a:dH,kind:'num'},{l:'n (az adott anyagé)',u:'mol',a:r2(n),kind:'num'},{l:'Q = n · Δ<sub>r</sub>H'+(c0!==1?' / '+fmt(c0,1):''),u:'kJ',a:Q,kind:'num'}],
+   hints:['Először a Δ<sub>r</sub>H képződéshőkből: termékek − reaktánsok.',gas?'Standard állapotban V<sub>m</sub> = 24,5 dm³/mol; tömegből n = m/M.':'n = m / M','A reakcióhő az egyenletben szereplő mennyiségre vonatkozik: Q = n · Δ<sub>r</sub>H (ha az együttható nem 1, osztani is kell vele).'],
+   sol:sol+`<br>n = ${fmt(n,n<1?4:2)} mol → Q = ${fmt(n,n<1?4:2)} · (${fmt(dH,1)})${c0!==1?' / '+fmt(c0,1):''} = <b>${sgnf(Q)} kJ</b> (${Q<0?'negatív: felszabadul':'pozitív: elnyelődik'}).`}}
+ const cand=[...R[0],...R[1]].filter(([c,kk])=>HS[kk][1]!==0);const [cx,hid]=pickA(cand);const isP=R[1].some(([c,kk])=>kk===hid);
+ return{topic:'hess',q:`Ismert a reakcióhő: Δ<sub>r</sub>H = <b>${sgnf(dH)} kJ/mol</b>. Mennyi a hiányzó képződéshő?<br><b>${hEq(R)}</b>${hTab(R,hid)}`,fields:[{l:`Δ<sub>k</sub>H(${HS[hid][0]})`,u:'kJ/mol',a:HS[hid][1],kind:'num'},ee],
+  hints:['Írd fel: Δ<sub>r</sub>H = (ΣνΔ<sub>k</sub>H)<sub>termékek</sub> − (ΣνΔ<sub>k</sub>H)<sub>reaktánsok</sub>, és fejezd ki az ismeretlent.',`Az ismeretlen a ${isP?'termékek':'reaktánsok'} között van, együtthatója ${fmt(cx,1)}.`],
+  sol:`A képletből kifejezve: Δ<sub>k</sub>H(${HS[hid][0]}) = <b>${fmt(HS[hid][1],1)} kJ/mol</b>. Δ<sub>r</sub>H ${exo?'&lt;':'&gt;'} 0 → ${exo?'exoterm':'endoterm'}.`};
+}
+const BE={'H–H':436,'Cl–Cl':243,'H–Cl':432,'Br–Br':193,'H–Br':366,'F–F':158,'H–F':568,'I–I':151,'H–I':299,'N≡N':945,'N–H':388,'O=O':498,'O–H':463,'C–H':413,'C=O':799,'C–C':348,'C=C':614};
+const BR=[
+ ['H₂ + Cl₂ ⟶ 2 HCl',[[1,'H–H'],[1,'Cl–Cl']],[[2,'H–Cl']]],
+ ['H₂ + Br₂(g) ⟶ 2 HBr',[[1,'H–H'],[1,'Br–Br']],[[2,'H–Br']]],
+ ['H₂ + F₂ ⟶ 2 HF',[[1,'H–H'],[1,'F–F']],[[2,'H–F']]],
+ ['2 HI ⟶ H₂ + I₂(g)',[[2,'H–I']],[[1,'H–H'],[1,'I–I']]],
+ ['N₂ + 3 H₂ ⇌ 2 NH₃',[[1,'N≡N'],[3,'H–H']],[[6,'N–H']]],
+ ['2 H₂ + O₂ ⟶ 2 H₂O(g)',[[2,'H–H'],[1,'O=O']],[[4,'O–H']]],
+ ['CH₄ + 2 O₂ ⟶ CO₂ + 2 H₂O(g)',[[4,'C–H'],[2,'O=O']],[[2,'C=O'],[4,'O–H']]],
+ ['C₂H₄ + H₂ ⟶ C₂H₆',[[1,'C=C'],[1,'H–H']],[[1,'C–C'],[2,'C–H']]]
+];
+function genBond(){
+ const [eq,br,fo]=pickNR(BR,'bond'),sb=br.reduce((a,[c,k])=>a+c*BE[k],0),sf=fo.reduce((a,[c,k])=>a+c*BE[k],0),dH=sb-sf,exo=dH<0;
+ const keys=[...new Set([...br,...fo].map(x=>x[1]))];
+ return{topic:'hess',q:`<b>${eq}</b><p style="margin:8px 0 0">Kötési energiák (kJ/mol): ${keys.map(k=>`E(${k}) = ${BE[k]}`).join(', ')}.</p><p class="note" style="margin:4px 0 0">Gondold végig, hány kötés bomlik fel és hány alakul ki (pl. NH₃-ban 3 N–H, H₂O-ban 2 O–H, CO₂-ban 2 C=O kötés van).</p>`,
+  fields:[{l:'Σ E (felbomló kötések)',u:'kJ',a:sb,kind:'num'},{l:'Σ E (kialakuló kötések)',u:'kJ',a:sf,kind:'num'},{l:'Δ<sub>r</sub>H',u:'kJ/mol',a:dH,kind:'num'},{l:'Exoterm vagy endoterm?',u:'',acc:[exo?'exoterm':'endoterm',exo?'exo':'endo'],kind:'text'}],
+  hints:['Δ<sub>r</sub>H = Σ E(felbomló) − Σ E(kialakuló)','Felbomlik: '+br.map(([c,k])=>`${c} db ${k}`).join(', ')+'; kialakul: '+fo.map(([c,k])=>`${c} db ${k}`).join(', ')+'.'],
+  sol:`Felbomlik: ${br.map(([c,k])=>`${c}·${BE[k]}`).join(' + ')} = <b>${sb} kJ</b>; kialakul: ${fo.map(([c,k])=>`${c}·${BE[k]}`).join(' + ')} = <b>${sf} kJ</b>.<br>Δ<sub>r</sub>H = ${sb} − ${sf} = <b>${dH>0?'+':''}${dH} kJ/mol</b> → ${exo?'exoterm':'endoterm'}.`};
+}
+const RX=[
+ ['Cu²⁺ + Zn ⟶ Cu + Zn²⁺',['Zn','cink'],['Cu²⁺','Cu2+','rézion','réz(II)-ion','rézii-ion'],2],
+ ['2 Ag⁺ + Cu ⟶ 2 Ag + Cu²⁺',['Cu','réz'],['Ag⁺','Ag+','ezüstion','ezüst-ion'],2],
+ ['Fe + Cu²⁺ ⟶ Fe²⁺ + Cu',['Fe','vas'],['Cu²⁺','Cu2+','rézion','réz(II)-ion'],2],
+ ['Zn + 2 H⁺ ⟶ Zn²⁺ + H₂',['Zn','cink'],['H⁺','H+','hidrogénion','proton','oxóniumion'],2],
+ ['Mg + 2 H⁺ ⟶ Mg²⁺ + H₂',['Mg','magnézium'],['H⁺','H+','hidrogénion','proton'],2],
+ ['2 Na + Cl₂ ⟶ 2 NaCl',['Na','nátrium'],['Cl₂','Cl2','klór','klórgáz'],2],
+ ['Cl₂ + 2 Br⁻ ⟶ 2 Cl⁻ + Br₂',['Br⁻','Br-','bromidion','bromid'],['Cl₂','Cl2','klór','klórgáz'],2],
+ ['2 Fe³⁺ + Zn ⟶ 2 Fe²⁺ + Zn²⁺',['Zn','cink'],['Fe³⁺','Fe3+','vas(III)-ion','vasIII-ion'],2],
+ ['2 Al + 3 Cu²⁺ ⟶ 2 Al³⁺ + 3 Cu',['Al','alumínium'],['Cu²⁺','Cu2+','rézion','réz(II)-ion'],6],
+ ['2 Mg + O₂ ⟶ 2 MgO',['Mg','magnézium'],['O₂','O2','oxigén'],4]
+];
+function genRedox(){
+ const [eq,ox,red,ne]=pickNR(RX,'redox');
+ return{topic:'redox',q:`<b>${eq}</b><p class="note" style="margin:6px 0 0">Írd be a részecskét képlettel (pl. Zn, Cu2+) vagy névvel.</p>`,
+  fields:[{l:'Melyik részecske oxidálódik?',u:'',acc:ox,kind:'text'},{l:'Mi az oxidálószer?',u:'',acc:red,kind:'text'},{l:'Mi a redukálószer?',u:'',acc:ox,kind:'text'},{l:'Hány e⁻ megy át összesen (az egyenlet szerint)?',u:'db',a:ne,kind:'num'}],
+  hints:['Oxidáció: e⁻-leadás (az oxidációs szám nő). Redukció: e⁻-felvétel.','Oxidálószer: amelyik redukálódik; redukálószer: amelyik oxidálódik.'],
+  sol:`<b>${ox[0]}</b> oxidálódik (e⁻-t ad le) → ő a <b>redukálószer</b>; <b>${red[0]}</b> redukálódik → ő az <b>oxidálószer</b>. Összesen <b>${ne} e⁻</b> megy át.`};
+}
+const FU=[
+ ...[['metán',1],['etán',2],['propán',3],['bután',4],['pentán',5],['hexán',6],['heptán',7],['oktán',8]].map(([nm,n])=>[`${nm} (C${n>1?subN(n):''}H${subN(2*n+2)})`,(3*n+1)/2,n,n+1,'CₙH₂ₙ₊₂ + (3n+1)/2 O₂ ⟶ n CO₂ + (n+1) H₂O']),
+ ...[['metanol',1],['etanol',2],['propanol',3],['butanol',4]].map(([nm,n])=>[`${nm} (C${n>1?subN(n):''}H${subN(2*n+1)}OH)`,3*n/2,n,n+1,'CₙH₂ₙ₊₁OH + 3n/2 O₂ ⟶ n CO₂ + (n+1) H₂O']),
+ ...[['etén',2],['propén',3],['butén',4]].map(([nm,n])=>[`${nm} (C${subN(n)}H${subN(2*n)})`,3*n/2,n,n,'CₙH₂ₙ + 3n/2 O₂ ⟶ n CO₂ + n H₂O']),
+ ['glükóz (C₆H₁₂O₆)',6,6,6,'C₆H₁₂O₆ + 6 O₂ ⟶ 6 CO₂ + 6 H₂O']
+];
+function subN(n){return String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[c]).join('')}
+function genBurn(){
+ const [nm,o2,co2,h2o,rule]=pickNR(FU,'burn'),mol=pickA([1,1,1,2,0.5,3]);
+ return{topic:'eges',q:`Írd fel <b>${fmt(mol,1)} mol ${nm}</b> tökéletes égésének együtthatóit!<p class="note" style="margin:6px 0 0">Tört is lehet (pl. 6,5).</p>`,
+  fields:[{l:'O₂',u:'mol',a:o2*mol,kind:'num'},{l:'CO₂',u:'mol',a:co2*mol,kind:'num'},{l:'H₂O',u:'mol',a:h2o*mol,kind:'num'}],
+  hints:['C-atomok → CO₂, H-atomok fele → H₂O.','Az O₂-t a jobb oldali O-atomokból számold: (2·CO₂ + H₂O − a molekulában lévő O) / 2.'],
+  sol:`1 mol-ra: ${rule} → O₂: ${fmt(o2,1)}, CO₂: ${co2}, H₂O: ${h2o}.${mol!==1?` ${fmt(mol,1)} mol-ra: <b>${fmt(o2*mol,2)} O₂, ${fmt(co2*mol,2)} CO₂, ${fmt(h2o*mol,2)} H₂O</b>.`:''}`};
+}
+const RT=[
+ ['Zn + 2 HCl ⟶ ZnCl₂ + H₂','redoxi',null,'gáz'],
+ ['AgNO₃ + NaCl ⟶ AgCl + NaNO₃','egyik sem',null,'csapadék'],
+ ['Ba²⁺ + SO₄²⁻ ⟶ BaSO₄','egyik sem',null,'csapadék'],
+ ['Cu(OH)₂ + 4 NH₃ ⇌ [Cu(NH₃)₄](OH)₂','egyik sem',null,'komplex'],
+ ['CH₄ + 2 O₂ ⟶ CO₂ + 2 H₂O','redoxi',null,'gáz'],
+ ['2 H₂O ⟶ 2 H₂ + O₂','redoxi','bomlás','gáz'],
+ ['2 H₂ + O₂ ⟶ 2 H₂O','redoxi','egyesülés',null],
+ ['Fe + S ⟶ FeS','redoxi','egyesülés',null],
+ ['CaCO₃ ⟶ CaO + CO₂','egyik sem','bomlás','gáz'],
+ ['HCl + NH₃ ⟶ NH₄Cl','sav–bázis','egyesülés',null],
+ ['HCl + NaOH ⟶ NaCl + H₂O','sav–bázis',null,null],
+ ['NH₃ + H₂O ⇌ NH₄⁺ + OH⁻','sav–bázis',null,null],
+ ['CaCO₃ + 2 HCl ⟶ CaCl₂ + H₂O + CO₂','sav–bázis',null,'gáz'],
+ ['Cu²⁺ + Zn ⟶ Cu + Zn²⁺','redoxi',null,null]
+];
+const ACC={'redoxi':['redoxi','redox','redoxireakció','redoxireakcio','elektronátmenet'],'sav–bázis':['sav–bázis','savbázis','sav-bázis','protolitikus','protonátmenet','savbazis'],'egyik sem':['egyik sem','egyiksem','nincs','semelyik','semmi','nem'],
+ 'gáz':['gáz','gázképződés','gázképződéses','gazkepzodes'],'csapadék':['csapadék','csapadékképződés','csapadékképződéses'],'komplex':['komplex','komplexképződés','komplexképződéses'],'egyesülés':['egyesülés','egyesules'],'bomlás':['bomlás','bomlas']};
+function genRtype(){
+ const [eq,tr,cnt,pr]=pickNR(RT,'rtype');const F=[{l:'Részecskeátmenet szerint: redoxi / sav–bázis / egyik sem?',u:'',acc:ACC[tr],kind:'text'}];
+ if(cnt)F.push({l:'Részecskeszám-változás szerint: egyesülés vagy bomlás?',u:'',acc:ACC[cnt],kind:'text'});
+ if(pr)F.push({l:'Termék minősége szerint: gáz / csapadék / komplex?',u:'',acc:ACC[pr],kind:'text'});
+ return{topic:'rtipus',q:`<b>${eq}</b>`,fields:F,
+  hints:['Redoxi: változik valamelyik részecske töltése/oxidációs száma (e⁻-átmenet). Sav–bázis: H⁺ kerül át.','Gáz: van gáz a termékek között; csapadék: rosszul oldódó szilárd anyag; komplex: pl. [Cu(NH₃)₄]²⁺.'],
+  sol:`Részecskeátmenet: <b>${tr}</b>${cnt?`; részecskeszám: <b>${cnt}</b>`:''}${pr?`; termék: <b>${pr}képződéssel járó</b>`:''}.`};
+}
+
 const GLOSS=[
 ['Atommag','Az atom pozitív töltésű központi része, protonok és neutronok alkotják.','s-felepites','atommag (⊕'],
 ['Elektronfelhő','Az atommagot körülvevő, elektronokból álló, negatív töltésű rész.','s-felepites','elektronfelhő'],
@@ -2482,12 +3081,13 @@ const GLOSS=[
 ['Szol–gél átalakulás','Hűtéssel szolból gél, melegítéssel vissza (húsleves ⇄ kocsonya).','s2-szolgel','szol'],
 ['Adszorpció','Felületi megkötődés; kolloidoknál a nagy fajlagos felület miatt jellemző.','s2-szolgel','Adszorpció']
 ];
-const GL_CH=id=>id.startsWith('s2-')?2:1;
+GLOSS.push(...GLOSS3);
+const GL_CH=id=>id.startsWith('s3-')?3:id.startsWith('s2-')?2:1;
 let GLF={q:'',ch:'all'};
 function glTarget(sec,find){const s=document.getElementById(sec);if(!s)return null;if(find.startsWith('#'))return document.getElementById(find.slice(1));
- const nf=norm(find);const cand=[...s.querySelectorAll('h2,h3,li,p,td,th,b,figcaption,span.mark,.leaf>b,.node')].filter(e=>norm(e.textContent).includes(nf));return cand.find(c=>!cand.some(o=>o!==c&&c.contains(o)))||s}
+ const nf=norm(find);const cand=[...s.querySelectorAll('h2,h3,li,p,td,th,b,figcaption,span.mark,.leaf>b,.node,.eq,.eqlab span,.oxeq')].filter(e=>norm(e.textContent).includes(nf));return cand.find(c=>!cand.some(o=>o!==c&&c.contains(o)))||s}
 let GLORD=null;
-function glOrder(){if(GLORD)return GLORD;const all=[...document.querySelectorAll('#ch1 *, #ch2 *')];const pos=new Map(all.map((e,i)=>[e,i]));
+function glOrder(){if(GLORD)return GLORD;const all=[...document.querySelectorAll('#ch1 *, #ch2 *, #ch3 *')];const pos=new Map(all.map((e,i)=>[e,i]));
  GLORD=new Map(GLOSS.map(g=>{const el=glTarget(g[2],g[3]||g[0]);return[g[0],el&&pos.has(el)?pos.get(el):1e9]}));return GLORD}
 function renderGloss(){
  const nq=norm(GLF.q.trim());const byNote=S.glsort==='note';
