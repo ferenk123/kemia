@@ -83,6 +83,23 @@ main{max-width:1040px;margin:0 auto;padding:0 max(16px,4vw) 64px}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.15}.frac i{font-style:normal}.frac i:first-child{border-bottom:1.5px solid currentColor}
 table.hesst{width:auto;max-width:100%}table.hesst td{padding:4px 3px;text-align:center;font-size:15px;white-space:nowrap;vertical-align:bottom}table.hesst td.op{padding:4px 1px;color:var(--soft)}table.hesst caption{caption-side:bottom;text-align:left;font-size:12px;color:var(--soft);padding-top:2px}table.hesst tr+tr td{font-weight:700;color:var(--pen)}@media(max-width:420px){table.hesst td{font-size:13.5px;padding:3px 2px}.box{padding:12px 12px}}
 table.eqt{border:0;margin:6px 0}table.eqt td{border:0;padding:0 4px;text-align:center;white-space:nowrap;font:600 clamp(16px,4.4vw,20px)/1.4 Inter,sans-serif}table.eqt tr+tr td{font:600 13px/1.3 Inter,sans-serif;color:var(--pen);padding-top:2px}table.eqt tr+tr td:not(:empty){border-top:2px solid var(--pen)}
+.fig.tall svg{max-height:none;width:100%;max-width:560px}
+.cue{font-size:13px;color:var(--soft);margin:2px 0 10px;padding:6px 10px;border-left:3px solid var(--hl);background:var(--hlbg);border-radius:0 8px 8px 0}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.facts span{background:var(--penbg);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13.5px;font-weight:600}
+.flow{display:flex;flex-direction:column;align-items:center;gap:2px;margin:12px 0}
+.fs{position:relative;background:var(--card);border:2px solid var(--pen);border-radius:12px;padding:8px 46px 8px 12px;width:min(100%,400px);text-align:center}
+.fs b{display:block}.fs i{position:absolute;right:8px;top:9px;font-style:normal;font-weight:800;font-size:12px;background:var(--pen);color:var(--card);border-radius:999px;padding:1px 7px}
+.fs small{display:block;color:var(--soft);font-size:12.5px;line-height:1.35;margin-top:2px}.fs.end{background:var(--hlbg)}
+.fa{color:var(--pen);font-weight:800;font-size:18px;line-height:1.15}.fside{font-size:12px;color:var(--red);font-weight:700;margin-left:4px}
+.fsplit{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(100%,440px)}.fsplit .fs{width:auto;padding:8px 8px 22px;font-size:14px}.fsplit .fs i{top:auto;bottom:4px;right:50%;transform:translateX(50%)}
+.fbox{display:flex;flex-direction:column;gap:2px;border:2px dashed var(--red);border-radius:12px;padding:6px 12px;font-size:14px;background:var(--redbg);width:min(100%,400px);text-align:center}
+.esteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}@media(min-width:760px){.esteps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.estep{margin:0;position:relative;border:1.5px solid var(--line);border-radius:14px;padding:8px;background:var(--bg)}.estep svg{width:100%;height:auto;display:block}.estep figcaption{font-size:13px;line-height:1.35}
+.estep .k{position:absolute;left:6px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--pen);color:var(--card);display:grid;place-items:center;font:800 12px Inter,sans-serif}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:8px 0}.grid3 .leaf p{margin:3px 0}
+ol.steps{padding-left:24px;margin:8px 0}ol.steps li{margin:6px 0}ol.steps li::marker{color:var(--pen);font-weight:800}
+.koa{border:1.5px solid currentColor;padding:0 4px;border-radius:4px}.circ{background:var(--redbg);color:var(--red);border-radius:5px;padding:0 2px;font-weight:800}
+table.cmp th{text-align:left;white-space:nowrap}.leaf.bio-a{border-left:5px solid var(--pen)}.leaf.bio-b{border-left:5px solid var(--hl)}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
 .fig svg{width:100%;height:auto;display:block;max-height:210px}
 svg text{font:600 14px Inter,sans-serif;fill:var(--ink)}
@@ -1334,7 +1351,209 @@ body.reviewing main{padding-bottom:200px}
 
 </div><!-- /notes-kemia -->
 <div id="notes-biosz">
-<!-- BIOLÓGIA FEJEZETEK -->
+<div class="chapter" id="bch1" data-ch="1">
+  <div class="head">
+    <h1>1. fejezet: Sejtanyagcsere-folyamatok</h1>
+    <p class="note">A füzet 8 oldala. Jelmagyarázat: 📍 helyszín · ⚡ energia / ATP · 🫁 oxigénigény · 🧪 végtermék · 🦠 kik végzik · 🔑 kulcsszavak.</p>
+  </div>
+  <div id="berrs1"></div>
+
+  <article class="sec" id="b1-anyagcs" data-t="Felépítő és lebontó folyamatok">
+    <h2><span class="num">1</span>Sejtanyagcsere-folyamatok</h2>
+    <p class="cue">🔑 felépítő · lebontó · ATP · autotróf · heterotróf · fototróf · kemotróf</p>
+    <p><span class="mark"><b>Sejtanyagcsere-folyamatok:</b> biokémiai reakciósorozatok sejten belül.</span></p>
+    <div class="duo" style="align-items:start">
+      <div class="leaf bio-a"><h3 style="margin-top:0">1. Felépítő folyamatok</h3>
+        <ul class="pen">
+          <li>kisebb energiatartalmú, egyszerű anyagokból → nagyobb molekulájú, szerves vegyület</li>
+          <li>monomerekből → polimer</li>
+          <li>⚡ <b>energiaigényes</b> (ATP-bontás)
+            <ul><li>−30 kJ energia 1 mol ATP lebontásából</li></ul></li>
+          <li>pl.: fehérjeszintézis, nukleinsavak szintézise (DNS-replikáció)</li>
+        </ul>
+      </div>
+      <div class="leaf bio-b"><h3 style="margin-top:0">2. Lebontó folyamatok</h3>
+        <ul class="pen">
+          <li>nagy méretű, szerves vegyületek oxidációjából → kisebb energiájú és molekulaméretű vegyületek</li>
+          <li>⚡ <b>energiatermelő</b> (ATP keletkezik)</li>
+          <li>pl.: biológiai oxidáció (glükóz lebontása), erjedés</li>
+        </ul>
+      </div>
+    </div>
+    <h3>A felépítő folyamatok kiindulása</h3>
+    <div class="scroll"><table style="max-width:620px">
+      <thead><tr><th>Szénforrás</th><th>Szervezet</th><th>Energiaforrás</th></tr></thead>
+      <tbody>
+        <tr><td>szervetlen szénforrásból indul</td><td><b>autotróf</b></td><td>fototróf, kemotróf</td></tr>
+        <tr><td>szerves szénforrásból indul</td><td><b>heterotróf</b></td><td>kemotróf</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+
+  <article class="sec" id="b1-enzim" data-t="Enzimek">
+    <h2><span class="num">2</span>Enzimek</h2>
+    <p class="cue">🔑 biokatalizátor · aktiválási energia · aktivált állapot · reakciósebesség</p>
+    <ul class="pen">
+      <li><span class="mark"><b>Enzimek:</b> fehérjék, amelyek minden egyes biokémiai átalakuláshoz szükségesek.</span></li>
+      <li><b>biokatalizátor</b>
+        <ul>
+          <li><b>csökkentik az aktiválási energiát</b>
+            <ul><li>↳ az az E, ami a reakció lejátszódásához kell</li>
+              <li>↳ a kiindulási anyagoknak magasabb E-szintre kell kerülniük (aktivált állapot) az átalakuláshoz</li></ul></li>
+          <li><b>fokozzák a reakció sebességét</b></li>
+        </ul></li>
+    </ul>
+    <div class="fig tall"><svg viewBox="0 0 400 260" role="img" aria-label="Energiadiagram enzimmel és enzim nélkül"><g id="b-ediag"></g></svg></div>
+  </article>
+
+  <article class="sec" id="b1-enzmuk" data-t="Az enzimek működése">
+    <h2><span class="num">3</span>Az enzimek működése</h2>
+    <p class="cue">🔑 szubsztrát · aktív centrum · enzim–szubsztrát komplex · fajlagosság · gátlás</p>
+    <div class="esteps" id="b-esteps"></div>
+    <h3>Az enzimek tulajdonságai</h3>
+    <ul class="pen">
+      <li><b>fajlagosak</b> (= specifikusak)
+        <ul>
+          <li>egy enzim csak egy adott reakciót tud katalizálni</li>
+          <li>egy enzim aktív centrumában csak meghatározott térszerkezetű szubsztrát tud megkötődni adszorpcióval</li>
+          <li>az aktív centrumnak meghatározott alakja van a fehérje térszerkezetéből adódóan</li>
+        </ul></li>
+      <li>az enzimet a reakció végén <b>változatlanul visszakapjuk</b></li>
+      <li>adott <b>kompartmentumba</b> vannak elkülönítve</li>
+    </ul>
+    <h3>Az enzimműködés gátlása</h3>
+    <div class="grid3">
+      <div class="leaf"><b>pH-változás</b><p>az enzim denaturálódik</p></div>
+      <div class="leaf"><b>gátlóanyag</b><p>az aktív centrumhoz kötődik</p></div>
+      <div class="leaf"><b>gátlóanyag</b><p>módosítja az enzim szerkezetét → a szubsztrát nem tud kötődni</p></div>
+    </div>
+  </article>
+
+  <article class="sec" id="b1-lebont" data-t="Szerves anyagok lebontása">
+    <h2><span class="num">4</span>Szerves anyagok lebontása</h2>
+    <p class="cue">🔑 glikolízis · piroszőlősav · anaerob · aerob · erjedés · biológiai oxidáció</p>
+    <div class="fig tall"><svg viewBox="0 0 380 330" role="img" aria-label="A glükóz lebontásának útjai"><g id="b-lebontfig"></g></svg></div>
+    <div class="duo" style="align-items:start">
+      <div class="leaf bio-b"><h3 style="margin-top:0">Erjedés</h3>
+        <p>= glikolízis + erjedési reakciók</p>
+        <div class="facts"><span>📍 sejtplazma</span><span>⚡ 2 mol ATP</span></div>
+      </div>
+      <div class="leaf bio-a"><h3 style="margin-top:0">Biológiai oxidáció (sejtlégzés)</h3>
+        <p>= glikolízis + citromsavciklus + terminális oxidáció</p>
+        <div class="facts"><span>📍 sejtplazmában → mitokondriumban</span><span>⚡ 38 mol ATP</span></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="sec" id="b1-glik" data-t="Glikolízis">
+    <h2><span class="num">5</span>Glikolízis</h2>
+    <p class="cue">🔑 glükóz-6-foszfát · fruktóz-1,6-difoszfát · glicerinaldehid-3-foszfát · NAD⁺ · piroszőlősav</p>
+    <div class="fig"><svg viewBox="0 0 360 170" role="img" aria-label="A glükóz bejutása a sejtbe membránfehérjén át"><g id="b-memb"></g></svg></div>
+    <div class="flow">
+      <div class="fs"><b>glükóz</b><i>C₆</i><small>intracelluláris tér (sejtplazma)</small></div>
+      <div class="fa">↓</div>
+      <div class="fs"><b>glükóz-6-foszfát</b><i>C₆</i>
+        <small>szerepe: bent tartja a sejten belül; aktivált állapotba kerül a glükóz</small>
+        <small>foszfátcsoport → ATP-bontásból</small></div>
+      <div class="fa">↓</div>
+      <div class="fs"><b>fruktóz-6-foszfát</b><i>C₆</i></div>
+      <div class="fa">↓</div>
+      <div class="fs"><b>fruktóz-1,6-difoszfát</b><i>C₆</i></div>
+      <div class="fa">↙ ↘</div>
+      <div class="fsplit">
+        <div class="fs"><b>glicerinaldehid-3-foszfát</b><i>C₃</i></div>
+        <div class="fs"><b>dihidroxiaceton-foszfát</b><i>C₃</i><small>↙ átalakul glicerinaldehid-3-foszfáttá</small></div>
+      </div>
+      <div class="fa">↓</div>
+      <div class="fs"><b>2 glicerinaldehid-3-foszfát</b><i>2 C₃</i></div>
+      <div class="fa">↓ <span class="fside">oxidáció</span></div>
+      <div class="fbox">
+        <span>2 NAD⁺ → 2 NADH₂ <small>(NADH + H⁺)</small>: <b>redukció</b></span>
+        <span>2 (ADP + P) → <b>2 ATP</b></span>
+      </div>
+      <div class="fa">↓</div>
+      <div class="fs"><b>2 glicerinsav-3-foszfát</b><i>2 C₃</i></div>
+      <div class="fa">↓</div>
+      <div class="fs end"><b>2 piroszőlősav</b><i>2 C₃</i><small>CH₃–CO–COOH</small></div>
+    </div>
+    <p class="box" style="border-color:var(--pen)"><b>Összesített egyenlet:</b><br>glükóz + 2 NAD⁺ + 2 (ADP + P) ⟶ 2 piroszőlősav + 2 NADH₂ + 2 ATP</p>
+  </article>
+
+  <article class="sec" id="b1-citrat" data-t="Citromsavciklus">
+    <h2><span class="num">6</span>Citromsavciklus</h2>
+    <p class="note" style="margin-top:0">(citrátkör, Szent-Györgyi–Krebs-ciklus)</p>
+    <p class="cue">🔑 acetil-KoA · koenzim-A · oxálecetsav · citromsav · CO₂ · NADH₂</p>
+    <div class="facts"><span>📍 mitokondrium mátrixa</span></div>
+    <h3>Piroszőlősav → acetil-KoA</h3>
+    <p>A KoA építi be az acetilcsoportot a ciklusba.</p>
+    <p class="eq">2 CH₃–CO–COOH ⟶<br>2 CH₃–CO–<span class="koa">KoA</span> + 2 CO₂ + 2 NADH₂</p>
+    <p class="note" style="margin-top:0">piroszőlősav ⟶ acetilcsoport + KoA · kell hozzá: NAD⁺, KoA</p>
+    <h3>A ciklus</h3>
+    <ul class="pen">
+      <li>az acetilcsoport (2 C₂) hozzákapcsolódik az oxálecetsavhoz (C₄) → <b>citromsav (C₆)</b> keletkezik</li>
+      <li>több lépésen keresztül újból oxálecetsav lesz</li>
+      <li>a ciklus során összesen <b>4 CO₂</b> és sok <b>NADH₂</b> keletkezik</li>
+    </ul>
+    <div class="fig tall"><svg viewBox="0 0 360 330" role="img" aria-label="A citromsavciklus vázlata"><g id="b-cycle"></g></svg></div>
+  </article>
+
+  <article class="sec" id="b1-termox" data-t="Terminális oxidáció">
+    <h2><span class="num">7</span>Terminális oxidáció</h2>
+    <p class="cue">🔑 belső membrán · NADH-dehidrogenáz · citokróm · elektrontranszportlánc · O₂ · ATP-szintáz</p>
+    <div class="facts"><span>📍 mitokondrium belső membránja</span></div>
+    <div class="fig tall"><svg viewBox="0 0 380 270" role="img" aria-label="Terminális oxidáció a mitokondrium belső membránjában"><g id="b-etc"></g></svg></div>
+    <div class="grid3">
+      <div class="leaf"><b>① NADH-dehidrogenáz</b><p>NADH₂ <span class="note">—ox.→</span> NAD⁺</p><p class="note">a NADH₂ a glikolízisből és a citrátkörből jön</p></div>
+      <div class="leaf"><b>②–③ citokróm</b><p>Fe³⁺ + e⁻ ⇌ Fe²⁺</p><p class="note">→ redukció, ← oxidáció</p></div>
+      <div class="leaf"><b>④ ATP-szintáz</b><p>ADP + P → ATP</p></div>
+    </div>
+    <h3>A folyamat lépései</h3>
+    <ol class="steps">
+      <li>A <b>NADH₂</b> molekulák oxidálódnak <b>NAD⁺</b>-ra, a NADH-dehidrogenáz segítségével.</li>
+      <li>A H-atomokból a <b>proton</b> az intermembrán térbe jut, az <b>e⁻</b>-ok az <b>elektrontranszportláncra</b> kerülnek (ezt a citokrómok alkotják).</li>
+      <li>Az elektronok egyre kisebb E-szintre jutnak; a felszabaduló energia fedezi a protonok membránközti térbe pumpálását.</li>
+      <li><b>Végső e⁻-felvevő: O₂</b>, felveszi az e⁻-okat és a p⁺-okat → <b>vízmolekula</b> keletkezik: O₂ + 4 e⁻ + 4 p⁺ → 2 H₂O.</li>
+      <li>A mátrixban egyre kevesebb p⁺, a membránközti térben egyre több → <b>koncentrációkülönbség</b>.</li>
+      <li>Az <b>ATP-szintáz</b> kiegyenlíti a koncentrációkülönbséget: az átáramló p⁺-ok E-jából ATP-t szintetizál <span data-err="b2" data-n="2" data-a="(36 mol)" data-b="(34 mol)"></span></li>
+    </ol>
+  </article>
+
+  <article class="sec" id="b1-osszeg" data-t="A biológiai oxidáció összegzése">
+    <h2><span class="num">8</span>A biológiai oxidáció összegzése</h2>
+    <p class="cue">🔑 glükóz · 6 O₂ · 6 CO₂ · 6 H₂O · ATP</p>
+    <div class="fig tall"><svg viewBox="0 0 380 330" role="img" aria-label="A biológiai oxidáció összefoglaló ábrája"><g id="b-sum"></g></svg></div>
+    <p class="box" style="border-color:var(--pen)"><b>Összesített egyenlet:</b><br>glükóz + 6 O₂ ⟶ 6 CO₂ + 6 H₂O</p>
+  </article>
+
+  <article class="sec" id="b1-erjed" data-t="Erjedés">
+    <h2><span class="num">9</span>Erjedés</h2>
+    <p class="cue">🔑 alkoholos erjedés · tejsavas erjedés · etanol · tejsav · NADH₂ → NAD⁺</p>
+    <div class="duo" style="align-items:start">
+      <div class="leaf bio-a"><h3 style="margin-top:0">🍺 Alkoholos erjedés</h3>
+        <div class="facts"><span>📍 sejtplazma</span><span>🦠 élesztőgombák, baktériumok</span></div>
+        <p><b>2 piroszőlősav → 2 etanol + 2 CO₂</b></p>
+        <p class="eq" style="font-size:16px">2 CH₃–CO–COOH ⟶<br>2 CH₃–C<span class="circ">H₂</span>–OH + 2 CO₂</p>
+        <p class="note">A pirossal jelölt (a füzetben bekarikázott) H₂ a NADH₂-ból jön: NADH₂ —ox.→ NAD⁺</p>
+      </div>
+      <div class="leaf bio-b"><h3 style="margin-top:0">🥛 Tejsavas erjedés</h3>
+        <div class="facts"><span>📍 sejtplazma</span><span>🦠 tejsavbaktériumok, vázizomsejtek</span></div>
+        <p><b>2 piroszőlősav → 2 tejsav</b></p>
+        <p class="eq" style="font-size:16px">2 CH₃–CO–COOH ⟶<br><span data-err="b1" data-n="1" data-a="2 CH₃–C&lt;span class=&quot;circ&quot;&gt;H&lt;/span&gt;(O&lt;span class=&quot;circ&quot;&gt;H&lt;/span&gt;)–COO" data-b="2 CH₃–C&lt;span class=&quot;circ&quot;&gt;H&lt;/span&gt;(O&lt;span class=&quot;circ&quot;&gt;H&lt;/span&gt;)–COOH"></span></p>
+        <p class="note">A pirossal jelölt (a füzetben bekarikázott) H-k a NADH₂-ból jönnek: NADH₂ —ox.→ NAD⁺</p>
+      </div>
+    </div>
+    <h3>Összegzés</h3>
+    <div class="scroll"><table class="cmp">
+      <thead><tr><th></th><th>Erjedés</th><th>Biológiai oxidáció</th></tr></thead>
+      <tbody>
+        <tr><th>🫁 oxigénigény</th><td id="b-anaerob">anaerob</td><td id="b-aerob">aerob</td></tr>
+        <tr><th>⚡ ATP-nyereség</th><td>2 mol</td><td><span data-err="b2" data-n="2" data-a="36 + 2 mol (38)" data-b="34 + 2 + 2 mol (38)"></span></td></tr>
+        <tr><th>🧪 végtermékek</th><td>2 etanol + 2 CO₂<br><b>vagy</b><br>2 tejsav</td><td>6 CO₂ + 6 H₂O</td></tr>
+        <tr><th>📍 helyszín</th><td>sejtplazma</td><td>sejtplazma, mitokondrium mátrixa, belső membránja</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+</div>
 </div>
 </section>
 
@@ -1370,7 +1589,213 @@ body.reviewing main{padding-bottom:200px}
 const SUBJ=document.documentElement.dataset.subj==='biosz'?'biosz':'kemia',IS_BIO=SUBJ==='biosz';
 const SUBJN={kemia:{n:'Kémia',ico:'⚗️'},biosz:{n:'Biológia',ico:'🧬'}};
 /* A biológia tartalma ide kerül (fejezetnevek, témakörök, kérdések, fogalmak, hibák, saját játékok). */
-const BIO={CHNAMES:{},TOPICS:{},TOPIC_CH:{},Q:[],CARDS:[],D:[],PAIRS:{},PAIRTOPIC:{},TFX:[],GLOSS:[],ERRS:[],GAMES:[]};
+const BIO={CHNAMES:{1:'Sejtanyagcsere-folyamatok'},
+TOPICS:{anyagcs:'Felépítő és lebontó folyamatok',enzim:'Enzimek',lebont:'Szerves anyagok lebontása',glik:'Glikolízis',citrat:'Citromsavciklus',termox:'Terminális oxidáció',erjed:'Erjedés, összegzés'},
+TOPIC_CH:{},
+ERRS:[
+ {id:'b1',ch:1,n:1,t:'A tejsav képletéből hiányzik egy H',d:'A füzetben a tejsavas erjedés terméke <b>CH₃–CH(OH)–COO</b>. A tejsav karboxilcsoportja –COOH, ahogy a piroszőlősavnál (–COOH) a füzet is helyesen írja: <b>2 CH₃–CH(OH)–COOH</b>.'},
+ {id:'b2',ch:1,n:2,t:'Az ATP-k megoszlása (36 a terminális oxidációban)',d:'A 38 mol ATP összesen jó, de a tankönyvi bontás: <b>glikolízis 2 + citromsavciklus 2 + terminális oxidáció 34 = 38</b>. A füzetben a terminális oxidáció 36 ATP-t kap, a citromsavciklus ATP-je pedig kimarad. Ha az órán 36-ot tanultatok, nyugodtan maradhat így.'}
+],
+Q:[
+['bq01','anyagcs',1,'Mik a sejtanyagcsere-folyamatok?',['biokémiai reakciósorozatok sejten belül','a sejtek osztódása','a tápanyagok felvétele a bélből','a hormonok termelése'],'Sejtanyagcsere-folyamatok: biokémiai reakciósorozatok sejten belül.'],
+['bq02','anyagcs',1,'Milyenek energetikailag a felépítő folyamatok?',['energiaigényesek (ATP-bontás)','energiatermelők','energiasemlegesek','mindig fényt igényelnek'],'Felépítő: energiaigényes; lebontó: energiatermelő.'],
+['bq03','anyagcs',1,'Mennyi energia szabadul fel 1 mol ATP lebontásából a füzet szerint?',['30 kJ','3 kJ','300 kJ','38 kJ'],'−30 kJ energia 1 mol ATP lebontásából.'],
+['bq04','anyagcs',1,'Melyik felépítő folyamat?',['fehérjeszintézis','erjedés','biológiai oxidáció','glikolízis'],'Pl. fehérjeszintézis, nukleinsavak szintézise (DNS-replikáció).'],
+['bq05','anyagcs',2,'Milyen az a szervezet, amelynek felépítő folyamatai szervetlen szénforrásból indulnak?',['autotróf','heterotróf','anaerob','fakultatív'],'Szervetlen szénforrás: autotróf; szerves szénforrás: heterotróf.'],
+['bq06','anyagcs',2,'Mi lehet az autotróf szervezetek energiaforrása?',['fototróf vagy kemotróf','csak kemotróf','csak fototróf','csak a szerves anyag'],'Autotróf: E-forrás fototróf, kemotróf; heterotróf: kemotróf.'],
+['bq07','anyagcs',2,'Mi keletkezik a lebontó folyamatokban?',['kisebb energiájú és molekulaméretű vegyületek, ATP','nagyobb molekulák, ATP-bontással','polimerek monomerekből','fehérjék'],'Nagy méretű szerves vegyületek oxidációjából → kisebb energiájú vegyületek; ATP keletkezik.'],
+['bq08','enzim',1,'Mik az enzimek?',['fehérjék, amelyek a biokémiai átalakulásokhoz szükségesek','szénhidrátok','zsírok','nukleinsavak'],'Enzimek: fehérjék, biokatalizátorok.'],
+['bq09','enzim',1,'Mit csökkentenek az enzimek?',['az aktiválási energiát','a reakcióhőt','a termékek mennyiségét','a hőmérsékletet'],'Csökkentik az aktiválási energiát, fokozzák a reakció sebességét.'],
+['bq10','enzim',2,'Mi az aktiválási energia (a biológia füzet szerint)?',['az az E, ami a reakció lejátszódásához kell','a reakció során felszabaduló E','az ATP energiája','a fény energiája'],'A kiindulási anyagoknak magasabb E-szintre (aktivált állapot) kell kerülniük.'],
+['bq11','enzim',1,'Mi az enzim fajlagossága (specifikussága)?',['egy enzim csak egy adott reakciót tud katalizálni','bármilyen reakciót gyorsít','a reakció végén elbomlik','csak savas közegben működik'],'Fajlagos = specifikus.'],
+['bq12','enzim',2,'Mi köti meg a szubsztrátot?',['az enzim aktív centruma','az ATP','a mitokondrium','a sejtmag'],'Az aktív centrumban csak meghatározott térszerkezetű szubsztrát tud megkötődni (adszorpcióval).'],
+['bq13','enzim',2,'Mi történik az enzimmel a reakció végén?',['változatlanul visszakapjuk','elfogy','végtermékké alakul','denaturálódik'],'Az enzimet a reakció végén változatlanul visszakapjuk.'],
+['bq14','enzim',2,'Mi történik pH-változás hatására az enzimmel?',['denaturálódik','gyorsabban működik','megsokszorozódik','ATP-t termel'],'Enzimgátlás: pH-változásra denaturálódik.'],
+['bq15','enzim',3,'Miért nem tud kötődni a szubsztrát, ha a gátlóanyag módosítja az enzim szerkezetét?',['megváltozik az aktív centrum alakja','az enzim elfogy','a szubsztrát elbomlik','nő a reakció sebessége'],'A gátlóanyag módosítja az enzim szerkezetét → a szubsztrát nem tud kötődni.'],
+['bq16','enzim',2,'Mi az enzim–szubsztrát komplex?',['az enzim és a megkötött szubsztrát együtt','a végtermék','két enzim összekapcsolódása','a gátlóanyag és az enzim'],'Az enzimnek megváltozik az alakja, amint a szubsztrát megkötődik.'],
+['bq17','lebont',1,'Mi keletkezik a glikolízisben?',['piroszőlősav','citromsav','tejsav','etanol'],'glükóz → glikolízis → piroszőlősav'],
+['bq18','lebont',1,'Milyen körülmények között indul el a piroszőlősavból az erjedés?',['anaerob','aerob','magas hőmérsékleten','csak fényben'],'Anaerob → erjedési reakciók; aerob → citromsavciklus → terminális oxidáció.'],
+['bq19','lebont',2,'Melyik a biológiai oxidáció helyes sorrendje?',['glikolízis → citromsavciklus → terminális oxidáció','citromsavciklus → glikolízis → terminális oxidáció','terminális oxidáció → glikolízis → citromsavciklus','glikolízis → erjedés → citromsavciklus'],'Biológiai oxidáció = glikolízis + citromsavciklus + terminális oxidáció.'],
+['bq20','lebont',2,'Hány mol ATP keletkezik az erjedésben?',['2','38','36','4'],'Erjedés: 2 mol ATP; biológiai oxidáció: 38 mol ATP.'],
+['bq21','lebont',2,'Mi a biológiai oxidáció másik neve?',['sejtlégzés','erjedés','fotoszintézis','glikolízis'],'Biológiai oxidáció (sejtlégzés).'],
+['bq22','glik',1,'Hol zajlik a glikolízis?',['a sejtplazmában','a mitokondrium mátrixában','a mitokondrium belső membránjában','a sejtmagban'],'A glükóz bejut az intracelluláris térbe (sejtplazma).'],
+['bq23','glik',2,'Mi a glükóz-6-foszfát képződésének szerepe?',['bent tartja a glükózt a sejtben és aktivált állapotba hozza','energiát termel','CO₂-t szabadít fel','NADH₂-t termel'],'A foszfátcsoport ATP-bontásból származik.'],
+['bq24','glik',2,'Milyen vegyület bomlik két C₃-as molekulára a glikolízisben?',['fruktóz-1,6-difoszfát','glükóz-6-foszfát','piroszőlősav','fruktóz-6-foszfát'],'→ glicerinaldehid-3-foszfát + dihidroxiaceton-foszfát.'],
+['bq25','glik',3,'Mi történik a NAD⁺-dal a glikolízisben?',['redukálódik NADH₂-vé','oxidálódik','elbomlik','ATP-vé alakul'],'2 NAD⁺ → 2 NADH₂ (NADH + H⁺): redukció.'],
+['bq26','glik',2,'Hány ATP a glikolízis nyeresége 1 glükózra?',['2','4','36','0'],'glükóz + 2 NAD⁺ + 2 (ADP + P) → 2 piroszőlősav + 2 NADH₂ + 2 ATP'],
+['bq27','glik',2,'Hány szénatomos a piroszőlősav?',['3','6','2','4'],'2 piroszőlősav (2 C₃), CH₃–CO–COOH'],
+['bq28','citrat',1,'Hol zajlik a citromsavciklus?',['a mitokondrium mátrixában','a sejtplazmában','a mitokondrium belső membránjában','a riboszómán'],'Citromsavciklus helyszíne: mitokondrium mátrixa.'],
+['bq29','citrat',1,'Mi a citromsavciklus másik neve?',['Szent-Györgyi–Krebs-ciklus','Calvin-ciklus','Cori-kör','glikolízis'],'Citrátkör, Szent-Györgyi–Krebs-ciklus.'],
+['bq30','citrat',2,'Mi építi be az acetilcsoportot a ciklusba?',['a koenzim-A (KoA)','a NAD⁺','az ATP','az oxigén'],'A KoA építi be az acetilcsoportot a ciklusba.'],
+['bq31','citrat',2,'Mihez kapcsolódik az acetilcsoport a ciklus elején?',['oxálecetsavhoz (C₄)','citromsavhoz (C₆)','piroszőlősavhoz (C₃)','glükózhoz (C₆)'],'acetil (C₂) + oxálecetsav (C₄) → citromsav (C₆)'],
+['bq32','citrat',2,'Hány CO₂ keletkezik a citromsavciklusban (2 acetil-KoA-ból)?',['4','2','6','1'],'A ciklus során összesen 4 CO₂ keletkezik.'],
+['bq33','citrat',3,'Mi keletkezik, amikor 2 piroszőlősavból 2 acetil-KoA lesz?',['2 CO₂ és 2 NADH₂','2 ATP','2 H₂O','4 CO₂'],'2 CH₃–CO–COOH → 2 CH₃–CO–KoA + 2 CO₂ + 2 NADH₂'],
+['bq34','termox',1,'Hol zajlik a terminális oxidáció?',['a mitokondrium belső membránjában','a mitokondrium mátrixában','a sejtplazmában','a sejthártyán'],'Helyszíne: mitokondrium belső membránja.'],
+['bq35','termox',1,'Mi a végső elektronfelvevő a terminális oxidációban?',['O₂','NAD⁺','CO₂','ATP'],'Az O₂ felveszi az e⁻-okat és a p⁺-okat → víz keletkezik.'],
+['bq36','termox',2,'Mit csinál a NADH-dehidrogenáz?',['oxidálja a NADH₂-t NAD⁺-ra','ATP-t szintetizál','CO₂-t szabadít fel','glükózt bont'],'① NADH-dehidrogenáz: NADH₂ → NAD⁺'],
+['bq37','termox',2,'Mik alkotják az elektrontranszportláncot?',['a citokrómok','az ATP-szintázok','a riboszómák','a lizoszómák'],'Az e⁻-ok az elektrontranszportláncra kerülnek, amit a citokrómok alkotnak.'],
+['bq38','termox',2,'Hova pumpálódnak a protonok?',['a membránközti (intermembrán) térbe','a mátrixba','a sejtplazmába','a sejtmagba'],'A felszabaduló energia fedezi a protonok membránközti térbe pumpálását.'],
+['bq39','termox',3,'Honnan nyeri az energiát az ATP-szintáz?',['az átáramló protonok energiájából','az ATP bontásából','a fényből','a CO₂-ból'],'Az ATP-szintáz kiegyenlíti a koncentrációkülönbséget; az átáramló p⁺-ok E-jából ATP-t szintetizál.'],
+['bq40','termox',3,'Mi történik a citokrómban lévő vasionnal, amikor e⁻-t vesz fel?',['Fe³⁺ → Fe²⁺ (redukció)','Fe²⁺ → Fe³⁺ (redukció)','Fe³⁺ → Fe (oxidáció)','nem változik'],'Fe³⁺ + e⁻ ⇌ Fe²⁺'],
+['bq41','erjed',1,'Mi keletkezik az alkoholos erjedésben?',['etanol és CO₂','tejsav','víz és CO₂','acetil-KoA'],'2 piroszőlősav → 2 etanol + 2 CO₂'],
+['bq42','erjed',1,'Kik végeznek tejsavas erjedést?',['tejsavbaktériumok, vázizomsejtek','élesztőgombák','növények gyökerei','csak a vörösvértestek'],'Tejsavas erjedés: tejsavbaktériumok, vázizomsejtek.'],
+['bq43','erjed',1,'Kik végeznek alkoholos erjedést?',['élesztőgombák, baktériumok','vázizomsejtek','tejsavbaktériumok','idegsejtek'],'Alkoholos erjedés: élesztőgombák, baktériumok.'],
+['bq44','erjed',2,'Mi oxidálódik az erjedés során NAD⁺-dá?',['NADH₂','ATP','CO₂','etanol'],'NADH₂ —ox.→ NAD⁺'],
+['bq45','erjed',2,'Mi a biológiai oxidáció összesített egyenlete?',['glükóz + 6 O₂ → 6 CO₂ + 6 H₂O','glükóz → 2 etanol + 2 CO₂','glükóz → 2 tejsav','6 CO₂ + 6 H₂O → glükóz + 6 O₂'],'Összesített egyenlet: glükóz + 6 O₂ → 6 CO₂ + 6 H₂O'],
+['bq46','erjed',2,'Hány mol ATP a biológiai oxidáció nyeresége?',['38','2','36','4'],'Biológiai oxidáció: 38 mol ATP.']
+],
+CARDS:[
+['bc01','anyagcs','Felépítő folyamatok','Egyszerű anyagokból nagyobb molekulájú szerves vegyület; energiaigényes (ATP-bontás)'],['bc02','anyagcs','Lebontó folyamatok','Nagy szerves vegyületek oxidációja; energiatermelő (ATP keletkezik)'],['bc03','anyagcs','Autotróf','Szervetlen szénforrásból indul; E-forrás: fototróf, kemotróf'],['bc04','anyagcs','Heterotróf','Szerves szénforrásból indul; E-forrás: kemotróf'],
+['bc05','enzim','Enzim','Fehérje, biokatalizátor: csökkenti az aktiválási energiát, fokozza a reakció sebességét'],['bc06','enzim','Fajlagosság','Egy enzim csak egy adott reakciót katalizál; csak meghatározott térszerkezetű szubsztrát kötődik'],['bc07','enzim','Enzimgátlás','pH-változás (denaturálódik); gátlóanyag az aktív centrumhoz kötődik; gátlóanyag módosítja a szerkezetet'],['bc08','enzim','Enzimműködés lépései','szubsztrát belép → enzim–szubsztrát komplex → enzim–végtermék komplex → végtermékek távoznak'],
+['bc09','lebont','Erjedés','glikolízis + erjedési reakciók; sejtplazma; 2 mol ATP'],['bc10','lebont','Biológiai oxidáció','glikolízis + citromsavciklus + terminális oxidáció; 38 mol ATP'],
+['bc11','glik','Glikolízis összesített egyenlete','glükóz + 2 NAD⁺ + 2 (ADP + P) → 2 piroszőlősav + 2 NADH₂ + 2 ATP'],['bc12','glik','Glükóz-6-foszfát szerepe','Bent tartja a glükózt a sejtben, aktivált állapotba hozza'],['bc13','glik','Piroszőlősav','C₃, CH₃–CO–COOH; a glikolízis végterméke'],
+['bc14','citrat','Citromsavciklus','Mitokondrium mátrixa; acetil (C₂) + oxálecetsav (C₄) → citromsav (C₆); 4 CO₂, sok NADH₂'],['bc15','citrat','Acetil-KoA képződése','2 piroszőlősav → 2 acetil-KoA + 2 CO₂ + 2 NADH₂ (kell: NAD⁺, KoA)'],
+['bc16','termox','Terminális oxidáció','Mitokondrium belső membránja; NADH₂ → NAD⁺; e⁻-transzportlánc; O₂ → H₂O; ATP-szintáz'],['bc17','termox','Végső e⁻-felvevő','O₂: felveszi az e⁻-okat és p⁺-okat → víz'],['bc18','termox','ATP-szintáz','Kiegyenlíti a H⁺-koncentráció-különbséget; az átáramló protonok E-jából ATP-t szintetizál'],['bc19','termox','Citokróm','Fe³⁺ + e⁻ ⇌ Fe²⁺; az elektrontranszportlánc tagja'],
+['bc20','erjed','Alkoholos erjedés','Élesztőgombák, baktériumok; 2 piroszőlősav → 2 etanol + 2 CO₂'],['bc21','erjed','Tejsavas erjedés','Tejsavbaktériumok, vázizomsejtek; 2 piroszőlősav → 2 tejsav'],['bc22','erjed','Erjedés vs. biológiai oxidáció','anaerob, 2 ATP / aerob, 38 ATP']
+],
+PAIRS:{
+'Folyamat és helyszín':[['glikolízis','sejtplazma'],['citromsavciklus','mitokondrium mátrixa'],['terminális oxidáció','mitokondrium belső membránja'],['alkoholos erjedés','sejtplazma (élesztő)'],['ATP-szintáz','belső membrán']],
+'Ki mit csinál?':[['NADH-dehidrogenáz','NADH₂ → NAD⁺'],['citokróm','e⁻-szállítás (Fe³⁺ ⇌ Fe²⁺)'],['ATP-szintáz','ADP + P → ATP'],['O₂','végső e⁻-felvevő'],['koenzim-A','acetilcsoport beépítése'],['enzim','aktiválási energia csökkentése']],
+'Szénatomszám':[['glükóz','C₆'],['piroszőlősav','C₃'],['acetilcsoport','C₂'],['oxálecetsav','C₄'],['citromsav','C₆ (citrát)'],['glicerinaldehid-3-foszfát','C₃ (GAP)']]
+},
+PAIRTOPIC:{'Folyamat és helyszín':'lebont','Ki mit csinál?':'termox','Szénatomszám':'citrat'},
+D:[
+['bd01','anyagcs','Mik a sejtanyagcsere-folyamatok?','Biokémiai reakciósorozatok sejten belül.','biokémiai|kémiai,enzimes;reakció|folyamat,átalakulás;=sejten|sejt,sejtben,sejtekben,belül,sejtbeli',''],
+['bd02','anyagcs','Mik a felépítő folyamatok?','Kisebb energiatartalmú, egyszerű anyagokból nagyobb molekulájú szerves vegyület keletkezik (monomerekből polimer); energiaigényes, ATP-bontással jár.','kisebb|egyszerű,monomer,=kis;nagyobb|polimer,=nagy,összetett;szerves|vegyület;energiaigény|igényes,=atp-bontás,bontás,felhasznál,=igényel,energiát','termel'],
+['bd03','anyagcs','Mik a lebontó folyamatok?','Nagy méretű szerves vegyületek oxidációjából kisebb energiájú és molekulaméretű vegyületek keletkeznek; energiatermelő, ATP keletkezik.','=nagy|nagyobb,polimer,összetett;oxidáció|oxidál,bont,lebont;kisebb|=kis,egyszerű;energiatermel|termel,keletkez,felszabadul,nyer','igényes,igényel'],
+['bd04','anyagcs','Mennyi energia szabadul fel 1 mol ATP lebontásából?','Kb. 30 kJ (−30 kJ).','=30|=-30,harminc;=kj|kilojoule',''],
+['bd05','anyagcs','Mi az autotróf szervezet? Mi az energiaforrása?','Felépítő folyamatai szervetlen szénforrásból indulnak; energiaforrása fototróf vagy kemotróf.','szervetlen|=co2,széndioxid;szénforrás|=szén,szenet,szénből;fototróf|fény,kemotróf','szerves'],
+['bd06','anyagcs','Mi a heterotróf szervezet? Mi az energiaforrása?','Felépítő folyamatai szerves szénforrásból indulnak; energiaforrása kemotróf.','szerves;szénforrás|=szén,szenet,szénből,tápanyag;kemotróf|kémiai','szervetlen'],
+['bd07','anyagcs','Mit jelent a fototróf és a kemotróf?','Az energiaforrás típusát: fototróf a fényt, kemotróf a kémiai reakciók energiáját hasznosítja.','=fény|fényt,fényből,fényenergia,fénye;kémiai|kémiai reakció,reakció,vegyület,anyag;energia|=e,energiaforrás','!nonum'],
+['bd08','enzim','Mik az enzimek?','Fehérjék, amelyek minden egyes biokémiai átalakuláshoz szükségesek; biokatalizátorok.','fehérje|=protein;biokatalizátor|katalizátor,katalizál,gyorsít,szükség,biokémiai,átalakulás','szénhidrát,zsír'],
+['bd09','enzim','Mi a biokatalizátor (enzim) hatása?','Csökkenti az aktiválási energiát és fokozza a reakció sebességét.','csökkent|kisebb,=lecsökkent;aktiválási|aktivációs;energi|=e;fokoz|gyorsít,=nő,=növeli a seb;sebesség|gyors','növeli,növel'],
+['bd10','enzim','Mi az aktiválási energia (a biológia füzet szerint)?','Az az E, ami a reakció lejátszódásához kell: a kiindulási anyagoknak magasabb E-szintre (aktivált állapotba) kell kerülniük.','energi|=e;reakció|átalakulás;lejátszód|végbemen,=induljon,lezajl,=menjen,=kell;kiindulási|reaktáns,szubsztrát;magasabb|nagyobb,aktivált','!nonum'],
+['bd11','enzim','Mi az aktivált állapot?','Magasabb E-szint, amire a kiindulási anyagoknak kerülniük kell az átalakuláshoz.','magasabb|nagyobb,=magas;energiaszint|szint,e-szint,energi;kiindulási|reaktáns,szubsztrát;átalakul|reakció,=végbe',''],
+['bd12','enzim','Mi a szubsztrát?','Az az anyag, amely az enzim aktív centrumában megkötődik és átalakul.','anyag|molekula,vegyület;aktív|centrum;megköt|köt,kötődik,=belép,kapcsolód;átalakul|reagál,termék,végtermék','!nonum'],
+['bd13','enzim','Mi az aktív centrum?','Az enzimnek az a része, ahol a szubsztrát megkötődik; meghatározott alakja van a fehérje térszerkezetéből adódóan.','enzim;szubsztrát;megköt|köt,kötődik,kapcsolód;alak|forma,térszerkezet,szerkezet','!nonum'],
+['bd14','enzim','Mi az enzim–szubsztrát komplex?','Az enzim és az aktív centrumában megkötődött szubsztrát együtt; közben az enzim alakja megváltozik.','enzim;szubsztrát;megköt|köt,kötődik,kapcsolód,együtt;alak|forma,szerkezet,változ','!nonum'],
+['bd15','enzim','Mit jelent, hogy az enzimek fajlagosak (specifikusak)?','Egy enzim csak egy adott reakciót tud katalizálni, és csak meghatározott térszerkezetű szubsztrát kötődik az aktív centrumába.','=egy|=1,adott,egyetlen;reakció|folyamat,átalakulás;katalizál|gyorsít;térszerkezet|szerkezet,alak,forma;szubsztrát','bármely'],
+['bd16','enzim','Mi történik az enzimmel a reakció végén?','Változatlanul visszakapjuk.','változatlan|=nem változik,ugyanaz,eredeti;visszakap|visszanyer,megmarad,=marad,=újra','elfogy,elhasznál'],
+['bd17','enzim','Hogyan gátolható az enzimműködés?','pH-változásra denaturálódik; gátlóanyag kötődik az aktív centrumhoz; gátlóanyag módosítja az enzim szerkezetét, így a szubsztrát nem tud kötődni.','=ph|ph-változás,kémhatás;denaturál|tönkremegy,=denaturáció;gátlóanyag|gátló,inhibitor;aktív|centrum;szerkezet|alak,módosít','!nonum'],
+['bd18','enzim','Mit jelent, hogy az enzimek kompartmentumokba vannak elkülönítve?','Az enzimek a sejt adott kompartmentumában (elkülönült terében) vannak, elkülönítve egymástól.','kompartmentum|tér,terében,rész,sejtalkotó,=helyen;elkülön|elválaszt,különül,külön','!nonum'],
+['bd19','lebont','Mi az erjedés (fermentáció)?','Glikolízis + erjedési reakciók; anaerob, a sejtplazmában zajlik, 2 mol ATP keletkezik.','glikolízis;erjedési|fermentáció,=reakciók;anaerob|=oxigén nélkül,nélkül,oxigénhiány;sejtplazma|citoplazma;=2|=két','!nonum'],
+['bd20','lebont','Mi a biológiai oxidáció (sejtlégzés)?','Glikolízis + citromsavciklus + terminális oxidáció; aerob, 38 mol ATP keletkezik.','glikolízis;citromsav|citrát,krebs;terminális;aerob|oxigén;=38','!nonum'],
+['bd21','lebont','Mit jelent az anaerob és az aerob körülmény?','Anaerob: oxigén nélkül; aerob: oxigén jelenlétében.','anaerob;aerob;oxigén|=o2;nélkül|=nincs,hiány;jelenlét|=van,=jelen,=kell,=igény','!nonum'],
+['bd22','lebont','Mi lesz a piroszőlősavból anaerob és aerob körülmények között?','Anaerob: erjedési reakciók (alkoholos vagy tejsavas erjedés); aerob: citromsavciklus, majd terminális oxidáció.','anaerob;erjed|fermentáció,=tejsav,alkohol;aerob;citromsav|citrát,krebs;terminális','!nonum'],
+['bd23','glik','Mi a glikolízis?','A glükóz lebontása 2 piroszőlősavvá a sejtplazmában; közben 2 NADH₂ és 2 ATP keletkezik.','glükóz|cukor;piroszőlősav|piruvát;sejtplazma|citoplazma;=atp;nadh|nadh2,=nadh2','!nonum'],
+['bd24','glik','Mi a glükóz-6-foszfát képződésének szerepe?','Bent tartja a glükózt a sejten belül, és aktivált állapotba hozza; a foszfátcsoport ATP-bontásból származik.','bent|=benn,sejten belül,sejtben,=tart,tartja;aktivált|aktivál;foszfát;=atp|atp-bontás,atp-ből,bontás','!nonum'],
+['bd25','glik','Mi a glikolízis összesített egyenlete?','glükóz + 2 NAD⁺ + 2 (ADP + P) → 2 piroszőlősav + 2 NADH₂ + 2 ATP','glükóz;=nad+|nad,nad⁺;=adp;piroszőlősav|piruvát;nadh2|=nadh,nadh₂;=atp','!nonum'],
+['bd26','glik','Mi a NAD⁺ szerepe a glikolízisben?','Redukálódik NADH₂-vé (NADH + H⁺), miközben a glicerinaldehid-3-foszfát oxidálódik.','redukál|felvesz,=h,hidrogén;nadh2|=nadh,nadh₂;oxidálód|oxidál;glicerinaldehid|=gap,foszfát','!nonum'],
+['bd27','glik','Mi a piroszőlősav?','A glikolízis végterméke: C₃-as vegyület, CH₃–CO–COOH.','glikolízis;végtermék|termék,keletkez;c3|=3,három,=3c;=ch3|ch3-co-cooh,ch3–co–cooh,cooh','!nonum'],
+['bd28','citrat','Mi a citromsavciklus? Hol zajlik?','Az acetilcsoport oxidációja körfolyamatban (citrátkör, Szent-Györgyi–Krebs-ciklus), a mitokondrium mátrixában.','acetil|acetil-koa,acetilcsoport;=kör|ciklus,körfolyamat,ciklikus;mitokondrium;mátrix','!nonum'],
+['bd29','citrat','Mi az acetil-KoA és hogyan keletkezik?','Acetil-koenzim-A: a piroszőlősavból keletkezik (NAD⁺ és KoA kell hozzá), közben CO₂ és NADH₂ képződik; a KoA építi be az acetilcsoportot a ciklusba.','piroszőlősav|piruvát;=koa|koenzim,koenzim-a;=co2|széndioxid,szén-dioxid;nadh2|=nadh,nadh₂;beépít|=beviszi,szállít,ciklus','!nonum'],
+['bd30','citrat','Mi a koenzim-A (KoA) szerepe?','Beépíti az acetilcsoportot a citromsavciklusba.','acetil|acetilcsoport,=acetil-csoport;beépít|=beviszi,szállít,=juttat,bevisz;ciklus|citrát,citromsav,krebs','!nonum'],
+['bd31','citrat','Mi az oxálecetsav szerepe a ciklusban?','C₄-es vegyület, amihez az acetilcsoport (C₂) hozzákapcsolódik, és citromsav (C₆) keletkezik; a ciklus végén újra oxálecetsav lesz.','=c4|=4,négy;acetil;kapcsolód|köt,=hozzá,egyesül;citromsav|citrát,=c6;újra|újból,visszaalakul,regenerál,ciklus','!nonum'],
+['bd32','citrat','Mi a citromsav (a ciklusban)?','C₆-os vegyület, ami az acetilcsoport és az oxálecetsav összekapcsolódásából keletkezik.','c6|=6,hat;acetil;oxálecetsav|oxálacetát;kapcsolód|köt,=hozzá,egyesül,keletkez','!nonum'],
+['bd33','citrat','Mi keletkezik a citromsavciklusban (1 glükózra)?','Összesen 4 CO₂ és sok NADH₂.','=4|=négy;=co2|széndioxid,szén-dioxid;nadh2|=nadh,nadh₂','!nonum'],
+['bd34','termox','Mi a terminális oxidáció? Hol zajlik?','A NADH₂ oxidációja, az e⁻-ok az elektrontranszportláncon át az O₂-re jutnak, közben ATP keletkezik; a mitokondrium belső membránjában.','nadh2|=nadh,nadh₂;elektron|e-,=e;=o2|oxigén;=atp;belső|membrán;mitokondrium','!nonum'],
+['bd35','termox','Mi a NADH-dehidrogenáz szerepe?','Oxidálja a NADH₂-t NAD⁺-ra; a H-atomokból a proton az intermembrán térbe jut, az e⁻ az elektrontranszportláncra.','oxidál;nadh2|=nadh,nadh₂;=nad+|nad,nad⁺;proton|h+,p+;elektron|e-,=e','!nonum'],
+['bd36','termox','Mi az elektrontranszportlánc?','A citokrómok alkotta lánc, amin az e⁻-ok egyre kisebb E-szintre jutnak; a felszabaduló energia a protonok pumpálását fedezi.','citokróm;elektron|e-,=e;kisebb|alacsonyabb,csökken;energi|=e-szint,szint;proton|h+,p+,pumpál','!nonum'],
+['bd37','termox','Mi a citokróm?','Az elektrontranszportlánc tagja; vasionja e⁻-t vesz fel és ad le: Fe³⁺ + e⁻ ⇌ Fe²⁺.','elektrontranszport|lánc;=fe|vas,=fe3+,=fe2+,vasion;elektron|e-,=e;felvesz|redukál,=lead,ad','!nonum'],
+['bd38','termox','Mi a végső elektronfelvevő a terminális oxidációban, és mi keletkezik?','Az O₂: felveszi az e⁻-okat és a p⁺-okat, és vízmolekula keletkezik.','=o2|oxigén;elektron|e-,=e;proton|h+,p+;=víz|vízmolekula,=h2o','!nonum'],
+['bd39','termox','Hogyan jön létre koncentrációkülönbség a mitokondrium membránjánál?','A mátrixban egyre kevesebb, a membránközti térben egyre több a proton (p⁺).','mátrix;kevesebb|=kis,csökken,alacsony;membránközti|intermembrán,=külső;több|=nagy,=nő,magas;proton|h+,p+','!nonum'],
+['bd40','termox','Mi az ATP-szintáz szerepe?','Kiegyenlíti a koncentrációkülönbséget: az átáramló protonok energiájából ATP-t szintetizál.','kiegyenlít|kiegyenlíti,=csökkenti;koncentráció|=konc,különbség;proton|h+,p+,átáramló;=atp|atp-t;szintetizál|termel,=előállít,=készít','!nonum'],
+['bd41','termox','Mi az intermembrán (membránközti) tér?','A mitokondrium két membránja közötti tér; ide pumpálódnak a protonok, ezért itt nagy a H⁺-koncentráció.','membrán;=két|=között,közötti;proton|h+,p+;pumpál|jut,=kerül;=nagy|magas,több','!nonum'],
+['bd42','erjed','Mi az alkoholos erjedés? Kik végzik?','2 piroszőlősav → 2 etanol + 2 CO₂ a sejtplazmában; élesztőgombák, baktériumok végzik.','piroszőlősav|piruvát;etanol|alkohol;=co2|széndioxid,szén-dioxid;élesztő|gomba;baktérium','!nonum'],
+['bd43','erjed','Mi a tejsavas erjedés? Kik végzik?','2 piroszőlősav → 2 tejsav a sejtplazmában; tejsavbaktériumok, vázizomsejtek végzik.','piroszőlősav|piruvát;tejsav|laktát;tejsavbaktérium|baktérium;vázizom|izom,izomsejt','!nonum'],
+['bd44','erjed','Mi a NADH₂ szerepe az erjedési reakciókban?','Hidrogént ad a termékbe, közben NAD⁺-dá oxidálódik.','hidrogén|=h,=h2;=nad+|nad,nad⁺;oxidálód|oxidál,lead','!nonum'],
+['bd45','erjed','Hasonlítsd össze az erjedést és a biológiai oxidációt (oxigén, ATP)!','Erjedés: anaerob, 2 mol ATP; biológiai oxidáció: aerob, 38 mol ATP.','anaerob;=2|=két;aerob;=38','!nonum'],
+['bd46','erjed','Mi a biológiai oxidáció összesített egyenlete?','glükóz + 6 O₂ → 6 CO₂ + 6 H₂O','glükóz;=o2|oxigén;=co2|széndioxid,szén-dioxid;=h2o|víz;=6','!nonum'],
+['bd47','enzim','Mi az enzim–végtermék komplex?','Az enzim az aktív centrumában a már átalakult végtermékekkel, mielőtt azok elhagyják az enzimet.','enzim;végtermék|termék;aktív|centrum,=kötve,megkötve;elhagy|távoz,=lev,=leválnak,kilép,=mielőtt','!nonum'],
+['bd48','glik','Mi történik a fruktóz-1,6-difoszfáttal a glikolízisben?','Két C₃-as molekulára bomlik: glicerinaldehid-3-foszfátra és dihidroxiaceton-foszfátra.','=két|=2,kettő;c3|=3,három,=3c;bomlik|bont,hasad,szétes;glicerinaldehid|=gap,glicerinaldehid-3-foszfát;dihidroxiaceton|=dhap,aceton','!nonum'],
+['bd49','enzim','Mi a denaturálódás (az enzimeknél)?','pH-változás hatására az enzim térszerkezete tönkremegy, ezért nem működik.','=ph|ph-változás,kémhatás;térszerkezet|szerkezet,alak;tönkremegy|megbomlik,megváltozik,=sérül,elveszti;=nem|működésképtelen,=működik,elveszti','!nonum'],
+['bd50','enzim','Hogyan hat a gátlóanyag az enzimre?','Az aktív centrumhoz kötődik, vagy módosítja az enzim szerkezetét, így a szubsztrát nem tud kötődni.','aktív|centrum;kötőd|köt,kapcsolód;módosít|megváltoztat,változtat;szerkezet|alak,térszerkezet;szubsztrát','!nonum'],
+['bd51','termox','Mi jellemzi a mitokondrium mátrixát?','Itt zajlik a citromsavciklus, és itt kicsi a H⁺- (proton-) koncentráció.','citromsav|citrát,krebs;kicsi|kevés,kevesebb,=kis,alacsony;proton|h+,p+,koncentráció','!nonum']
+],
+TFX:[
+['anyagcs','A felépítő folyamatok {energiatermelők|energiaigényesek;energiaigényes}.'],
+['anyagcs','A lebontó folyamatok során ATP keletkezik.'],
+['anyagcs','1 mol ATP lebontásából kb. {300|30} kJ energia szabadul fel.'],
+['anyagcs','Az autotróf szervezetek felépítő folyamatai {szerves|szervetlen} szénforrásból indulnak.'],
+['anyagcs','A heterotróf szervezetek energiaforrása kemotróf.'],
+['enzim','Az enzimek {szénhidrátok|fehérjék}.'],
+['enzim','Az enzimek {növelik|csökkentik} az aktiválási energiát.'],
+['enzim','Az enzimek fokozzák a reakció sebességét.'],
+['enzim','Egy enzim {bármilyen|csak egy adott} reakciót tud katalizálni.'],
+['enzim','Az enzimet a reakció végén változatlanul visszakapjuk.'],
+['enzim','A szubsztrát az enzim {sejtmagjában|aktív centrumában;aktív centrumában} kötődik meg.'],
+['enzim','pH-változás hatására az enzim denaturálódik.'],
+['lebont','Az erjedés {aerob|anaerob} folyamat.'],
+['lebont','A biológiai oxidáció = glikolízis + citromsavciklus + terminális oxidáció.'],
+['lebont','Az erjedés során {38|2} mol ATP keletkezik.'],
+['glik','A glikolízis a {mitokondriumban|sejtplazmában;citoplazmában} zajlik.'],
+['glik','A glikolízis végterméke a {tejsav|piroszőlősav;piruvát}.'],
+['glik','A glikolízisben a NAD⁺ {oxidálódik|redukálódik} NADH₂-vé.'],
+['glik','A fruktóz-1,6-difoszfát két C₃-as molekulára bomlik.'],
+['citrat','A citromsavciklus a mitokondrium {belső membránjában|mátrixában} zajlik.'],
+['citrat','Az acetilcsoport a {citromsavhoz|oxálecetsavhoz} kapcsolódik, és citromsav keletkezik.'],
+['citrat','A citromsavciklus során összesen {2|4} CO₂ keletkezik.'],
+['citrat','Az acetilcsoportot a koenzim-A építi be a ciklusba.'],
+['termox','A terminális oxidáció a mitokondrium belső membránjában zajlik.'],
+['termox','A végső elektronfelvevő a {NAD⁺|O₂;oxigén;O2}.'],
+['termox','A protonok a {mátrixba|membránközti térbe;intermembrán térbe} pumpálódnak.'],
+['termox','Az ATP-szintáz az átáramló protonok energiájából ATP-t szintetizál.'],
+['termox','Az elektrontranszportláncot a {riboszómák|citokrómok} alkotják.'],
+['erjed','Az alkoholos erjedés végterméke etanol és {víz|CO₂;CO2;szén-dioxid}.'],
+['erjed','Tejsavas erjedést végeznek a vázizomsejtek is.'],
+['erjed','{A vázizomsejtek|Az élesztőgombák;élesztőgombák;élesztők;az élesztőgombák és a baktériumok} alkoholos erjedést végeznek.'],
+['erjed','A biológiai oxidáció összesített egyenlete: glükóz + 6 O₂ ⟶ 6 CO₂ + 6 H₂O.']
+],
+GLOSS:[
+['Sejtanyagcsere-folyamatok','Biokémiai reakciósorozatok sejten belül.','b1-anyagcs','biokémiai reakciósorozatok'],
+['Felépítő folyamatok','Kisebb energiatartalmú, egyszerű anyagokból nagyobb molekulájú szerves vegyület; monomerekből polimer; energiaigényes (ATP-bontás). Pl. fehérjeszintézis, DNS-replikáció.','b1-anyagcs','1. Felépítő folyamatok'],
+['Lebontó folyamatok','Nagy méretű szerves vegyületek oxidációjából kisebb energiájú és molekulaméretű vegyületek; energiatermelő (ATP keletkezik).','b1-anyagcs','2. Lebontó folyamatok'],
+['ATP-bontás','−30 kJ energia 1 mol ATP lebontásából.','b1-anyagcs','30 kJ'],
+['Autotróf','Felépítő folyamatai szervetlen szénforrásból indulnak; E-forrás: fototróf, kemotróf.','b1-anyagcs','autotróf'],
+['Heterotróf','Felépítő folyamatai szerves szénforrásból indulnak; E-forrás: kemotróf.','b1-anyagcs','heterotróf'],
+['Fototróf és kemotróf','Az energiaforrás típusai (fény, illetve kémiai energia).','b1-anyagcs','fototróf, kemotróf'],
+['Enzim','Fehérje, amely minden egyes biokémiai átalakuláshoz szükséges.','b1-enzim','Enzimek:'],
+['Biokatalizátor','Az enzim: csökkenti az aktiválási energiát, fokozza a reakció sebességét.','b1-enzim','biokatalizátor'],
+['Aktiválási energia','Az az E, ami a reakció lejátszódásához kell.','b1-enzim','az az E, ami a reakció'],
+['Aktivált állapot','Magasabb E-szint, amire a kiindulási anyagoknak kerülniük kell az átalakuláshoz.','b1-enzim','aktivált állapot'],
+['Szubsztrát','Az enzim aktív centrumába belépő, ott megkötődő és átalakuló anyag.','b1-enzmuk','szubsztrát belép'],
+['Aktív centrum','Az enzim része, ahol a szubsztrát megkötődik; alakja a fehérje térszerkezetéből adódik.','b1-enzmuk','meghatározott alakja'],
+['Enzim–szubsztrát komplex','Az enzimnek megváltozik az alakja, amint a szubsztrát megkötődik.','b1-enzmuk','Enzim–szubsztrát komplex'],
+['Enzim–végtermék komplex','Az enzim a már átalakult végtermékekkel.','b1-enzmuk','Enzim–végtermék komplex'],
+['Fajlagosság (specifikusság)','Egy enzim csak egy adott reakciót tud katalizálni; csak meghatározott térszerkezetű szubsztrát kötődik.','b1-enzmuk','fajlagosak'],
+['Kompartmentum','Az enzimek adott kompartmentumba vannak elkülönítve.','b1-enzmuk','kompartmentumba'],
+['Enzimgátlás','pH-változásra denaturálódik; gátlóanyag az aktív centrumhoz kötődik; gátlóanyag módosítja az enzim szerkezetét.','b1-enzmuk','Az enzimműködés gátlása'],
+['Denaturálódás','Az enzim pH-változásra denaturálódik.','b1-enzmuk','denaturálódik'],
+['Gátlóanyag','Az aktív centrumhoz kötődik, vagy módosítja az enzim szerkezetét → a szubsztrát nem tud kötődni.','b1-enzmuk','aktív centrumhoz kötődik'],
+['Erjedés (fermentáció)','Glikolízis + erjedési reakciók; sejtplazma; 2 mol ATP; anaerob.','b1-lebont','glikolízis + erjedési reakciók'],
+['Biológiai oxidáció (sejtlégzés)','Glikolízis + citromsavciklus + terminális oxidáció; 38 mol ATP; aerob.','b1-lebont','Biológiai oxidáció (sejtlégzés)'],
+['Anaerob','Oxigén nélküli körülmény; ekkor a piroszőlősavból erjedés lesz.','b1-erjed','#b-anaerob'],
+['Aerob','Oxigén jelenlétében; ekkor a piroszőlősav a citromsavciklusba, majd a terminális oxidációba kerül.','b1-erjed','#b-aerob'],
+['Glikolízis','A glükóz lebontása 2 piroszőlősavvá a sejtplazmában; 2 NADH₂ és 2 ATP keletkezik.','b1-glik','Glikolízis'],
+['Glükóz-6-foszfát','Bent tartja a glükózt a sejten belül, aktivált állapotba kerül a glükóz; a foszfátcsoport ATP-bontásból.','b1-glik','glükóz-6-foszfát'],
+['Fruktóz-1,6-difoszfát','C₆-os köztitermék, amely két C₃-as molekulára bomlik.','b1-glik','fruktóz-1,6-difoszfát'],
+['Glicerinaldehid-3-foszfát','C₃-as köztitermék; oxidálódik, közben NADH₂ és ATP keletkezik.','b1-glik','2 glicerinaldehid-3-foszfát'],
+['NAD⁺ / NADH₂','A NAD⁺ redukálódik NADH₂-vé (NADH + H⁺); a NADH₂ a terminális oxidációban adja le a hidrogént.','b1-glik','2 NAD⁺ → 2 NADH₂'],
+['Piroszőlősav','A glikolízis végterméke, C₃: CH₃–CO–COOH.','b1-glik','2 piroszőlősav'],
+['A glikolízis összesített egyenlete','glükóz + 2 NAD⁺ + 2 (ADP + P) ⟶ 2 piroszőlősav + 2 NADH₂ + 2 ATP','b1-glik','Összesített egyenlet'],
+['Citromsavciklus','Citrátkör, Szent-Györgyi–Krebs-ciklus; a mitokondrium mátrixában.','b1-citrat','(citrátkör'],
+['Acetil-koenzim-A (acetil-KoA)','A piroszőlősavból keletkezik (kell: NAD⁺, KoA), közben CO₂ és NADH₂ képződik.','b1-citrat','Piroszőlősav → acetil-KoA'],
+['Koenzim-A (KoA)','Beépíti az acetilcsoportot a ciklusba.','b1-citrat','A KoA építi be'],
+['Oxálecetsav','C₄-es vegyület; az acetilcsoport hozzá kapcsolódik, a ciklus végén újra keletkezik.','b1-citrat','oxálecetsavhoz'],
+['Citromsav','C₆-os vegyület: acetilcsoport + oxálecetsav.','b1-citrat','citromsav (C₆)'],
+['Terminális oxidáció','A mitokondrium belső membránjában; NADH₂ → NAD⁺, e⁻-transzport, O₂ → H₂O, ATP-szintézis.','b1-termox','Terminális oxidáció'],
+['NADH-dehidrogenáz','Oxidálja a NADH₂-t NAD⁺-ra.','b1-termox','① NADH-dehidrogenáz'],
+['Elektrontranszportlánc','A citokrómok alkotják; az e⁻-ok egyre kisebb E-szintre jutnak.','b1-termox','elektrontranszportláncra'],
+['Citokróm','Az elektrontranszportlánc tagja: Fe³⁺ + e⁻ ⇌ Fe²⁺.','b1-termox','②–③ citokróm'],
+['Végső elektronfelvevő','Az O₂: felveszi az e⁻-okat és p⁺-okat → víz.','b1-termox','Végső e⁻-felvevő'],
+['Intermembrán (membránközti) tér','Ide pumpálódnak a protonok, itt nagy a H⁺-koncentráció.','b1-termox','membránközti térbe pumpálását'],
+['Mitokondrium mátrixa','A citromsavciklus helye; itt kicsi a H⁺-koncentráció.','b1-termox','A mátrixban egyre kevesebb'],
+['ATP-szintáz','Kiegyenlíti a koncentrációkülönbséget; az átáramló p⁺-ok E-jából ATP-t szintetizál.','b1-termox','Az ATP-szintáz kiegyenlíti'],
+['A biológiai oxidáció összesített egyenlete','glükóz + 6 O₂ ⟶ 6 CO₂ + 6 H₂O','b1-osszeg','Összesített egyenlet'],
+['Alkoholos erjedés','Élesztőgombák, baktériumok; 2 piroszőlősav → 2 etanol + 2 CO₂.','b1-erjed','Alkoholos erjedés'],
+['Tejsavas erjedés','Tejsavbaktériumok, vázizomsejtek; 2 piroszőlősav → 2 tejsav.','b1-erjed','Tejsavas erjedés']
+],
+GAMES:[['bord','Útvonal-sorrend ★★','Glikolízis, citromsavciklus, enzimműködés: tedd sorba a lépéseket',()=>startOrder(),1],['bproc','Folyamat-nyomozó ★★','Hol zajlik, hány ATP, mi a végtermék? Írd be!',()=>startMulti('bproc','Folyamat-nyomozó',genProc,6),1],['bcarb','Szénatom-számláló ★★★','C-atomszámok és a lebontás számai',()=>startMulti('bcarb','Szénatom-számláló',genCarb,5),1]]};
 const swapArr=(a,b)=>a.splice(0,a.length,...b);
 const swapObj=(o,b)=>{for(const k in o)delete o[k];Object.assign(o,b)};
 /* ---------- tartalom (1. fejezet) ---------- */
@@ -2136,7 +2561,7 @@ function renderEls(){
   <g stroke="var(--ink)" stroke-width="2" fill="none" marker-end="url(#ahp)"><path d="M70 106H150"/><path d="M150 132H70"/><path d="M230 106H306"/><path d="M306 132H230"/><path d="M342 96V52H36V96"/><path d="M36 140V196H342V140"/></g>
   <g text-anchor="middle" style="font-size:14px"><text x="110" y="98">olvadás</text><text x="110" y="152">fagyás</text><text x="268" y="98">forrás</text><text x="268" y="152">lecsapódás</text>${errSvg('e3',1,190,46,top)}<text x="190" y="216">szublimáció (I₂, kámfor, mentol; naftalin)</text></g>`;
  $('#u-p').innerHTML=errSpan('e4',2,fx('e4')==='f'?'kPa':'MPa');
- document.querySelectorAll('[data-err]').forEach(el=>{const id=el.dataset.err;el.innerHTML=errSpan(id,el.dataset.n,fx(id)==='f'?el.dataset.b:el.dataset.a)});
+ NOTES.querySelectorAll('[data-err]').forEach(el=>{const id=el.dataset.err;el.innerHTML=errSpan(id,el.dataset.n,fx(id)==='f'?el.dataset.b:el.dataset.a)});
 }
 function renderStatic(){
  renderStatic3();
@@ -2208,6 +2633,7 @@ function renderStatic(){
 }
 const stchip=id=>fx(id)==='f'?'<span class="st f">javítjuk</span>':fx(id)==='k'?'<span class="st k">marad</span>':'<span class="st w">döntésre vár</span>';
 function renderErrs(){
+ renderBioDyn();
  CHS.forEach(ch=>{const L=ERRS.filter(e=>e.ch===ch&&!BAKED.has(e.id));if(!L.length){const b=EB(ch);if(b)b.innerHTML='';return}const open=L.filter(e=>!fx(e.id));const box=EB(ch);if(!box)return;
   const copyTxt=`${SUBJN[SUBJ].n} füzetlabor, ${ch}. fejezet hibái:\n`+L.map(e=>`${e.n}. ${e.t} → ${fx(e.id)==='f'?'javítsuk':fx(e.id)==='k'?'maradjon így':'nincs döntés'}`).join('\n');
   if(!open.length){box.innerHTML=`<p class="note" style="margin:6px 0">✓ A füzet hibáiról (${L.length}) döntöttél: ${L.filter(e=>fx(e.id)==='f').length} javítva, ${L.filter(e=>fx(e.id)==='k').length} maradt. <button class="back" data-rev="${ch}" style="min-height:36px">Újra megnézem</button> <button class="back" data-cp="${ch}" style="min-height:36px">Döntések másolása</button></p><pre data-cpt="${ch}" hidden style="white-space:pre-wrap;font-size:14px"></pre>`}
@@ -2272,6 +2698,9 @@ $('#search').addEventListener('input',e=>{const q=norm(e.target.value.trim());le
 
 /* ---------- játékok ---------- */
 const ICON={
+bord:'<svg viewBox="0 0 56 56"><rect x="8" y="6" width="40" height="11" rx="4" fill="var(--penbg)" stroke="var(--pen)" stroke-width="2"/><rect x="8" y="22" width="40" height="11" rx="4" fill="var(--hlbg)" stroke="var(--ink)" stroke-width="2"/><rect x="8" y="38" width="40" height="11" rx="4" fill="var(--penbg)" stroke="var(--pen)" stroke-width="2"/><path d="M52 12v30" stroke="var(--red)" stroke-width="2.5"/><path d="M48 38l4 6 4-6" fill="none" stroke="var(--red)" stroke-width="2.5"/></svg>',
+bproc:'<svg viewBox="0 0 56 56"><ellipse cx="28" cy="30" rx="22" ry="14" fill="var(--penbg)" stroke="var(--pen)" stroke-width="2.5"/><path d="M12 30c5-8 8 8 13 0s8 8 13 0 7 6 8 2" fill="none" stroke="var(--pen)" stroke-width="2"/><circle cx="44" cy="12" r="7" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M49 17l5 5" stroke="var(--ink)" stroke-width="3"/></svg>',
+bcarb:'<svg viewBox="0 0 56 56"><path d="M28 8l17 10v20L28 48 11 38V18z" fill="var(--penbg)" stroke="var(--pen)" stroke-width="2.5"/><text x="28" y="34" text-anchor="middle" style="font:800 14px Inter,sans-serif;fill:var(--ink)">C₆</text></svg>',
 hess:'<svg viewBox="0 0 56 56"><path d="M8 40h12M8 40V30M20 40V16M32 40V24M44 40V34" stroke="var(--pen)" stroke-width="5" stroke-linecap="round"/><path d="M6 48H50" stroke="var(--ink)" stroke-width="2.5"/><text x="28" y="12" text-anchor="middle" style="font:800 11px Archivo,sans-serif;fill:var(--red)">ΔH</text></svg>',
 bond:'<svg viewBox="0 0 56 56"><circle cx="14" cy="28" r="9" fill="var(--penbg)" stroke="var(--pen)" stroke-width="2.5"/><circle cx="42" cy="28" r="9" fill="var(--penbg)" stroke="var(--pen)" stroke-width="2.5"/><path d="M23 28h4M30 28h3" stroke="var(--ink)" stroke-width="3"/><path d="M27 18l3 -8M27 38l3 8" stroke="var(--red)" stroke-width="2.5"/></svg>',
 redox:'<svg viewBox="0 0 56 56"><circle cx="14" cy="34" r="10" fill="#9aa3ad" stroke="var(--ink)" stroke-width="2"/><circle cx="42" cy="34" r="10" fill="#2f7fe0" opacity=".6" stroke="var(--ink)" stroke-width="2"/><path d="M14 20C20 6 36 6 42 20" fill="none" stroke="var(--red)" stroke-width="2.5"/><path d="M42 20l-6 -2M42 20l1 -6" stroke="var(--red)" stroke-width="2.5"/><text x="28" y="14" text-anchor="middle" style="font:800 10px Inter,sans-serif;fill:var(--red)">e⁻</text></svg>',
@@ -3130,7 +3559,7 @@ GLOSS.push(...GLOSS3);if(IS_BIO)swapArr(GLOSS,BIO.GLOSS);
 const GL_CH=id=>{const e=document.getElementById(id);const c=e&&e.closest('.chapter');return c?+c.dataset.ch:1};
 let GLF={q:'',ch:'all'};
 function glTarget(sec,find){const s=document.getElementById(sec);if(!s)return null;if(find.startsWith('#'))return document.getElementById(find.slice(1));
- const nf=norm(find);const cand=[...s.querySelectorAll('h2,h3,li,p,td,th,b,figcaption,span.mark,.leaf>b,.node,.eq,.eqlab span,.oxeq')].filter(e=>norm(e.textContent).includes(nf));return cand.find(c=>!cand.some(o=>o!==c&&c.contains(o)))||s}
+ const nf=norm(find);const cand=[...s.querySelectorAll('h2,h3,li,p,td,th,b,figcaption,span.mark,.leaf>b,.node,.eq,.eqlab span,.oxeq,.fs small,.facts span')].filter(e=>!e.classList.contains('cue')&&norm(e.textContent).includes(nf));return cand.find(c=>!cand.some(o=>o!==c&&c.contains(o)))||s}
 let GLORD=null;
 function glOrder(){if(GLORD)return GLORD;const all=[...NOTES.querySelectorAll('.chapter *')];const pos=new Map(all.map((e,i)=>[e,i]));
  GLORD=new Map(GLOSS.map(g=>{const el=glTarget(g[2],g[3]||g[0]);return[g[0],el&&pos.has(el)?pos.get(el):1e9]}));return GLORD}
@@ -3186,6 +3615,129 @@ function renderProgress(){
 }
 
 
+/* ===== BIOLÓGIA: rajzok ===== */
+function bioMk(id,c){return `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`}
+const BT=(x,y,s,st='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="font-size:12px;${st}">${s}</text>`;
+const BBOX=(x,y,w,h,s,st='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--penbg)" stroke="var(--pen)" stroke-width="2"/>${String(s).split('\n').map((l,i,a)=>BT(x+w/2,y+h/2+4+(i-(a.length-1)/2)*14,l,'font-weight:700;'+st)).join('')}`;
+const BAR=(x1,y1,x2,y2,m='bk',c='var(--ink)',w=2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}" fill="none" marker-end="url(#${m})"/>`;
+const BDEFS=`<defs>${bioMk('bk','var(--ink)')}${bioMk('bp','var(--pen)')}${bioMk('br','var(--red)')}${bioMk('bb','#2f7fe0')}</defs>`;
+function renderBio(){
+ if(!$('#b-ediag'))return;
+ /* energiadiagram */
+ {const da=(x,y1,y2,c,m)=>`<path d="M${x} ${y1+5}V${y2-5}" stroke="${c}" stroke-width="2" marker-end="url(#${m})" marker-start="url(#${m}s)"/>`;
+  const mk2=(id,c)=>bioMk(id,c)+`<marker id="${id}s" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+  $('#b-ediag').innerHTML=`<defs>${mk2('eb','#2f7fe0')}${mk2('er','var(--red)')}${mk2('eg','var(--ink)')}${bioMk('ek','var(--ink)')}</defs>
+  <path d="M40 228V14" stroke="var(--ink)" stroke-width="2" marker-end="url(#ek)"/><path d="M40 228H392" stroke="var(--ink)" stroke-width="2" marker-end="url(#ek)"/>
+  <text x="20" y="120" text-anchor="middle" transform="rotate(-90 20 120)" style="font-size:12px">Energia</text>${BT(215,250,'Reakció előrehaladta')}
+  <path d="M110 150H360M175 32H360M175 95H315M250 190H392" stroke="var(--soft)" stroke-dasharray="4 4"/>
+  <path d="M44 150H105C140 150 140 32 175 32C215 32 215 190 250 190H330" fill="none" stroke="#2f7fe0" stroke-width="3"/>
+  <path d="M105 150C140 150 150 95 175 95C200 95 212 190 250 190" fill="none" stroke="var(--red)" stroke-width="2.5"/>
+  <path d="M52 18h18" stroke="#2f7fe0" stroke-width="3"/>${BT(74,22,'enzim nélkül','fill:#2f7fe0;font-weight:700','start')}<path d="M52 36h18" stroke="var(--red)" stroke-width="2.5"/>${BT(74,40,'enzimmel','fill:var(--red);font-weight:700','start')}
+  ${BT(46,168,'reagensek','','start')}${BT(46,182,'CO₂ + H₂O','font-weight:700','start')}${BT(250,208,'végtermék','','start')}${BT(250,222,'H₂CO₃','font-weight:700','start')}
+  ${da(355,32,150,'#2f7fe0','eb')}${BT(349,62,'aktivációs E','fill:#2f7fe0','end')}${BT(349,76,'enzim nélkül','fill:#2f7fe0','end')}
+  ${da(310,95,150,'var(--red)','er')}${BT(304,116,'aktivációs E','fill:var(--red)','end')}${BT(304,130,'enzimmel','fill:var(--red)','end')}
+  ${da(392,150,190,'var(--ink)','eg')}${BT(384,166,'felszabadult E','','end')}${BT(384,180,'reakció közben','','end')}`}
+ /* enzimműködés lépései */
+ {const enz=`<path d="M14 40Q12 104 75 106Q138 104 136 40H114L105 58L96 40H84Q84 58 71 58Q58 58 58 40Z" fill="var(--card)" stroke="var(--ink)" stroke-width="2.2"/>`;
+  const U=(y,c)=>`<path d="M59 ${y}H83V${y+6}A12 12 0 0 1 59 ${y+6}Z" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2.4"/>`;
+  const V=(y,c)=>`<path d="M96 ${y}H114L105 ${y+18}Z" fill="${c}" fill-opacity=".3" stroke="${c}" stroke-width="2.4"/>`;
+  const G='#2e9e4f',B='#2f7fe0',R='#d62839';
+  const P=[[enz+U(8,G)+V(8,G)+BT(30,2,'szubsztrát','font-size:11px','start')+`<path d="M58 6L64 14" stroke="var(--ink)" stroke-width="1.2"/>`+BT(148,2,'aktív centrum','font-size:11px','end')+`<path d="M120 6L108 44" stroke="var(--ink)" stroke-width="1.2"/>`+`<path d="M71 32V36M105 32V36" stroke="var(--ink)" stroke-width="1.5"/>`,'A szubsztrát belép az enzim aktív centrumába.'],
+   [enz+U(40,G)+V(40,G),'<b>Enzim–szubsztrát komplex:</b> az enzimnek megváltozik az alakja, amint a szubsztrát megkötődik.'],
+   [enz+U(40,B)+V(40,R),'<b>Enzim–végtermék komplex</b>'],
+   [enz+`<rect x="18" y="8" width="22" height="20" rx="4" fill="${B}" fill-opacity=".3" stroke="${B}" stroke-width="2.4"/><path d="M118 8L134 28H108Z" fill="${R}" fill-opacity=".3" stroke="${R}" stroke-width="2.4"/>`+BT(76,2,'végtermékek','font-size:11px'),'A végtermékek elhagyják az enzim aktív centrumát (az enzim újra eredeti alakjában).']];
+  $('#b-esteps').innerHTML=P.map(([s,c],i)=>`<figure class="estep"><span class="k">${i+1}</span><svg viewBox="0 -12 150 122" role="img" aria-label="${c.replace(/<[^>]+>/g,'')}">${s}</svg><figcaption>${c}</figcaption></figure>`).join('')}
+ /* lebontás útjai */
+ $('#b-lebontfig').innerHTML=BDEFS+BT(190,18,'glükóz','font-weight:700;font-size:14px')+BAR(190,24,190,40)+BBOX(130,42,120,30,'glikolízis')+BAR(190,72,190,90)+BT(190,106,'piroszőlősav','font-weight:700;font-size:14px')+
+  BAR(160,112,100,140)+BAR(220,112,280,140)+BT(95,156,'anaerob körülmény','font-weight:700;text-decoration:underline;fill:var(--red)')+BT(285,156,'aerob körülmények','font-weight:700;text-decoration:underline;fill:var(--pen)')+
+  BAR(95,162,95,178)+BBOX(20,180,150,44,'erjedési reakciók\n(fermentáció)')+BT(40,248,'– alkoholos erjedés','','start')+BT(40,266,'– tejsavas erjedés','','start')+
+  BAR(285,162,285,178)+BBOX(215,180,140,32,'citromsavciklus')+BAR(285,212,285,232)+BBOX(205,234,160,32,'terminális oxidáció')+
+  `<path d="M14 176V300H176V176" fill="none" stroke="var(--red)" stroke-dasharray="4 4" opacity=".6"/><path d="M200 176V300H372V176" fill="none" stroke="var(--pen)" stroke-dasharray="4 4" opacity=".6"/>`+
+  BT(95,318,'erjedés','fill:var(--red);font-weight:700')+BT(286,318,'biológiai oxidáció','fill:var(--pen);font-weight:700');
+ /* glükóz bejutása */
+ {let s=BDEFS;for(let x=150;x<=350;x+=17){if(x>200&&x<268)continue;s+=`<circle cx="${x}" cy="70" r="6" fill="var(--penbg)" stroke="var(--pen)" stroke-width="1.6"/><path d="M${x-2} 76V88M${x+2} 76V88M${x-2} 98V110M${x+2} 98V110" stroke="var(--pen)" stroke-width="1.3"/><circle cx="${x}" cy="116" r="6" fill="var(--penbg)" stroke="var(--pen)" stroke-width="1.6"/>`}
+  s+=`<rect x="208" y="56" width="54" height="72" rx="10" fill="var(--hlbg)" stroke="var(--ink)" stroke-width="2"/><ellipse cx="235" cy="58" rx="27" ry="7" fill="var(--hlbg)" stroke="var(--ink)" stroke-width="2"/>`+BAR(235,26,235,150,'bk','var(--ink)',2.2)+
+   BT(235,16,'glükóz (C₆)','font-weight:700')+BT(235,166,'glükóz (C₆)','font-weight:700')+`<path d="M262 64L276 44" stroke="var(--ink)" stroke-width="1.2"/>`+BT(268,38,'membránfehérje','font-size:11px','start')+
+   BT(6,40,'extracelluláris tér','','start')+BT(6,54,'(szövetközti)','fill:var(--soft)','start')+BT(6,140,'intracelluláris tér','','start')+BT(6,154,'(sejtplazma)','fill:var(--soft)','start');
+  $('#b-memb').innerHTML=s}
+ /* citromsavciklus */
+ {const node=(x,y,t)=>`<ellipse cx="${x}" cy="${y}" rx="34" ry="20" fill="var(--card)" stroke="var(--pen)" stroke-width="2.2"/>`+BT(x,y+5,t,'font-weight:800;font-size:14px');
+  $('#b-cycle').innerHTML=BDEFS+`<ellipse cx="180" cy="34" rx="52" ry="20" fill="var(--hlbg)" stroke="var(--ink)" stroke-width="2.2"/>`+BT(180,39,'2 C₂–KoA','font-weight:800;font-size:14px')+BT(124,38,'acetil-koenzim-A','fill:var(--soft)','end')+
+   `<path d="M180 54C185 90 210 105 236 116" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#bk)"/>`+
+   `<path d="M120 118C150 102 200 104 226 116" fill="none" stroke="var(--pen)" stroke-width="2.2" marker-end="url(#bp)"/>`+
+   `<path d="M274 148C280 200 250 250 212 268" fill="none" stroke="var(--pen)" stroke-width="2.2" marker-end="url(#bp)"/>`+
+   `<path d="M148 270C112 250 84 200 88 152" fill="none" stroke="var(--pen)" stroke-width="2.2" marker-end="url(#bp)"/>`+
+   node(90,130,'2 C₄')+node(264,130,'2 C₆')+node(180,280,'2 C₅')+BT(90,100,'oxálecetsav','font-weight:700')+BT(266,100,'citromsav','font-weight:700')+
+   `<path d="M266 216L314 266" stroke="var(--ink)" stroke-width="2" marker-end="url(#bk)"/><path d="M114 258L58 300" stroke="var(--ink)" stroke-width="2" marker-end="url(#bk)"/>`+
+   `<ellipse cx="320" cy="288" rx="32" ry="17" fill="var(--card)" stroke="var(--ink)" stroke-width="1.8"/>`+BT(320,293,'2 CO₂','font-weight:700')+
+   `<ellipse cx="44" cy="306" rx="32" ry="17" fill="var(--card)" stroke="var(--ink)" stroke-width="1.8"/>`+BT(44,311,'2 CO₂','font-weight:700')}
+ /* terminális oxidáció */
+ {let s=BDEFS+`<rect x="10" y="84" width="362" height="62" fill="color-mix(in srgb,var(--pen) 12%,transparent)" stroke="var(--pen)" stroke-width="1.5"/>`;
+  const cx=[60,130,200],cxA=310;
+  s+=BT(12,16,'intermembrán tér','font-weight:700','start')+BT(12,30,'nagy konc. H⁺ (p⁺)','fill:var(--red)','start')+BT(12,250,'mátrix','font-weight:700','start')+BT(12,264,'kis konc. H⁺ (p⁺)','fill:var(--soft)','start')+BT(254,112,'belső','fill:var(--pen);font-size:11px')+BT(254,125,'membrán','fill:var(--pen);font-size:11px');
+  cx.forEach((x,i)=>{s+=`<rect x="${x-24}" y="72" width="48" height="86" rx="${i?22:6}" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>`+BT(x,120,(i+1)+'.','font-weight:800;font-size:15px')+BAR(x+14,90,x+14,58,'br','var(--red)',2)+BT(x+14,54,'H⁺','fill:var(--red);font-weight:700')});
+  s+=`<path d="M${cx[0]+18} 140H${cx[1]-18}M${cx[1]+18} 140H${cx[2]-18}" stroke="#2f7fe0" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#bb)"/>`+BT((cx[0]+cx[1])/2,134,'e⁻','fill:#2f7fe0;font-weight:700')+BT((cx[1]+cx[2])/2,134,'e⁻','fill:#2f7fe0;font-weight:700');
+  s+=`<path d="M${cxA-26} 70H${cxA+26}V160H${cxA+8}V120H${cxA-8}V160H${cxA-26}Z" fill="var(--hlbg)" stroke="var(--ink)" stroke-width="2"/>`+BT(cxA,104,'4.','font-weight:800;font-size:15px')+BAR(cxA,34,cxA,200,'br','var(--red)',2.2)+BT(cxA+6,30,'H⁺','fill:var(--red);font-weight:700','start')+BT(cxA,218,'ADP + P → ATP','font-weight:700')+BT(cxA,232,'ATP-szintáz','fill:var(--soft)');
+  s+=BAR(cx[0],176,cx[0],162,'bk','var(--ink)',1.5)+BT(cx[0],190,'NADH₂ → NAD⁺','font-weight:700')+BT(cx[2]-4,190,'O₂ + 4 e⁻ + 4 p⁺','font-weight:700')+BT(cx[2]-4,204,'→ 2 H₂O','font-weight:700')+BAR(cx[2],176,cx[2],162,'bk','var(--ink)',1.5);
+  $('#b-etc').innerHTML=s}
+ renderBioDyn();
+}
+function renderBioDyn(){
+ if(!$('#b-sum'))return;const fixed=IS_BIO&&fx('b2')==='f';
+ let s=BDEFS+BT(60,18,'glükóz','font-weight:700')+BAR(60,24,60,38)+BBOX(15,40,90,28,'glikolízis')+BAR(60,68,60,92)+BT(60,106,'2 piroszőlősav','font-weight:700')+BAR(60,112,60,160)+
+  BAR(56,136,14,136)+BT(8,130,'2 CO₂','font-weight:700','start')+BT(60,176,'2 acetil-KoA','font-weight:700')+BAR(60,182,60,206)+BBOX(15,208,120,28,'citromsavciklus')+BAR(20,236,8,262)+BT(6,278,'4 CO₂','font-weight:700','start')+
+  BAR(105,46,150,46)+BT(154,50,'2 ATP','font-weight:700;fill:var(--pen)','start')+
+  BAR(100,64,170,112)+BAR(66,136,160,124)+BAR(100,208,176,130)+BT(186,128,'NADH₂','font-weight:800;font-size:13px')+
+  `<path d="M90 236C120 250 150 232 160 210" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#bk)"/>`+BT(170,204,'KoA','font-weight:700','start')+
+  BT(300,18,'6 O₂','font-weight:700')+BAR(300,24,300,50)+BBOX(240,52,120,36,'terminális\noxidáció')+BAR(214,128,250,90)+BAR(345,88,355,116)+BT(355,130,'NAD⁺','font-weight:700')+
+  BAR(272,88,272,196)+BT(272,212,'6 H₂O','font-weight:700')+BT(272,226,'(a hidrolízis-','fill:var(--soft);font-size:10.5px')+BT(272,239,'folyamatok miatt nem 12)','fill:var(--soft);font-size:10.5px')+
+  `<path d="M326 88C340 150 350 200 350 262" fill="none" stroke="var(--pen)" stroke-width="2" marker-end="url(#bp)"/>`+BT(350,278,fixed?'34 ATP':'36 ATP','font-weight:800;font-size:14px;fill:var(--pen)')+
+  (fixed?BAR(135,222,170,222,'bp','var(--pen)',2)+BT(174,226,'2 ATP','font-weight:700;fill:var(--pen)','start'):'')+
+  BT(190,318,'glükóz + 6 O₂ ⟶ 6 CO₂ + 6 H₂O','font-weight:800;font-size:13px');
+ $('#b-sum').innerHTML=s;
+}
+/* ===== BIOLÓGIA: játékok ===== */
+const ORD=[
+ ['A glikolízis lépései','glik',['glükóz','glükóz-6-foszfát','fruktóz-6-foszfát','fruktóz-1,6-difoszfát','glicerinaldehid-3-foszfát','glicerinsav-3-foszfát','piroszőlősav']],
+ ['A biológiai oxidáció szakaszai','lebont',['glikolízis','piroszőlősav → acetil-KoA','citromsavciklus','terminális oxidáció']],
+ ['Az enzimműködés lépései','enzim',['a szubsztrát belép az aktív centrumba','enzim–szubsztrát komplex','enzim–végtermék komplex','a végtermékek elhagyják az aktív centrumot']],
+ ['A citromsavciklus szénvázai','citrat',['piroszőlősav (C₃)','acetilcsoport a KoA-n (C₂)','citromsav (C₆)','C₅-ös vegyület (+ CO₂)','oxálecetsav (C₄) (+ CO₂)']],
+ ['A terminális oxidáció lépései','termox',['a NADH₂ oxidálódik NAD⁺-ra','az e⁻-ok az elektrontranszportláncra kerülnek','a felszabaduló E-ból protonok pumpálódnak a membránközti térbe','kialakul a H⁺-koncentrációkülönbség','az ATP-szintázon visszaáramló p⁺-ok E-jából ATP lesz']],
+ ['Út a sejten át a glikolízisig','glik',['glükóz az extracelluláris térben','átjut a membránfehérjén','glükóz a sejtplazmában','glükóz-6-foszfát (ATP-bontással)']]
+];
+let OR={};
+function startOrder(){OR={sets:shuffle(ORD.map((_,i)=>i)).slice(0,3),k:0,pts:0};ordNew()}
+function ordNew(){const s=ORD[OR.sets[OR.k]];let o;do{o=shuffle(s[2].map((_,i)=>i))}while(o.every((v,i)=>v===i));OR.o=o;OR.tries=0;OR.solved=false;ordDraw()}
+function ordDraw(res){const s=ORD[OR.sets[OR.k]],last=OR.k===OR.sets.length-1;
+ stage('Útvonal-sorrend',`<p class="row" style="justify-content:space-between"><span class="topic">${TOPICS[s[1]]}</span><span class="note">${OR.k+1}/${OR.sets.length}</span></p><p>Tedd sorrendbe: <b>${s[0]}</b><br><span class="note">Az első lépés legyen felül.</span></p><ol class="tl">${OR.o.map((v,k)=>{const cls=res?(v===k?' class="good"':' class="bad"'):'';return `<li${cls}><span class="k">${k+1}</span><div><b>${s[2][v]}</b></div><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="arr" data-u="${k}" aria-label="Fel" ${k===0?'disabled':''}>↑</button><button class="arr" data-d="${k}" aria-label="Le" ${k===OR.o.length-1?'disabled':''}>↓</button></div></li>`}).join('')}</ol>
+ <div id="fb">${OR.solved?`<div class="feedback ok"><b>Jó sorrend!</b> ${OR.tries===1?'Elsőre: +20 XP':'+10 XP'}</div><button class="go" id="nx">${last?'Kész, új kör':'Következő'}</button>`:`<button class="go" id="chk">Ellenőrzés</button>${res?'<p class="note">A pirosak rossz helyen vannak. Javíts és ellenőrizd újra.</p>':''}`}</div>`);
+ document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const k=+b.dataset.u;[OR.o[k-1],OR.o[k]]=[OR.o[k],OR.o[k-1]];ordDraw()});
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=+b.dataset.d;[OR.o[k+1],OR.o[k]]=[OR.o[k],OR.o[k+1]];ordDraw()});
+ if($('#chk'))$('#chk').onclick=()=>{OR.tries++;const ok=OR.o.every((v,i)=>v===i);award(s[1],ok,ok?(OR.tries===1?20:10):0);if(ok)OR.solved=true;ordDraw(true)};
+ if($('#nx'))$('#nx').onclick=()=>{if(last){gameDone('bord');startOrder()}else{OR.k++;ordNew()}};
+}
+const PLAZ=['sejtplazma','citoplazma','sejtplazmában','citoplazmában','sejtplazmaban'];
+const PROC=[
+ ['Glikolízis','glik',()=>[{l:'📍 Hol zajlik?',acc:PLAZ,kind:'text'},{l:'⚡ Hány ATP a nyereség (1 glükózra)?',u:'mol',a:2,kind:'num'},{l:'🧪 Mi a végterméke?',acc:['piroszőlősav','piruvát','2 piroszőlősav','piroszolosav'],kind:'text'}]],
+ ['Citromsavciklus','citrat',()=>[{l:'📍 Hol zajlik?',acc:['mitokondrium mátrixa','mitokondrium mátrixában','mátrix','mátrixban','mitokondriummátrix','mitokondrium mátrix'],kind:'text'},{l:'Hány CO₂ keletkezik benne (1 glükózra)?',u:'db',a:4,kind:'num'},{l:'Mihez kapcsolódik az acetilcsoport?',acc:['oxálecetsav','oxálecetsavhoz','oxálacetát'],kind:'text'}]],
+ ['Terminális oxidáció','termox',()=>[{l:'📍 Hol zajlik?',acc:['mitokondrium belső membránja','mitokondrium belső membránjában','belső membrán','belső membránban','mitokondrium belső membrán'],kind:'text'},{l:'⚡ Hány ATP keletkezik benne (a füzet szerint)?',u:'mol',a:fx('b2')==='f'?34:36,kind:'num'},{l:'Mi a végső elektronfelvevő?',acc:['O2','O₂','oxigén','oxigénmolekula'],kind:'text'}]],
+ ['Alkoholos erjedés','erjed',()=>[{l:'📍 Hol zajlik?',acc:PLAZ,kind:'text'},{l:'🦠 Kik végzik? (egyet írj)',acc:['élesztőgombák','élesztőgomba','élesztő','élesztők','baktériumok','baktérium'],kind:'text'},{l:'🧪 Mi a szerves végterméke?',acc:['etanol','alkohol','2 etanol','etil-alkohol'],kind:'text'}]],
+ ['Tejsavas erjedés','erjed',()=>[{l:'📍 Hol zajlik?',acc:PLAZ,kind:'text'},{l:'🦠 Kik végzik? (egyet írj)',acc:['tejsavbaktériumok','tejsavbaktérium','vázizomsejtek','vázizomsejt','izomsejtek','izomsejt','vázizom'],kind:'text'},{l:'🧪 Mi a végterméke?',acc:['tejsav','2 tejsav','laktát'],kind:'text'}]],
+ ['Erjedés (összesen)','lebont',()=>[{l:'🫁 Aerob vagy anaerob?',acc:['anaerob'],kind:'text'},{l:'⚡ Hány ATP a nyereség?',u:'mol',a:2,kind:'num'},{l:'📍 Hol zajlik?',acc:PLAZ,kind:'text'}]],
+ ['Biológiai oxidáció (összesen)','lebont',()=>[{l:'🫁 Aerob vagy anaerob?',acc:['aerob'],kind:'text'},{l:'⚡ Hány ATP a nyereség?',u:'mol',a:38,kind:'num'},{l:'Hány O₂ kell 1 glükózhoz?',u:'mol',a:6,kind:'num'}]]
+];
+function genProc(){const [nm,tp,f]=pickNR(PROC,'bproc');const F=f();
+ return{topic:tp,q:`Folyamat: <b>${nm}</b>`,fields:F,hints:['Gondold végig a füzet Összegzés táblázatát és a folyamat „📍 helyszín” és „⚡ ATP” címkéit.'],
+  sol:`<b>${nm}:</b> `+F.map(x=>`${x.l.replace(/^[^\p{L}\d]+ /u,'')} → <b>${x.kind==='num'?x.a:x.acc[0]}</b>`).join('; ')};
+}
+const CARB=[['glükóz',6],['glükóz-6-foszfát',6],['fruktóz-6-foszfát',6],['fruktóz-1,6-difoszfát',6],['glicerinaldehid-3-foszfát',3],['dihidroxiaceton-foszfát',3],['glicerinsav-3-foszfát',3],['piroszőlősav',3],['acetilcsoport',2],['oxálecetsav',4],['citromsav',6],['etanol',2],['tejsav',3]];
+const CNT=[['Hány piroszőlősav keletkezik 1 glükózból?',2,'glik'],['Hány CO₂ keletkezik, amíg 2 piroszőlősavból 2 acetil-KoA lesz?',2,'citrat'],['Hány CO₂ keletkezik a citromsavciklusban (1 glükózra)?',4,'citrat'],['Hány CO₂ keletkezik összesen 1 glükóz biológiai oxidációjában?',6,'lebont'],['Hány O₂ kell 1 glükóz biológiai oxidációjához?',6,'lebont'],['Hány NADH₂ keletkezik a glikolízisben (1 glükózra)?',2,'glik'],['Hány ATP a glikolízis nyeresége?',2,'glik'],['Hány ATP az erjedés nyeresége?',2,'erjed'],['Hány ATP a biológiai oxidáció nyeresége?',38,'lebont'],['Hány CO₂ keletkezik az alkoholos erjedésben (1 glükózra)?',2,'erjed'],['Hány H₂O keletkezik a biológiai oxidáció összesített egyenlete szerint?',6,'lebont'],['Hány kJ energia szabadul fel 1 mol ATP lebontásából (a füzet szerint)?',30,'anyagcs']];
+function genCarb(){const M=shuffle(CARB.slice()).slice(0,3),C=pickNR(CNT,'bcarb');
+ return{topic:C[2],q:`Hány szénatomos a molekula, és mennyi a kérdezett szám?`,fields:[...M.map(([n,c])=>({l:`C-atomok: <b>${n}</b>`,u:'C',a:c,kind:'num'})),{l:C[0],u:'',a:C[1],kind:'num'}],
+  hints:['A glikolízis C₆ → 2 C₃ (piroszőlősav); az acetilcsoport C₂, az oxálecetsav C₄, a citromsav C₆.','Összesített egyenlet: glükóz + 6 O₂ → 6 CO₂ + 6 H₂O.'],
+  sol:M.map(([n,c])=>`${n}: <b>C${'₀₁₂₃₄₅₆₇₈₉'[c]}</b>`).join(', ')+`; ${C[0]} <b>${C[1]}</b>`};
+}
+
 /* ---------- tantárgyváltó ---------- */
 function subjHref(t){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'jegyzet';return location.pathname+(t==='biosz'?'?t=biosz':'')+'#'+v}
 function renderSubj(){
@@ -3201,7 +3753,7 @@ $('#subjMenu').addEventListener('click',e=>{const a=e.target.closest('.sopt');if
 document.addEventListener('click',e=>{if(!$('#subjMenu').hidden&&!e.target.closest('#subjMenu,#subjBtn'))openSubj(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')openSubj(false)});
 /* ---------- indulás ---------- */
-const start=d=>{if(d&&d.xp!=null&&!S.answers&&(d.subj||'kemia')===SUBJ)load(d);GCH=S.gch||'all';if(GCH!=='all'&&!CHS.includes(+GCH))GCH='all';chip();renderStatic();renderEls();renderErrs();setCh(defCh());renderChapNav();renderSubj();renderHub();route()};
+const start=d=>{if(d&&d.xp!=null&&!S.answers&&(d.subj||'kemia')===SUBJ)load(d);GCH=S.gch||'all';if(GCH!=='all'&&!CHS.includes(+GCH))GCH='all';chip();renderStatic();renderBio();renderEls();renderErrs();setCh(defCh());renderChapNav();renderSubj();renderHub();route()};
 window.claude?.hot?.snapshot?.(()=>Object.assign({},S,{subj:SUBJ}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
