@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kémia füzetlabor</title>
+<script>(()=>{const b=new URLSearchParams(location.search).get('t')==='biosz';document.documentElement.dataset.subj=b?'biosz':'kemia';if(b)document.title='Biológia füzetlabor'})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,600;100,800&family=Caveat:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,6 +18,21 @@
 :root{color-scheme:light dark;--bg:light-dark(#fdfdf9,#0d1226);--grid:light-dark(#dfe7f5,#18203d);--ink:light-dark(#141a2e,#e9edff);--soft:light-dark(#4a5372,#a9b2d6);--pen:light-dark(#1f45c4,#8eaaff);--penbg:light-dark(#e8eeff,#1a2550);--hl:light-dark(#ffe45c,#ffe45c);--hlbg:light-dark(#fff6c2,#3a3410);--red:light-dark(#d62839,#ff6b78);--redbg:light-dark(#ffe6e8,#3d1520);--ok:light-dark(#11804a,#53d690);--okbg:light-dark(#e2f6ea,#123524);--card:light-dark(#ffffff,#141a35);--line:light-dark(#cdd6ea,#2a3460)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
+:root[data-subj=biosz]{--bg:light-dark(#f6fbf2,#0a1a12);--grid:light-dark(#bfdcc6,#1f3f2c);--ink:light-dark(#10251a,#e5f5ea);--soft:light-dark(#4a6354,#a2c3ae);--pen:light-dark(#137345,#6fdca0);--penbg:light-dark(#dff2e5,#123524);--hl:light-dark(#ffb3c7,#ff9fba);--hlbg:light-dark(#ffe9ef,#3c1824);--card:light-dark(#ffffff,#0f2519);--line:light-dark(#c1dbc9,#2a4b38)}
+:root[data-subj=biosz] body{background-image:radial-gradient(circle,var(--grid) 1.5px,transparent 1.8px);background-size:20px 20px}
+:root[data-subj=biosz] #notes-kemia,:root[data-subj=kemia] #notes-biosz{display:none}
+.subj{height:46px;padding:0 8px 0 10px;border-radius:12px;border:2px solid var(--pen);background:var(--penbg);display:flex;align-items:center;gap:3px;font-size:21px;flex:none}
+.subj .caret{font-size:11px;color:var(--pen)}
+.subjmenu{position:fixed;top:66px;left:max(12px,4vw);z-index:25;background:var(--card);border:2px solid var(--pen);border-radius:16px;padding:8px 12px;width:min(310px,calc(100vw - 24px));box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.subjmenu .note{margin:6px 2px}
+.srow{display:flex;gap:6px;margin:6px 0}
+.srow .sopt{flex:1;display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:16px}
+.srow .sopt small{font-weight:500;color:var(--soft);font-size:13px}
+.srow.on .sopt{background:var(--penbg);border-color:var(--pen)}
+.srow .snew{width:50px;flex:none;display:grid;place-items:center;border-radius:12px;border:1.5px solid var(--line);text-decoration:none;color:var(--pen);font-weight:800;font-size:19px}
+.soon{background:var(--card);border:2px dashed var(--pen);border-radius:18px;padding:22px;margin:18px 0;text-align:center}
+.soon .big{font-size:44px;margin:0}
+@media(max-width:420px){.brand small{display:none}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -350,10 +366,12 @@ body.reviewing main{padding-bottom:200px}
 </head>
 <body>
 <header class="bar">
-  <div class="brand">Kémia 11 <small>füzetlabor</small></div>
+  <button class="subj" id="subjBtn" aria-haspopup="true" aria-expanded="false" aria-label="Tantárgy váltása"><span id="subjIco">⚗️</span><span class="caret">▾</span></button>
+  <div class="brand"><span id="bname">Kémia</span> 11 <small>füzetlabor</small></div>
   <div class="chip" id="chip" title="Szint és tapasztalati pont">Szint 1 · 0 XP</div>
   <button class="burger" id="burger" aria-label="Menü megnyitása" aria-expanded="false"><span></span></button>
 </header>
+<div class="subjmenu" id="subjMenu" hidden></div>
 <div class="scrim" id="scrim"></div>
 <nav class="drawer" id="drawer" aria-label="Főmenü">
   <button class="x" id="closeMenu" aria-label="Menü bezárása">×</button>
@@ -368,10 +386,12 @@ body.reviewing main{padding-bottom:200px}
 <main>
 <!-- ============ JEGYZET ============ -->
 <section class="view" id="v-jegyzet">
-  <div class="chsw" id="chsw"><button data-ch="1">1. fejezet</button><button data-ch="2">2. fejezet</button><button data-ch="3">3. fejezet</button></div>
+  <div class="chsw" id="chsw"></div>
   <div class="tools"><input class="search" id="search" type="search" placeholder="Keresés a fejezetben" aria-label="Keresés a jegyzetben"></div>
   <div class="toc" id="toc"></div>
   <p class="note" id="noHit" hidden>Nincs találat erre a szóra.</p>
+<div class="soon" id="soon" hidden><p class="big">🧬</p><h2>A biológia jegyzet hamarosan jön</h2><p>Küldd el a biológiafüzeted fotóit, és ide kerül a digitalizált jegyzet, a fogalomtár és a játékok.</p></div>
+<div id="notes-kemia">
 <div class="chapter" id="ch1" data-ch="1">
   <div class="head">
     <h1>1. fejezet: Az atom felépítése és elektronszerkezete</h1>
@@ -1312,6 +1332,10 @@ body.reviewing main{padding-bottom:200px}
 
 
 
+</div><!-- /notes-kemia -->
+<div id="notes-biosz">
+<!-- BIOLÓGIA FEJEZETEK -->
+</div>
 </section>
 
 <!-- ============ JÁTÉKOK ============ -->
@@ -1327,7 +1351,7 @@ body.reviewing main{padding-bottom:200px}
 <section class="view" id="v-fogalmak">
   <div class="head"><h1>Fogalomtár</h1><p class="note">Minden fogalom külön, betűrendben vagy a jegyzet sorrendjében. Koppints egyre, és a jegyzetben odaugrik, ahol szerepel.</p></div>
   <div class="tools"><input class="search" id="glossSearch" type="search" placeholder="Keresés, pl. hidratáció" aria-label="Keresés a fogalmak között"></div>
-  <div class="chsw" id="glossCh" style="padding-top:4px"><button data-gc="all" class="on">Összes</button><button data-gc="1">1. fejezet</button><button data-gc="2">2. fejezet</button><button data-gc="3">3. fejezet</button><span class="note" id="glossCount" style="align-self:center"></span></div>
+  <div class="chsw" id="glossCh" style="padding-top:4px"></div>
   <div class="chsw" id="glossSort" style="padding-top:4px"><span class="note" style="align-self:center">Sorrend:</span><button data-gs="abc" class="on">A–Z betűrend</button><button data-gs="note">Jegyzet szerint</button></div>
   <div id="glossList"></div>
 </section>
@@ -1342,6 +1366,13 @@ body.reviewing main{padding-bottom:200px}
 
 <script>
 {
+/* ---------- tantárgy ---------- */
+const SUBJ=document.documentElement.dataset.subj==='biosz'?'biosz':'kemia',IS_BIO=SUBJ==='biosz';
+const SUBJN={kemia:{n:'Kémia',ico:'⚗️'},biosz:{n:'Biológia',ico:'🧬'}};
+/* A biológia tartalma ide kerül (fejezetnevek, témakörök, kérdések, fogalmak, hibák, saját játékok). */
+const BIO={CHNAMES:{},TOPICS:{},TOPIC_CH:{},Q:[],CARDS:[],D:[],PAIRS:{},PAIRTOPIC:{},TFX:[],GLOSS:[],ERRS:[],GAMES:[]};
+const swapArr=(a,b)=>a.splice(0,a.length,...b);
+const swapObj=(o,b)=>{for(const k in o)delete o[k];Object.assign(o,b)};
 /* ---------- tartalom (1. fejezet) ---------- */
 const TOPICS={reszecskek:'Elemi részecskék',modellek:'Atommodellek',bohr:'Bohr-modell',kvantum:'Kvantummechanika',palyak:'Atompályák',kszamok:'Kvantumszámok',szabalyok:'Kiépülési szabályok',szerkezet:'Elektronszerkezet'};
 // [id, téma, nehézség, kérdés, [helyes, rossz...], magyarázat]
@@ -1991,6 +2022,7 @@ const GLOSS3=[
 const TOPIC_CH={};Object.keys(TOPICS).forEach(t=>TOPIC_CH[t]=1);Object.keys(TOPICS2).forEach(t=>TOPIC_CH[t]=2);Object.keys(TOPICS3).forEach(t=>TOPIC_CH[t]=3);Object.assign(TOPICS,TOPICS2,TOPICS3);
 Q.push(...Q2);CARDS.push(...CARDS2);D.push(...D2);Object.assign(PAIRS,PAIRS2);Object.assign(PAIRTOPIC,PAIRTOPIC2);
 Q.push(...Q3);CARDS.push(...CARDS3);D.push(...D3);Object.assign(PAIRS,PAIRS3);Object.assign(PAIRTOPIC,PAIRTOPIC3);
+if(IS_BIO){swapObj(TOPICS,BIO.TOPICS);swapObj(TOPIC_CH,{});Object.keys(BIO.TOPICS).forEach(t=>TOPIC_CH[t]=BIO.TOPIC_CH[t]||1);swapArr(Q,BIO.Q);swapArr(CARDS,BIO.CARDS);swapArr(D,BIO.D);swapObj(PAIRS,BIO.PAIRS);swapObj(PAIRTOPIC,BIO.PAIRTOPIC)}
 let GCH='all';const inCh=t=>GCH==='all'||TOPIC_CH[t]===GCH;
 const TIMELINE=[['Démokritosz','oszthatatlan atomok','ókor'],['Arisztotelész','4 őselem','ókor'],['Dalton','modern atomelmélet','1803'],['Thomson','elektron, mazsolás puding','1897'],['Rutherford','atommag, bolygómodell','1911'],['Bohr','kvantált pályák','1913'],['Heisenberg, Schrödinger','kvantummechanikai modell','1925–26']];
 const ELS=[['H','hidrogén'],['He','hélium'],['Li','lítium'],['Be','berillium'],['B','bór'],['C','szén'],['N','nitrogén'],['O','oxigén'],['F','fluor'],['Ne','neon'],['Na','nátrium'],['Mg','magnézium'],['Al','alumínium'],['Si','szilícium'],['P','foszfor'],['S','kén'],['Cl','klór'],['Ar','argon'],['K','kálium'],['Ca','kalcium']];
@@ -2011,7 +2043,7 @@ const config=z=>fill(z).map((k,i)=>k?SUBS[i][0]+sup(k):'').filter(Boolean).join(
 const counts=z=>{const f=fill(z);const shells=new Set(),subs=[];let orb=0;f.forEach((k,i)=>{if(k){shells.add(SUBS[i][0][0]);subs.push(1);orb+=Math.min(k,SUBS[i][1])}});return{h:shells.size,a:subs.length,o:orb}};
 
 /* ---------- állapot ---------- */
-const KEY='kemia11-fuzetlabor-v1';
+const KEY=IS_BIO?'biosz11-fuzetlabor-v1':'kemia11-fuzetlabor-v1';
 let S={xp:0,streak:0,last:'',q:{},c:{},d:{},fix:{},topic:{},games:{},best:{},built:[],answers:0,right:0};
 const load=d=>{if(d&&typeof d==='object')S=Object.assign(S,d);S.d=S.d||{};S.fix=S.fix||{}};
 try{load(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
@@ -2083,6 +2115,7 @@ const ERRS=[
  ,{id:'e11',ch:3,n:2,t:'② feladat: rossz szorzó (a ΔkH helyett a ΔrH kell)',d:'A füzetben <b>Δ<sub>k</sub>H = 163,27 · (−74,9)</b> áll, de 163,27 · (−74,9) ≈ −12 229 kJ, nem −130 975 kJ. A leírt eredmény a metán égésének reakcióhőjével (az ① feladat Δ<sub>r</sub>H = −802,2 kJ/mol értékével) jön ki: 163,27 · (−802,2) = −130 975,194 kJ. A 4 m³ metán elégetésekor felszabaduló hő tehát <b>Q = n · Δ<sub>r</sub>H = 163,27 · (−802,2) ≈ −131 MJ</b>. (Ha a feladat a metán elemeiből való képződéséről szólt volna, akkor a végeredmény lenne rossz: ≈ −12,2 MJ.)'}
 ];
 const REV={on:false,i:0,list:[]};
+if(IS_BIO)swapArr(ERRS,BIO.ERRS);
 const BAKED=new Set(['e1','e2','e3','e4','e5','e6','e7','e8','e9']);
 const fx=id=>BAKED.has(id)?'f':S.fix[id];
 const isCur=id=>REV.on&&REV.list[REV.i]&&REV.list[REV.i].id===id;
@@ -2175,8 +2208,8 @@ function renderStatic(){
 }
 const stchip=id=>fx(id)==='f'?'<span class="st f">javítjuk</span>':fx(id)==='k'?'<span class="st k">marad</span>':'<span class="st w">döntésre vár</span>';
 function renderErrs(){
- [1,2,3].forEach(ch=>{const L=ERRS.filter(e=>e.ch===ch&&!BAKED.has(e.id));if(!L.length){const b=$('#errs'+ch);if(b)b.innerHTML='';return}const open=L.filter(e=>!fx(e.id));const box=$('#errs'+ch);if(!box)return;
-  const copyTxt=`Kémia füzetlabor, ${ch}. fejezet hibái:\n`+L.map(e=>`${e.n}. ${e.t} → ${fx(e.id)==='f'?'javítsuk':fx(e.id)==='k'?'maradjon így':'nincs döntés'}`).join('\n');
+ CHS.forEach(ch=>{const L=ERRS.filter(e=>e.ch===ch&&!BAKED.has(e.id));if(!L.length){const b=EB(ch);if(b)b.innerHTML='';return}const open=L.filter(e=>!fx(e.id));const box=EB(ch);if(!box)return;
+  const copyTxt=`${SUBJN[SUBJ].n} füzetlabor, ${ch}. fejezet hibái:\n`+L.map(e=>`${e.n}. ${e.t} → ${fx(e.id)==='f'?'javítsuk':fx(e.id)==='k'?'maradjon így':'nincs döntés'}`).join('\n');
   if(!open.length){box.innerHTML=`<p class="note" style="margin:6px 0">✓ A füzet hibáiról (${L.length}) döntöttél: ${L.filter(e=>fx(e.id)==='f').length} javítva, ${L.filter(e=>fx(e.id)==='k').length} maradt. <button class="back" data-rev="${ch}" style="min-height:36px">Újra megnézem</button> <button class="back" data-cp="${ch}" style="min-height:36px">Döntések másolása</button></p><pre data-cpt="${ch}" hidden style="white-space:pre-wrap;font-size:14px"></pre>`}
   else box.innerHTML=`<div class="errp"><h2>Hibák a füzetben: ${L.length}</h2><p class="note" style="margin:0">Csak ott jelöltem, ahol a füzet ténylegesen hibás. Végigviszlek rajtuk, és eldöntheted, javítsuk-e.</p><ol>${L.map(e=>`<li><b>${e.t}</b>${stchip(e.id)}</li>`).join('')}</ol><button class="go" data-rev="${ch}" style="margin-top:4px">Végignézem egyesével</button></div>`;
   box.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>{REV.on=true;REV.list=L;const u=L.findIndex(e=>!fx(e.id));REV.i=u<0?0:u;revShow()});
@@ -2192,7 +2225,7 @@ function revShow(){
  $('#rp').onclick=()=>{REV.i--;revShow()};$('#rn').onclick=()=>{REV.i++;revShow()};$('#rx').onclick=()=>revClose(true);
  {const el=document.getElementById('err-'+e.id);window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-Math.max(150,innerHeight*0.3)})}
 }
-function revClose(scroll){const ch=REV.list[0]?REV.list[0].ch:1;REV.on=false;$('#rev').hidden=true;document.body.classList.remove('reviewing');renderEls();renderErrs();if(scroll)$('#errs'+ch).scrollIntoView({block:'start'})}
+function revClose(scroll){const ch=REV.list[0]?REV.list[0].ch:1;REV.on=false;$('#rev').hidden=true;document.body.classList.remove('reviewing');renderEls();renderErrs();if(scroll)EB(ch).scrollIntoView({block:'start'})}
 // energiadiagram
 {const L=[['1s',1,240,0],['2s',1,205,0],['2p',3,188,1],['3s',1,150,0],['3p',3,133,1],['4s',1,98,0],['3d',5,84,2],['4p',3,60,1]];
  const X=[40,110,200];
@@ -2204,9 +2237,11 @@ function revClose(scroll){const ch=REV.list[0]?REV.list[0].ch:1;REV.on=false;$('
  s+=`<defs><marker id="ah4" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs>`;
  $('#diag').innerHTML=s;}
 // fejezetek, tartalomjegyzék, keresés
-const secs=[...document.querySelectorAll('.sec')];
+const EB=ch=>$('#'+(IS_BIO?'berrs':'errs')+ch);
+const NOTES=document.getElementById('notes-'+SUBJ);
+const secs=[...NOTES.querySelectorAll('.sec')];
 let CH=+(S.ch||2);
-function setCh(ch,keep){CH=ch;S.ch=ch;save();document.querySelectorAll('.chapter').forEach(c=>c.classList.toggle('on',+c.dataset.ch===ch));
+function setCh(ch,keep){CH=ch;S.ch=ch;save();NOTES.querySelectorAll('.chapter').forEach(c=>c.classList.toggle('on',+c.dataset.ch===ch));
  document.querySelectorAll('#chsw button,#chapnav summary').forEach(b=>b.classList.toggle('on',+b.dataset.ch===ch));
  const cs=secs.filter(s=>s.closest('.chapter').dataset.ch==ch);
  $('#toc').innerHTML=cs.map(s=>`<button data-s="${s.id}">${s.dataset.t}</button>`).join('');
@@ -2215,9 +2250,14 @@ function setCh(ch,keep){CH=ch;S.ch=ch;save();document.querySelectorAll('.chapter
 $('#chsw').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b){setCh(+b.dataset.ch);window.scrollTo(0,0)}});
 // oldalsó menü: fejezetek → témakörök → altémák
 const CHNAMES={1:'Atomszerkezet és elektronszerkezet',2:'Anyagi halmazok',3:'Kémiai reakciók, termokémia'};
+if(IS_BIO)swapObj(CHNAMES,BIO.CHNAMES);
+const CHS=Object.keys(CHNAMES).map(Number).sort((a,b)=>a-b);
+const defCh=()=>CHS.includes(+S.ch)?+S.ch:(CHS[CHS.length-1]||1);
+$('#chsw').innerHTML=CHS.map(c=>`<button data-ch="${c}">${c}. fejezet</button>`).join('');
+$('#glossCh').innerHTML=`<button data-gc="all" class="on">Összes</button>`+CHS.map(c=>`<button data-gc="${c}">${c}. fejezet</button>`).join('')+`<span class="note" id="glossCount" style="align-self:center"></span>`;
 secs.forEach(s=>s.querySelectorAll('h3').forEach((x,i)=>{if(!x.id)x.id=s.id+'-'+(i+1)}));
 function renderChapNav(){
- $('#chapnav').innerHTML=[1,2,3].map(ch=>{const cs=secs.filter(s=>s.closest('.chapter').dataset.ch==ch);
+ $('#chapnav').innerHTML=CHS.map(ch=>{const cs=secs.filter(s=>s.closest('.chapter').dataset.ch==ch);
   return `<details ${ch===CH?'open':''}><summary class="chap" data-ch="${ch}">${ch}. ${CHNAMES[ch]}</summary><div class="subnav">${cs.map(s=>`<button class="sn" data-ch="${ch}" data-to="${s.id}">${s.dataset.t}</button>${[...s.querySelectorAll('h3')].map(x=>`<button class="sn2" data-ch="${ch}" data-to="${x.id}">${esc(x.textContent.trim())}</button>`).join('')}`).join('')}</div></details>`}).join('');
  document.querySelectorAll('#chapnav summary').forEach(b=>b.classList.toggle('on',+b.dataset.ch===CH));
 }
@@ -2281,11 +2321,16 @@ const GAMES=[
 ['time','Idővonal','Tedd sorba az atommodelleket',()=>startTimeline(),1],
 ['quiz','Kvíz','Feleletválasztós, 10 kérdés',()=>startQuiz(),0]
 ];
+const BIOKEYS=new Set(BIO.GAMES.map(g=>g[0]));GAMES.push(...BIO.GAMES);
+const GEN={def:()=>D.length,tf:()=>TFX.length,flash:()=>CARDS.length,match:()=>Object.keys(PAIRS).length,quiz:()=>Q.length};
+const gAvail=g=>IS_BIO?(BIOKEYS.has(g[0])||(GEN[g[0]]&&GEN[g[0]]()>0)):!BIOKEYS.has(g[0]);
 let timer=null;
 const stopTimer=()=>{if(timer){clearInterval(timer);timer=null}};
 function renderHub(){stopTimer();$('#stage').hidden=true;$('#hub').hidden=false;
-  const chips=`<div class="chsw" id="gch" style="grid-column:1/-1;padding:0"><span class="note" style="align-self:center">Anyag:</span>${[['all','Összes'],[1,'1. fejezet'],[2,'2. fejezet'],[3,'3. fejezet']].map(([v,l])=>`<button data-gc="${v}" class="${GCH==v?'on':''}">${l}</button>`).join('')}</div>`;
-  $('#hub').innerHTML=chips+GAMES.filter(g=>!g[4]||GCH==='all'||g[4]===GCH).map(([k,t,d],i)=>`<button class="game${i===0?' top':''}" data-g="${k}">${ICON[k]}<div><b>${t}</b><span>${d}</span></div></button>`).join('')}
+  const chips=`<div class="chsw" id="gch" style="grid-column:1/-1;padding:0"><span class="note" style="align-self:center">Anyag:</span>${[['all','Összes'],...CHS.map(c=>[c,c+'. fejezet'])].map(([v,l])=>`<button data-gc="${v}" class="${GCH==v?'on':''}">${l}</button>`).join('')}</div>`;
+  const GL=GAMES.filter(g=>gAvail(g)&&(!g[4]||GCH==='all'||g[4]===GCH));
+  if(!GL.length){$('#hub').innerHTML=(CHS.length?chips:'')+`<div class="soon" style="grid-column:1/-1"><p class="big">${SUBJN[SUBJ].ico}</p><h2>Még nincsenek játékok</h2><p>A játékok a jegyzet anyagából készülnek. Amint megvan a ${SUBJN[SUBJ].n.toLowerCase()} jegyzet, itt lesznek.</p></div>`;return}
+  $('#hub').innerHTML=chips+GL.map(([k,t,d],i)=>`<button class="game${i===0?' top':''}" data-g="${k}">${ICON[k]}<div><b>${t}</b><span>${d}</span></div></button>`).join('')}
 $('#hub').addEventListener('click',e=>{const c=e.target.closest('[data-gc]');if(c){GCH=c.dataset.gc==='all'?'all':+c.dataset.gc;S.gch=GCH;save();renderHub();return}const b=e.target.closest('[data-g]');if(!b)return;const g=GAMES.find(x=>x[0]===b.dataset.g);$('#hub').hidden=true;$('#stage').hidden=false;g[3]();$('#stage').scrollIntoView({block:'start'})});
 const numIn=s=>parseFloat(String(s).replace(/\s/g,'').replace(/[−–—‒]/g,'-').replace(',','.'));
 const stage=(title,body)=>{$('#stage').innerHTML=`<div class="stagebar"><h2>${title}</h2><button class="back" id="back">← Játékok</button></div>${body}`;$('#back').onclick=renderHub;
@@ -2553,7 +2598,7 @@ const TFX=[
 ['tomeny','A tömegszázaléknál az oldott anyag tömegét az {oldószer|oldat} tömegével osztjuk.'],['tomeny','Tiszta víz esetén a keverési egyenletben w = {100|0} %.'],['tomeny','Az anyagmennyiség-koncentráció mértékegysége mol/dm³.'],
 ['kolloid','A kolloid részecskék mérete {1 nm alatti|1–1000 nm;1-1000 nm;1-1000}.'],['kolloid','A durva diszperz rendszerek magától {nem ülepszenek|ülepszenek;leülepszenek}.'],['kolloid','A flokkuláció jelentése {ülepedés|pelyhesedés}.'],['kolloid','Hűtéssel a szolból {szuszpenzió|gél} lesz.'],['kolloid','A kolloidok szórják a fényt (Tyndall-jelenség).'],['kolloid','A micella gömb alakú, kolloid méretű molekulaasszociátum.']
 ];
-TFX.push(...TFX3);
+TFX.push(...TFX3);if(IS_BIO)swapArr(TFX,BIO.TFX);
 const tfParse=s=>{const m=s.match(/\{([^|}]+)\|([^}]+)\}/);if(!m)return{ok:true,pre:s};return{ok:false,pre:s.slice(0,m.index),wrong:m[1],right:m[2].split(';'),post:s.slice(m.index+m[0].length).replace(/^ +/,' ')}};
 const tfClean=s=>nrm(s).replace(/[\s,.\-–()]/g,'');
 let TX;
@@ -3081,13 +3126,13 @@ const GLOSS=[
 ['Szol–gél átalakulás','Hűtéssel szolból gél, melegítéssel vissza (húsleves ⇄ kocsonya).','s2-szolgel','szol'],
 ['Adszorpció','Felületi megkötődés; kolloidoknál a nagy fajlagos felület miatt jellemző.','s2-szolgel','Adszorpció']
 ];
-GLOSS.push(...GLOSS3);
-const GL_CH=id=>id.startsWith('s3-')?3:id.startsWith('s2-')?2:1;
+GLOSS.push(...GLOSS3);if(IS_BIO)swapArr(GLOSS,BIO.GLOSS);
+const GL_CH=id=>{const e=document.getElementById(id);const c=e&&e.closest('.chapter');return c?+c.dataset.ch:1};
 let GLF={q:'',ch:'all'};
 function glTarget(sec,find){const s=document.getElementById(sec);if(!s)return null;if(find.startsWith('#'))return document.getElementById(find.slice(1));
  const nf=norm(find);const cand=[...s.querySelectorAll('h2,h3,li,p,td,th,b,figcaption,span.mark,.leaf>b,.node,.eq,.eqlab span,.oxeq')].filter(e=>norm(e.textContent).includes(nf));return cand.find(c=>!cand.some(o=>o!==c&&c.contains(o)))||s}
 let GLORD=null;
-function glOrder(){if(GLORD)return GLORD;const all=[...document.querySelectorAll('#ch1 *, #ch2 *, #ch3 *')];const pos=new Map(all.map((e,i)=>[e,i]));
+function glOrder(){if(GLORD)return GLORD;const all=[...NOTES.querySelectorAll('.chapter *')];const pos=new Map(all.map((e,i)=>[e,i]));
  GLORD=new Map(GLOSS.map(g=>{const el=glTarget(g[2],g[3]||g[0]);return[g[0],el&&pos.has(el)?pos.get(el):1e9]}));return GLORD}
 function renderGloss(){
  const nq=norm(GLF.q.trim());const byNote=S.glsort==='note';
@@ -3095,7 +3140,7 @@ function renderGloss(){
  let items=GLOSS.map(g=>({t:g[0],d:g[1],s:g[2],f:g[3]||g[0],ch:GL_CH(g[2])})).filter(g=>(GLF.ch==='all'||g.ch===GLF.ch)&&(!nq||norm(g.t+' '+g.d).includes(nq)));
  const card=g=>`<button class="glc" data-s="${g.s}" data-f="${esc(g.f)}"><b>${esc(g.t)}</b><span>${esc(g.d)}</span><small>${g.ch}. fejezet · ${esc(document.getElementById(g.s)?.dataset.t||'')} →</small></button>`;
  let html='';
- if(!items.length)html='<p class="note">Nincs ilyen fogalom.</p>';
+ if(!items.length)html=GLOSS.length?'<p class="note">Nincs ilyen fogalom.</p>':'<p class="note">Még nincsenek fogalmak ebből a tantárgyból. A jegyzettel együtt kerülnek ide.</p>';
  else if(byNote){const O=glOrder();items.sort((a,b)=>O.get(a.t)-O.get(b.t));const groups=[];items.forEach(g=>{const last=groups[groups.length-1];if(last&&last.s===g.s)last.items.push(g);else groups.push({s:g.s,ch:g.ch,items:[g]})});
   html=groups.map((G,k)=>{const sec=document.getElementById(G.s);const num=sec?.querySelector('.num')?.textContent||'';return `${k===0||groups[k-1].ch!==G.ch?`<h2 class="glch">${G.ch}. fejezet</h2>`:''}<h3 class="glh glsec"><span class="num">${num}</span>${esc(sec?.dataset.t||'')}</h3><div class="glgrid">${G.items.map(card).join('')}</div>`}).join('')}
  else{items.sort((a,b)=>a.t.localeCompare(b.t,'hu'));const groups={};items.forEach(g=>{const L=g.t.replace(/^[^\p{L}]+/u,'')[0].toUpperCase();(groups[L]=groups[L]||[]).push(g)});
@@ -3136,11 +3181,28 @@ function renderProgress(){
   $('#weak').onclick=()=>{const ids=weak.map(w=>w.t);location.hash='jatekok';setTimeout(()=>{$('#hub').hidden=true;$('#stage').hidden=false;const items=Q.filter(q=>ids.includes(q[1]));QZ={list:pick(items,S.q,10).sort((a,b)=>a[2]-b[2]),i:0,ok:0,wrong:[],topic:null};quizStep()},0)};
   $('#reset').onclick=()=>{$('#rst').innerHTML=`<p><b>Biztosan törlöd az összes XP-t és eredményt?</b></p><div class="row"><button class="danger" id="yes">Igen, nullázom</button><button class="back" id="no">Mégse</button></div>`;
     $('#yes').onclick=()=>{S={xp:0,streak:0,last:'',q:{},c:{},d:{},fix:{},topic:{},games:{},best:{},built:[],answers:0,right:0};save();renderEls();renderErrs();chip();renderProgress()};$('#no').onclick=renderProgress};
+ const ps=[...$('#prog').querySelectorAll(':scope>section.sec')];if(IS_BIO&&ps[2])ps[2].remove();
+ if(!rows.length){if(ps[1])ps[1].remove();ps[0].innerHTML=`<h2>Témakörök</h2><p class="note">Még nincs anyag ebből a tantárgyból. Amint feltöltjük a jegyzetet, itt látod a témakörönkénti tudásodat.</p>`}
 }
 
+
+/* ---------- tantárgyváltó ---------- */
+function subjHref(t){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'jegyzet';return location.pathname+(t==='biosz'?'?t=biosz':'')+'#'+v}
+function renderSubj(){
+ $('#bname').textContent=SUBJN[SUBJ].n;$('#subjIco').textContent=SUBJN[SUBJ].ico;
+ const empty=!CHS.length;$('#soon').hidden=!empty;$('#chsw').hidden=empty;$('#toc').hidden=empty;document.querySelector('#v-jegyzet .tools').hidden=empty;
+ if(empty)$('#chapnav').innerHTML='<p class="note">Még nincs feltöltött fejezet.</p>';
+ if(IS_BIO)$('#glossSearch').placeholder='Keresés a fogalmak között';
+}
+function openSubj(o){const m=$('#subjMenu');if(o){m.innerHTML='<p class="note"><b>Tantárgy</b></p>'+['kemia','biosz'].map(t=>`<div class="srow${t===SUBJ?' on':''}"><a class="sopt" href="${subjHref(t)}" data-t="${t}">${SUBJN[t].ico} ${SUBJN[t].n}${t===SUBJ?' <small>itt vagy</small>':''}</a><a class="snew" href="${subjHref(t)}" target="_blank" rel="noopener" aria-label="${SUBJN[t].n} megnyitása új lapon" title="Megnyitás új lapon">↗</a></div>`).join('')+'<p class="note">A ↗ új lapon nyitja meg, így a két tantárgy egyszerre is nyitva lehet. A haladás tantárgyanként külön mentődik.</p>'}
+ m.hidden=!o;$('#subjBtn').setAttribute('aria-expanded',o)}
+$('#subjBtn').addEventListener('click',e=>{e.stopPropagation();openSubj($('#subjMenu').hidden)});
+$('#subjMenu').addEventListener('click',e=>{const a=e.target.closest('.sopt');if(a&&a.dataset.t===SUBJ){e.preventDefault();openSubj(false)}});
+document.addEventListener('click',e=>{if(!$('#subjMenu').hidden&&!e.target.closest('#subjMenu,#subjBtn'))openSubj(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openSubj(false)});
 /* ---------- indulás ---------- */
-const start=d=>{if(d&&d.xp!=null&&!S.answers)load(d);GCH=S.gch||'all';chip();renderStatic();renderEls();renderErrs();setCh(+(S.ch||2));renderChapNav();renderHub();route()};
-window.claude?.hot?.snapshot?.(()=>S);
+const start=d=>{if(d&&d.xp!=null&&!S.answers&&(d.subj||'kemia')===SUBJ)load(d);GCH=S.gch||'all';if(GCH!=='all'&&!CHS.includes(+GCH))GCH='all';chip();renderStatic();renderEls();renderErrs();setCh(defCh());renderChapNav();renderSubj();renderHub();route()};
+window.claude?.hot?.snapshot?.(()=>Object.assign({},S,{subj:SUBJ}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
