@@ -1509,7 +1509,7 @@ body.reviewing main{padding-bottom:200px}
       <li>Az elektronok egyre kisebb E-szintre jutnak; a felszabaduló energia fedezi a protonok membránközti térbe pumpálását.</li>
       <li><b>Végső e⁻-felvevő: O₂</b>, felveszi az e⁻-okat és a p⁺-okat → <b>vízmolekula</b> keletkezik: O₂ + 4 e⁻ + 4 p⁺ → 2 H₂O.</li>
       <li>A mátrixban egyre kevesebb p⁺, a membránközti térben egyre több → <b>koncentrációkülönbség</b>.</li>
-      <li>Az <b>ATP-szintáz</b> kiegyenlíti a koncentrációkülönbséget: az átáramló p⁺-ok E-jából ATP-t szintetizál <span data-err="b2" data-n="2" data-a="(36 mol)" data-b="(34 mol)"></span></li>
+      <li>Az <b>ATP-szintáz</b> kiegyenlíti a koncentrációkülönbséget: az átáramló p⁺-ok E-jából ATP-t szintetizál (36 mol)</li>
     </ol>
   </article>
 
@@ -1531,7 +1531,7 @@ body.reviewing main{padding-bottom:200px}
       <div class="leaf bio-b"><h3 style="margin-top:0">🥛 Tejsavas erjedés</h3>
         <div class="facts"><span>📍 sejtplazma</span><span>🦠 tejsavbaktériumok, vázizomsejtek</span></div>
         <p><b>2 piroszőlősav → 2 tejsav</b></p>
-        <p class="eq" style="font-size:16px">2 CH₃–CO–COOH ⟶<br><span data-err="b1" data-n="1" data-a="2 CH₃–C&lt;span class=&quot;circ&quot;&gt;H&lt;/span&gt;(O&lt;span class=&quot;circ&quot;&gt;H&lt;/span&gt;)–COO" data-b="2 CH₃–C&lt;span class=&quot;circ&quot;&gt;H&lt;/span&gt;(O&lt;span class=&quot;circ&quot;&gt;H&lt;/span&gt;)–COOH"></span></p>
+        <p class="eq" style="font-size:16px">2 CH₃–CO–COOH ⟶<br>2 CH₃–C<span class="circ">H</span>(O<span class="circ">H</span>)–COO</p>
         <p class="note">↑ NADH₂ —ox.→ NAD⁺</p>
       </div>
     </div>
@@ -1540,7 +1540,7 @@ body.reviewing main{padding-bottom:200px}
       <thead><tr><th></th><th>Erjedés</th><th>Biológiai oxidáció</th></tr></thead>
       <tbody>
         <tr><th>🫁 oxigénigény</th><td id="b-anaerob">anaerob</td><td id="b-aerob">aerob</td></tr>
-        <tr><th>⚡ ATP-nyereség</th><td>2 mol</td><td><span data-err="b2" data-n="2" data-a="36 + 2 mol (38)" data-b="34 + 2 + 2 mol (38)"></span></td></tr>
+        <tr><th>⚡ ATP-nyereség</th><td>2 mol</td><td>36 + 2 mol (38)</td></tr>
         <tr><th>🧪 végtermékek</th><td>2 etanol + 2 CO₂<br><b>vagy</b><br>2 tejsav</td><td>6 CO₂ + 6 H₂O</td></tr>
         <tr><th>📍 helyszín</th><td>sejtplazma</td><td>sejtplazma, mitokondrium mátrixa, belső membránja</td></tr>
       </tbody>
@@ -1702,7 +1702,7 @@ body.reviewing main{padding-bottom:200px}
     <h3>② Az AS-ak szállítómolekulához kapcsolódása</h3>
     <ul class="pen"><li>a <b>tRNS</b> egyik végéhez</li><li>minden tRNS-re külön enzim rakja rá a megfelelő AS-at (specifikusan)</li><li>az antikodonoktól függően különböző AS-ak kapcsolódnak</li></ul>
     <h3>③ A riboszóma és az mRNS összekapcsolódása</h3>
-    <ul class="pen"><li>a riboszóma alkotóelemei: <span data-err="b4" data-n="2" data-a="mRNS, fehérje" data-b="rRNS (riboszomális RNS), fehérje"></span></li>
+    <ul class="pen"><li>a riboszóma alkotóelemei: mRNS, fehérje</li>
       <li>2 részre osztható ↳ <b>nagy és kis alegység</b> ↳ ezek közé fűződik be az mRNS</li></ul>
     <h3>④ A fehérjelánc (polipeptidlánc) kialakulása</h3>
     <ol class="steps">
@@ -1762,10 +1762,7 @@ const SUBJN={kemia:{n:'Kémia',ico:'⚗️'},biosz:{n:'Biológia',ico:'🧬'}};
 const BIO={CHNAMES:{1:'Sejtanyagcsere-folyamatok'},
 TOPICS:{anyagcs:'Felépítő és lebontó folyamatok',enzim:'Enzimek',lebont:'Szerves anyagok lebontása',glik:'Glikolízis',citrat:'Citromsavciklus',termox:'Terminális oxidáció',erjed:'Erjedés, összegzés'},
 TOPIC_CH:{},
-ERRS:[
- {id:'b1',ch:1,n:1,t:'A tejsav képletéből hiányzik egy H',d:'A füzetben a tejsavas erjedés terméke <b>CH₃–CH(OH)–COO</b>. A tejsav karboxilcsoportja –COOH, ahogy a piroszőlősavnál (–COOH) a füzet is helyesen írja: <b>2 CH₃–CH(OH)–COOH</b>.'},
- {id:'b2',ch:1,n:2,t:'Az ATP-k megoszlása (36 a terminális oxidációban)',d:'A 38 mol ATP összesen jó, de a tankönyvi bontás: <b>glikolízis 2 + citromsavciklus 2 + terminális oxidáció 34 = 38</b>. A füzetben a terminális oxidáció 36 ATP-t kap, a citromsavciklus ATP-je pedig kimarad. Ha az órán 36-ot tanultatok, nyugodtan maradhat így.'}
-],
+ERRS:[],
 Q:[
 ['bq01','anyagcs',1,'Mik a sejtanyagcsere-folyamatok?',['biokémiai reakciósorozatok sejten belül','a sejtek osztódása','a tápanyagok felvétele a bélből','a hormonok termelése'],'Sejtanyagcsere-folyamatok: biokémiai reakciósorozatok sejten belül.'],
 ['bq02','anyagcs',1,'Milyenek energetikailag a felépítő folyamatok?',['energiaigényesek (ATP-bontás)','energiatermelők','energiasemlegesek','mindig fényt igényelnek'],'Felépítő: energiaigényes; lebontó: energiatermelő.'],
@@ -1970,10 +1967,6 @@ GAMES:[['bord','Útvonal-sorrend ★★','Glikolízis, citromsavciklus, enzimmű
 BIO.CHNAMES[2]='Fotoszintézis és fehérjeszintézis';
 Object.assign(BIO.TOPICS,{pigment:'Fényelnyelő pigmentek',fenysz:'Fotoszintézis: fényszakasz',sotet:'Sötétszakasz (Calvin-ciklus)',genkod:'A genetikai kód',transzkr:'Átírás (transzkripció)',transzl:'Átfordítás (transzláció)'});
 ['pigment','fenysz','sotet','genkod','transzkr','transzl'].forEach(t=>BIO.TOPIC_CH[t]=2);
-BIO.ERRS.push(
- {id:'b3',ch:2,n:1,t:'Calvin-ciklus: 2 C₃-ból 1 C₆ lesz, nem 2',d:'A füzet ábráján a ciklusból kilépő <b>2 C₃</b> (glicerinaldehid-3-foszfát) után <b>2 C₆</b> (glükóz-6-foszfát) áll. 2 × 3 szénatomból csak <b>1 C₆</b> lehet: 6 CO₂-ből 1 glükóz keletkezik (6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂).'},
- {id:'b4',ch:2,n:2,t:'A riboszóma rRNS-ből és fehérjéből áll',d:'A füzetben a riboszóma alkotóelemei: <b>mRNS, fehérje</b>. A riboszómát <b>riboszomális RNS (rRNS)</b> és fehérjék alkotják; az mRNS csak „befűződik” a két alegység közé, ahogy a füzet következő sora is írja.'}
-);
 BIO.Q.push(
 ['bq47','pigment',1,'Melyik színtartományt verik vissza a klorofillok?',['zöld','kék','vörös','ibolya'],'2 elnyelési maximumuk van, a zöld színtartományt visszaverik.'],
 ['bq48','pigment',1,'Melyik tartományban nyelnek el a karotinoidok?',['kék','zöld','vörös','infravörös'],'A karotinoidok a kék tartományban nyelnek el.'],
@@ -2018,7 +2011,7 @@ BIO.Q.push(
 ['bq87','transzl',2,'Melyik helyről válik le az üres tRNS?',['E-hely','A-hely','P-hely','kis alegység'],'Az E-helyre kerül a tRNS és leválik.'],
 ['bq88','transzl',2,'Milyen kötés kapcsolja össze az aminosavakat?',['peptidkötés','hidrogénkötés','glikozidkötés','foszfodiészter-kötés'],'Az AS-ak peptidkötéssel kapcsolódnak.'],
 ['bq89','transzl',3,'Mennyi ATP-t igényel a transzláció?',['az aminosavak számának 4-szeresét','annyit, ahány aminosav van','2 ATP-t összesen','38 ATP-t'],'ATP-igényes: az AS-ak számának 4-szerese.'],
-['bq90','transzl',2,'Miből áll a riboszóma?',['rRNS-ből és fehérjékből','mRNS-ből és fehérjékből','csak DNS-ből','csak fehérjékből'],'Nagy és kis alegység, köztük fűződik be az mRNS.']
+['bq90','transzl',2,'Miből áll a riboszóma?',['mRNS-ből és fehérjéből','DNS-ből és fehérjéből','csak DNS-ből','csak fehérjékből'],'A riboszóma alkotóelemei: mRNS, fehérje; nagy és kis alegység, köztük fűződik be az mRNS.']
 );
 BIO.CARDS.push(
 ['bc23','pigment','Gyűjtőpigmentek','Gerjesztődnek, továbbítják a fotonok energiáját; nem képesek a fényenergiát átalakítani'],['bc24','pigment','Reakciócentrum','Klorofill-a; fehérjékhez kapcsolódik; az elnyelt fényenergiát kémiai energiává alakítja'],['bc25','pigment','PS I. és PS II.','PS I: karotin, klorofill-b, 700 nm · PS II: xantofill, klorofill-b, 680 nm'],
@@ -2070,7 +2063,7 @@ BIO.D.push(
 ['bd85','transzl','Mi az aminosavak aktiválása?','A sejtplazmában az AS-hoz AMP kapcsolódik (ATP + AS → AS–AMP + PP); ez kell a későbbi peptidkötéshez.','sejtplazma|citoplazma;=amp|=atp;peptidkötés|peptid,kötés','!nonum'],
 ['bd86','transzl','Mi a tRNS szerepe?','Szállítómolekula: egyik végéhez a megfelelő AS kapcsolódik (enzim rakja rá specifikusan), antikodonjával az mRNS kodonjához kötődik.','szállít|visz;aminosav|=as;antikodon;kodon|mrns','!nonum'],
 ['bd87','transzl','Mi az antikodon?','A tRNS bázishármasa, amely komplementer az mRNS kodonjával.','trns;komplementer|kiegészítő,párosod,illeszked;kodon|mrns','!nonum'],
-['bd88','transzl','Hogyan épül fel a riboszóma?','rRNS-ből és fehérjéből áll; nagy és kis alegységre osztható, ezek közé fűződik be az mRNS.','rrns|riboszomális;fehérje;nagy|alegység;kis|alegység;mrns|befűződ','!nonum'],
+['bd88','transzl','Hogyan épül fel a riboszóma?','Alkotóelemei: mRNS és fehérje; nagy és kis alegységre osztható, ezek közé fűződik be az mRNS.','mrns;fehérje;nagy|alegység;kis|alegység;mrns|befűződ','!nonum'],
 ['bd89','transzl','Mi történik a riboszóma A-, P- és E-helyén?','Az új tRNS az A-helyre érkezik, az AS-ak peptidkötéssel kapcsolódnak, a tRNS a P-helyre, majd az E-helyre kerül, és leválik.','=a|a-hely,a-helyre;=p|p-hely,p-helyre;=e|e-hely,e-helyre;peptidkötés|kötés;leválik|=levál,távozik,kilép','!nonum'],
 ['bd90','transzl','Hogyan kezdődik és fejeződik be a lánc?','Mindig az AUG (metionin) kodonnál kezdődik; olyan kodonnál (stopkodon: UAA, UAG, UGA) fejeződik be, amelyhez nincs megfelelő antikodonú tRNS.','=aug|metionin;stop|stopkodon,=uaa,=uag,=uga;trns|antikodon,=nincs','!nonum'],
 ['bd91','transzl','Mi a kodonszótár?','Megmutatja, hogy az mRNS adott tripletjéhez melyik aminosav kapcsolódik.','mrns|kodon;triplet|bázishármas;aminosav|=as','!nonum'],
@@ -2105,7 +2098,7 @@ BIO.TFX.push(
 ['transzl','A láncindító kodon az {UAA|AUG}.'],
 ['transzl','Az új tRNS a riboszóma {E-helyére|A-helyére} érkezik.'],
 ['transzl','Az aminosavakat peptidkötés kapcsolja össze.'],
-['transzl','A riboszóma {mRNS-ből|rRNS-ből;riboszomális RNS-ből} és fehérjéből áll.'],
+['transzl','A riboszóma {DNS-ből|mRNS-ből} és fehérjéből áll.'],
 ['transzl','Az aminosavak aktiválása a sejtplazmában történik.']
 );
 BIO.GLOSS.push(
@@ -2146,7 +2139,7 @@ BIO.GLOSS.push(
 ['Aminosav-aktiválás','ATP + AS → AS–AMP + PP a sejtplazmában.','b2-transzl','Az aminosavak (AS) aktiválása'],
 ['tRNS','Szállítómolekula: egyik végén a megfelelő AS, antikodonja az mRNS kodonjához illeszkedik.','b2-transzl','szállítómolekulához'],
 ['Antikodon','A tRNS bázishármasa, komplementer az mRNS kodonjával.','b2-transzl','antikodonokkal'],
-['Riboszóma','rRNS-ből és fehérjéből áll; nagy és kis alegység, köztük az mRNS.','b2-transzl','A riboszóma és az mRNS'],
+['Riboszóma','Alkotóelemei: mRNS, fehérje; nagy és kis alegység, köztük az mRNS.','b2-transzl','A riboszóma és az mRNS'],
 ['A-, P- és E-hely','A: ide érkezik a tRNS; P: itt kapcsolódik a lánc; E: innen válik le a tRNS.','b2-transzl','A-helyre'],
 ['Peptidkötés','Az aminosavakat kapcsolja össze a riboszómán.','b2-transzl','peptidkötéssel'],
 ['Stopkodon','UAA, UAG, UGA: nincs hozzá megfelelő antikodonú tRNS → láncbefejezés.','b2-transzl','Láncbefejezés:'],
@@ -4063,7 +4056,7 @@ function renderBio(){
  renderBioDyn();
 }
 function renderBioDyn(){
- if(!$('#b-sum'))return;const fixed=IS_BIO&&fx('b2')==='f';
+ if(!$('#b-sum'))return;const fixed=false;
  let s=BDEFS+BT(60,18,'glükóz','font-weight:700')+BAR(60,24,60,38)+BBOX(15,40,90,28,'glikolízis')+BAR(60,68,60,92)+BT(60,106,'2 piroszőlősav','font-weight:700')+BAR(60,112,60,160)+
   BAR(56,136,14,136)+BT(8,130,'2 CO₂','font-weight:700','start')+BT(60,176,'2 acetil-KoA','font-weight:700')+BAR(60,182,60,206)+BBOX(15,208,120,28,'citromsavciklus')+BAR(20,236,8,262)+BT(6,278,'4 CO₂','font-weight:700','start')+
   BAR(105,46,150,46)+BT(154,50,'2 ATP','font-weight:700;fill:var(--pen)','start')+
@@ -4101,7 +4094,7 @@ const PLAZ=['sejtplazma','citoplazma','sejtplazmában','citoplazmában','sejtpla
 const PROC=[
  ['Glikolízis','glik',()=>[{l:'📍 Hol zajlik?',acc:PLAZ,kind:'text'},{l:'⚡ Hány ATP a nyereség (1 glükózra)?',u:'mol',a:2,kind:'num'},{l:'🧪 Mi a végterméke?',acc:['piroszőlősav','piruvát','2 piroszőlősav','piroszolosav'],kind:'text'}]],
  ['Citromsavciklus','citrat',()=>[{l:'📍 Hol zajlik?',acc:['mitokondrium mátrixa','mitokondrium mátrixában','mátrix','mátrixban','mitokondriummátrix','mitokondrium mátrix'],kind:'text'},{l:'Hány CO₂ keletkezik benne (1 glükózra)?',u:'db',a:4,kind:'num'},{l:'Mihez kapcsolódik az acetilcsoport?',acc:['oxálecetsav','oxálecetsavhoz','oxálacetát'],kind:'text'}]],
- ['Terminális oxidáció','termox',()=>[{l:'📍 Hol zajlik?',acc:['mitokondrium belső membránja','mitokondrium belső membránjában','belső membrán','belső membránban','mitokondrium belső membrán'],kind:'text'},{l:'⚡ Hány ATP keletkezik benne (a füzet szerint)?',u:'mol',a:fx('b2')==='f'?34:36,kind:'num'},{l:'Mi a végső elektronfelvevő?',acc:['O2','O₂','oxigén','oxigénmolekula'],kind:'text'}]],
+ ['Terminális oxidáció','termox',()=>[{l:'📍 Hol zajlik?',acc:['mitokondrium belső membránja','mitokondrium belső membránjában','belső membrán','belső membránban','mitokondrium belső membrán'],kind:'text'},{l:'⚡ Hány ATP keletkezik benne (a füzet szerint)?',u:'mol',a:36,kind:'num'},{l:'Mi a végső elektronfelvevő?',acc:['O2','O₂','oxigén','oxigénmolekula'],kind:'text'}]],
  ['Alkoholos erjedés','erjed',()=>[{l:'📍 Hol zajlik?',acc:PLAZ,kind:'text'},{l:'🦠 Kik végzik? (egyet írj)',acc:['élesztőgombák','élesztőgomba','élesztő','élesztők','baktériumok','baktérium'],kind:'text'},{l:'🧪 Mi a szerves végterméke?',acc:['etanol','alkohol','2 etanol','etil-alkohol'],kind:'text'}]],
  ['Tejsavas erjedés','erjed',()=>[{l:'📍 Hol zajlik?',acc:PLAZ,kind:'text'},{l:'🦠 Kik végzik? (egyet írj)',acc:['tejsavbaktériumok','tejsavbaktérium','vázizomsejtek','vázizomsejt','izomsejtek','izomsejt','vázizom'],kind:'text'},{l:'🧪 Mi a végterméke?',acc:['tejsav','2 tejsav','laktát'],kind:'text'}]],
  ['Erjedés (összesen)','lebont',()=>[{l:'🫁 Aerob vagy anaerob?',acc:['anaerob'],kind:'text'},{l:'⚡ Hány ATP a nyereség?',u:'mol',a:2,kind:'num'},{l:'📍 Hol zajlik?',acc:PLAZ,kind:'text'}]],
@@ -4163,12 +4156,12 @@ function renderBio2(){
 function renderBioDyn2(){
  if(!$('#b-calvin'))return;
  const node=(x,y,t,c='var(--pen)')=>`<ellipse cx="${x}" cy="${y}" rx="36" ry="18" fill="var(--card)" stroke="${c}" stroke-width="2.2"/>`+BT(x,y+5,t,'font-weight:800;font-size:14px');
- const c6=(IS_BIO&&fx('b3')==='f')?'C₆':'2 C₆';
+ const c6='2 C₆';
  let s=BDEFS+`<rect x="10" y="6" width="96" height="28" rx="6" fill="var(--hlbg)" stroke="var(--ink)" stroke-width="1.8"/>`+BT(58,25,'keményítő','font-weight:700')+
   `<rect x="164" y="6" width="80" height="28" rx="6" fill="var(--hlbg)" stroke="var(--ink)" stroke-width="1.8"/>`+BT(204,25,'glükóz','font-weight:800')+
   `<rect x="290" y="6" width="84" height="28" rx="6" fill="var(--hlbg)" stroke="var(--ink)" stroke-width="1.8"/>`+BT(332,25,'cellulóz','font-weight:700')+
   BAR(164,20,108,20)+BAR(244,20,288,20)+
-  `<ellipse cx="204" cy="68" rx="36" ry="17" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>`+(IS_BIO?errSvg('b3',1,204,73,c6):BT(204,73,c6,'font-weight:800;font-size:14px'))+BT(246,64,'glükóz-6-','font-size:11px','start')+BT(246,77,'foszfát','font-size:11px','start')+BAR(204,51,204,36)+
+  `<ellipse cx="204" cy="68" rx="36" ry="17" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>`+BT(204,73,c6,'font-weight:800;font-size:14px')+BT(246,64,'glükóz-6-','font-size:11px','start')+BT(246,77,'foszfát','font-size:11px','start')+BAR(204,51,204,36)+
   node(204,116,'2 C₃','var(--ink)')+BAR(204,98,204,87)+
   node(100,190,'12 C₃')+node(312,190,'6 C₅')+node(100,318,'12 C₃')+node(312,318,'6 C₅')+
   BT(100,162,'glicerinaldehid-3-foszfát','font-size:11px')+BT(312,162,'ribulóz-5-foszfát','font-size:11px')+BT(100,350,'glicerinsav-3-foszfát','font-size:11px')+BT(312,350,'ribulóz-1,5-difoszfát','font-size:11px')+
