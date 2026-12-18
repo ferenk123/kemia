@@ -280,6 +280,19 @@ body.reviewing main{padding-bottom:200px}
 .az a{min-width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:var(--card);border:1.5px solid var(--line);color:var(--pen);font-weight:700;text-decoration:none;font-size:15px}
 .glh{font-size:24px;margin:18px 0 8px;color:var(--pen);border-bottom:2px solid var(--pen);padding-bottom:2px}
 .glgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+.chsw button.gold{background:linear-gradient(135deg,#ffe27a,#f0b429 55%,#d4960f);border-color:#b8820c;color:#3d2800;box-shadow:0 2px 8px rgb(212 150 15/.35)}
+.chsw button.gold.on{background:linear-gradient(135deg,#ffd84d,#e39b0b);border-color:#8a5f00;color:#2a1b00;box-shadow:0 0 0 3px rgb(240 180 41/.45)}
+.ertitle{color:light-dark(#9a6b00,#f4c542)}.erhelp{margin:0 0 10px}
+.erlist{display:grid;gap:2px}
+.er{display:grid;grid-template-columns:42px 1fr;gap:6px;padding:9px 10px;border-radius:12px;border:1.5px solid transparent;line-height:1.5;font-size:15.5px;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative}
+.er .ern{font-weight:800;color:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
+.er .ert b{font-weight:800}.er sub,.er sup{font-size:.72em;line-height:0}
+.er.link{cursor:pointer;background:var(--card);border-color:var(--line)}
+.er.link:hover,.er.link:focus-visible{border-color:light-dark(#c8920e,#f4c542);outline:none}
+.er small{display:block;font-size:12px;font-weight:700;color:light-dark(#9a6b00,#f4c542);margin-top:2px}
+.er:not(.link){opacity:.92}
+.er.mk{margin-bottom:12px}
+.er.mk::after{content:'';position:absolute;left:0;right:0;bottom:-9px;height:4px;border-radius:4px;background:var(--red)}
 .glc{display:grid;gap:3px;text-align:left;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:inherit;min-height:44px}
 .glc:hover,.glc:focus-visible{border-color:var(--pen);outline:none}
 .glc b{font-size:16px}
@@ -3032,7 +3045,7 @@ if(IS_BIO)swapObj(CHNAMES,BIO.CHNAMES);
 const CHS=Object.keys(CHNAMES).map(Number).sort((a,b)=>a-b);
 const defCh=()=>CHS.includes(+S.ch)?+S.ch:(CHS[CHS.length-1]||1);
 $('#chsw').innerHTML=CHS.map(c=>`<button data-ch="${c}">${c}. fejezet</button>`).join('');
-$('#glossCh').innerHTML=`<button data-gc="all" class="on">Összes</button>`+CHS.map(c=>`<button data-gc="${c}">${c}. fejezet</button>`).join('')+`<span class="note" id="glossCount" style="align-self:center"></span>`;
+$('#glossCh').innerHTML=`<button data-gc="all" class="on">Összes</button>`+CHS.map(c=>`<button data-gc="${c}">${c}. fejezet</button>`).join('')+(IS_BIO?'':`<button data-gc="er" class="gold">🏅 érettségi fogalmak</button>`)+`<span class="note" id="glossCount" style="align-self:center"></span>`;
 secs.forEach(s=>s.querySelectorAll('h3').forEach((x,i)=>{if(!x.id)x.id=s.id+'-'+(i+1)}));
 function renderChapNav(){
  $('#chapnav').innerHTML=CHS.map(ch=>{const cs=secs.filter(s=>s.closest('.chapter').dataset.ch==ch);
@@ -3934,7 +3947,216 @@ function glTarget(sec,find){const s=document.getElementById(sec);if(!s)return nu
 let GLORD=null;
 function glOrder(){if(GLORD)return GLORD;const all=[...NOTES.querySelectorAll('.chapter *')];const pos=new Map(all.map((e,i)=>[e,i]));
  GLORD=new Map(GLOSS.map(g=>{const el=glTarget(g[2],g[3]||g[0]);return[g[0],el&&pos.has(el)?pos.get(el):1e9]}));return GLORD}
+/* ===== Érettségi fogalmak (Alapfogalmak a 9-10-es kémiából) — betűre pontosan a lap szerint ===== */
+const ERETT_TITLE='Alapfogalmak a 9-10-es kémiából';
+const ERETT=[
+[1,'atom','az anyag szabad szemmel nem látható, gömb alakú építőegysége, mely atommagból elektronfelhőből áll.<br>Az atom minőségét a benne lévő protonszám határozza meg.<br>Az atom semleges töltésű, mert a benne lévő protonok és elektronok száma megegyezik.<br>Az atom tömege az atommagban összpontosul, mert a benne lévő protonok és neutronok tömege jóval nagyobb az elektronfelhőben lévő elektronokénál.<br>A mag 5 nagyságrenddel kisebb az atomnál.','s-felepites','Az atom felépítése'],
+[2,'rendszám','egy elem periódusos rendszerbeli sorszáma, mely megmutatja az atom magjában lévő protonszámot.'],
+[3,'tömegszám','protonszám és neutronszám összege.'],
+[4,'nukleon','protonok és neutronok gyűjtőneve.'],
+[5,'elem','azonos protonszámú atomok halmaza.','s2-anyag','azonos p⁺ számú atomok'],
+[6,'izotóp','egy elem azon változatai, melyekben a protonszám megegyezik, de a neutronszámban különbség van.'],
+[7,'relatív atomtömeg','megmutatja, hogy egy atom hányszor nehezebb a 12-es szénizotóp 1/12-ed részénél. (Jele: A<sub>r</sub>)'],
+[8,'anyagmennyiség','1mol az anyagmennyisége annak az anyagnak, amely éppen annyi részecskét tartalmaz, mint ahány atom van 12g 12-es szénizotópban. (Jele: n)','s2-gaz','Anyagmennyiség / részecskeszám'],
+[9,'moláris tömeg','1mol anyag grammokban kifejezett tömege. (Jele: m)'],
+[10,'részecskeszám','megmutatja egy anyagi halmazban lévő részecskék számát. (Jele: N)','s2-gaz','Anyagmennyiség / részecskeszám'],
+[11,'vegyület','különböző protonszámú atomok halmaza, melyek közt kémiai kötés hat.','s2-anyag','melyek között kémiai kötés van'],
+[12,'keverék','különböző protonszámú atomok halmaza, melyek közt fizikai kölcsönhatás hat.','s2-anyag','melyek között fizikai kölcsönhatás van'],
+[13,'atompálya','az a térrész az atomon belül, ahol az elektron 90% valószínűséggel megtalálható.','s-kvantum','Atompálya:'],
+[14,'főkvantumszám','megmutatja az atompálya magtól való távolságát. (Jele: n)','s-kszamok','Főkvantumszám'],
+[15,'mellékkvantumszám','megmutatja az atompálya alakját. (Jele: l)','s-kszamok','Mellékkvantumszám'],
+[16,'mágneses kvantumszám','megmutatja, hogy az atompálya hogyan áll a külső mágneses térhez képest. (Jele: m)','s-kszamok','hogyan áll az atompálya a külső mágneses'],
+[17,'spinkvantumszám','megmutatja, hogy az elektron hogyan áll a külső mágneses térhez képest. (Jele: m<sub>s</sub>)','s-kszamok','Spinkvantumszám'],
+[18,'alapállapotú atom','az elektronok a lehető legkisebb energiájú atompályákon helyezkednek el.','s-bohr','Alapállapot:'],
+[19,'gerjesztett atom','elektronok magasabb energiájú atompályákon is vannak.','s-bohr','Gerjesztett állapotú atom'],
+[20,'energiaminimum elve','az elektronok igyekeznek a lehető legkisebb energiájú atompályákat elfoglalni.','s-szabalyok','Energiaminimum elve'],
+[21,'Pauli elv','egy atompályán maximum 2 elektron lehet, ellentétes spinnel.','s-szabalyok','Pauli-elv'],
+[22,'Hund szabály','az elektronok igyekeznek páratlanul elhelyezkedni az atompályákon.','s-szabalyok','Hund-szabály'],
+[23,'pályaenergia','az az energia, ami felszabadul, ha az adott elektron a végtelenből az adott atompályára zuhan 1mol atom esetén. (Jele: E<sub>pálya</sub>)','s-szabalyok','Pályaenergia:'],
+[24,'héj','azonos főkvantumszámú elektronok összessége.','s-iras','Héj: az azonos'],
+[25,'alhéj','azonos mellékkvantumszámú elektronok összessége.','s-iras','Alhéj: az adott'],
+[26,'atomtörzs','a mag és a belső, lezárt héjak összessége.','s-felepites','Atomtörzs ='],
+[27,'vegyértékhéj','legkülső elektronhéj.','s-felepites','Vegyértékhéj ='],
+[28,'vegyértékelektronok','legkülső héjon lévő elektronok.'],
+[29,'molekula','kovalens kötésű atomok véges halmaza.'],
+[30,'elemmolekula','azonos atomokból álló molekula.','s2-molek','elemmolekulák'],
+[31,'vegyérték','megmutatja, hogy az atom hány kovalens kötést létesít (páratlan elektronok száma).'],
+[32,'központi atom','a molekulában lévő nagyobb vegyértékű atom.'],
+[33,'ligandum','a központi atom körül lévő kisebb vegyértékű atom/atomcsoport.'],
+[34,'alhéjak típusai','s (1 atompályás), p (3atompályás), d (5 atompályás), f (7 atompályás)','s-palyak','Cellák száma'],
+[35,'elektronegativitás','kötött atomok elektronvonzóképessége.'],
+[36,'kovalens kötés','közös elektronpárral kialakult kötés.','s2-szilard','összetartó erő: kovalens kötés'],
+[37,'molekulapálya','az atompályák átfedéseként alakul ki az atompályákból. Rajta az elektronsűrűség a két mag között nagy.'],
+[38,'kötő elektronok','páratlan elektronok.'],
+[39,'nemkötő elektronpár','kovalens kötésben részt nem vevő elektronpárok.'],
+[40,'kötési energia','az az energia, amit be kell fektetni, hogy 1mol molekula kötéseit felszakítsuk. (Jele: E<sub>kötési</sub>)','s3-kotes','Reakcióhő meghatározása kötési energiából'],
+[41,'kötéshossz','a kötésben részt vevő atomok magjainak távolsága.'],
+[42,'kötésszög','a kötésben résztvevő atomok kötései által bezárt szög.'],
+[43,'poláris kötés','a kötés közelebb van a nagyobb elektronegativitású atomhoz vagy különböző elektronegativitású atomok közt kialakuló kovalens kötés.'],
+[44,'apoláris kötés','a kötés a két azonos elektronegativitású atom közt középen helyezkedik el vagy azonos elektronegativitású atomok közt kialakuló kovalens kötés.'],
+[45,'delokalizált elektron','nem helyhez kötött, kettőnél több atomtörzs vonzása alatt álló elektron.','s2-szilard','4. elektronja delokalizálódik'],
+[46,'datív kötés','a kötéshez szükséges elektronpárt csak az egyik atom adja, a másik befogadja.'],
+[47,'H-híd kötés','a legerősebb másodrendű kötés, melynek feltételei, hogy legyen a molekulában nagy elektronegativitású atom, melynek van nemkötő elektronpárja, és legyen olyan hidrogénatom, amely nagy elektronegativitású atomhoz kapcsolódik (FON).'],
+[48,'diszperziós kötés','a leggyengébb másodrendű, Van der Waals féle kötőerő, mely apoláris molekulák közt hat.','s2-szilard','diszperziós kötés van'],
+[49,'dipol-dipol kötés','gyenge másodrendű, Van der Waals féle kötőerő, mely poláris molekulák közt hat.'],
+[50,'poláris molekula','olyan molekula, melyben az elektronok eloszlása aszimmetrikus vagy olyan molekula, melynek van eredő dipolmomentum vektora.'],
+[51,'apoláris molekula','olyan molekula, melyben az elektronok eloszlása szimmetrikus vagy olyan molekula, melynek nincs eredő dipolmomentum vektora.'],
+[52,'molekula alakját meghatározó tényezők','ligandumok száma, nemkötő elektronpárok száma, melyeket módosít a többszörös kötés megléte.'],
+[53,'standard állapot','p=0,101Mpa, t=25°C','s2-gaz','Standard állapot:'],
+[54,'normál állapot','p=0,101Mpa, t=0°C','s2-torv','Kitüntetett állapotok'],
+[55,'szobahőmérséklet állapot','p=0,101Mpa, t=20°C','s2-torv','Kitüntetett állapotok'],
+[56,'moláris térfogat','1mol anyag térfogata. (jele: V<sub>m</sub>) Gázok esetén standard állapotban V<sub>m</sub>=24,5dm<sup>3</sup>/mol, szobahőmérséklet állapotban: V<sub>m</sub>=24,0dm<sup>3</sup>/mol, normál állapotban V<sub>m</sub>=22,41dm<sup>3</sup>/mol.','s2-torv','Moláris térfogat'],
+[57,'Avogadro gáztörvénye','különböző gázok azonos állapotban (azonos nyomás, hőmérséklet, térfogat) azonos számú részecskét tartalmaznak.','s2-torv','Avogadro törvénye'],
+[58,'ideális gázok állapotegyenlete','pV=nRT (R – ideális gázállandó= 8,314 kJ/K*mol)','s2-torv','Ideális gázok állapotegyenlete'],
+[59,'ionos kötés','kation és anion közti elektrosztatikus vonzás.','s2-ion','összetartó erő: ionos kötés'],
+[60,'ion','töltéssel rendelkező atom (egyszerű ion) vagy atomcsoport (összetett ion).'],
+[61,'anion','negatív töltésű ion, elektron felvétellel képződik az atomból.'],
+[62,'kation','pozitív töltésű ion, elektronleadással jön létre az atomból.'],
+[63,'ionizációs energia','az az energia, ami ahhoz szükséges, hogy 1mol szabad, alapállapotú atom legkönnyebben eltávolítható elektronját leszakítsuk. (Jele: E<sub>i</sub>)'],
+[64,'elektronaffinitás','az az energia, amely ahhoz szükséges, hogy 1mol gázhalmazállapotú (vagy szabad) anionból a negatív töltést okozó elektront eltávolítsuk. (Jele: E<sub>aff</sub>)'],
+[65,'fémes kötés','fématomtörzsek közt lévő delokalizált elektronok.','s2-fem','összetartó erő: fémes kötés'],
+[66,'kristályrács','szabályos vagy szabálytalan geometriai lapokkal körül határolt elemi cellával rendelkezik.','s2-szilard','kristályrácsuk van'],
+[67,'amorf anyag','kristályráccsal nem rendelkező szilárd anyag.','s2-szilard','amorf anyagok'],
+[68,'koordinációs szám','megmutatja, hogy egy részecskét hány másik szomszédos részecske vesz körül egy kristályrácsban.','s2-fem','koordinációs szám: 8'],
+[69,'ionrács','rácspontjaiban ionok vannak váltakozva, összetartó erő az ionos kötés.','s2-ion','rácspontokban: ionok'],
+[70,'atomrács','rácspontjaiban atomok vannak, összetartó erő a kovalens kötés.','s2-szilard','rácspontokban: atomok'],
+[71,'fémrács','rácspontjaiban fématomtörzsek vannak, összetartó erő a fémes kötés.','s2-fem','rácspontokban: fém atomtörzs'],
+[72,'molekularács','rácspontjaiban molekulák vannak, összetartó erő a másodrendű kötés valamelyike.','s2-molek','rácspontokban: molekulák'],
+[73,'gáz','standard állapotban légnemű anyagok.','s2-gaz','standard állapotban légnemű anyagok'],
+[74,'gőz','standard állapotban szilárd vagy folyékony anyag, mely halmazállapot-változással válik légneművé.','s2-gaz','halmazállapot-változással válnak légneművé'],
+[75,'szublimáció','olyan halmazállapot-változás, amely során szilárd anyagból a folyékony halmazállapot kihagyásával egyből légnemű lesz.','s2-tulaj','#phase'],
+[76,'oldat','oldószer és oldott anyag keveréke.','s2-oldat','oldat: az oldószer'],
+[77,'oldott anyag','az a komponens, amelyikből kevesebb van.','s2-oldat','oldott anyag: az a komponens'],
+[78,'komponens','alkotó, összetevő.','s2-oldat','komponens: összetevő'],
+[79,'elegy','olyan oldat, amelyben két folyadék korlátlanul oldódik egymásban. (pl.: etanol-víz)','s2-oldat','elegy:'],
+[80,'homogén oldat','egynemű oldat, azaz nincsenek benne makroszkópikus határfelületek VAGY legalább kétkomponensű, de egyfázisú oldat.','s2-oldat','Homogén (egynemű) oldat'],
+[81,'heterogén oldat','különnemű oldat, azaz benne makroszkópikus határfelületek vannak VAGY legalább kétkomponensű, és legalább kétfázisú oldat.','s2-oldat','Heterogén (különnemű) oldat'],
+[82,'hidratáció','olyan oldódás, amely során víz az oldószer.','s2-hidr','Hidratáció: olyan'],
+[83,'rácsenergia','az az energia, ami ahhoz szükséges, hogy 1mol kristályos anyagot szabad részecskékre bontsunk. (jele: E<sub>rács</sub>)','s2-oldasho','Rácsenergia:'],
+[84,'hidratációs energia','az az energia, amely felszabadul, ha 1mol szabad részecske hidratálódik. (Jele: E<sub>hidratációs</sub>)','s2-oldasho','Hidratációs energia:'],
+[85,'oldáshő','az az energia, amely felszabadul (exoterm) vagy elnyelődik (endoterm), ha 1mol anyagot nagyon sok oldószerben feloldunk VAGY az az energia, amely felszabadul vagy elnyelődik, ha 1 mol anyagból végtelen híg oldatot készítünk. (Jele:Q<sub>oldás</sub>/Δ<sub>r</sub>H)','s2-oldasho','Oldáshő:'],
+[86,'végtelen híg oldat/nagyon sok oldószer','ha az újabb oldószeradag hatására már nincs további hőváltozás.','s2-oldasho','végtelen híg oldat: amikor'],
+[87,'exoterm oldódás','hőfelszabadulással járó oldódás.','s2-oldasho','Exoterm oldódás'],
+[88,'endoterm oldódás','hőfelvétellel járó oldódás.','s2-oldasho','Endoterm oldódás'],
+[89,'szolvatáció','olyan oldódás, amely során nem víz az oldószer.','s2-hidr','Szolvatáció: olyan'],
+[90,'diffúzió','oldott részecske és oldószer elkeveredése, a nagyobb koncentrációjú hely felől a kisebb koncentrációjú hely felé irányul.','s2-hidr','diffúzió (a töményebb'],
+[91,'oldhatóság','a telített oldat adata, megmutatja, hogy 100g oldószer hány gramm oldott anyagot tud feloldani az adott hőfokon. (Jele: S)','s2-oldhat','Az oldhatóság értéke'],
+[92,'telített oldat','az adott hőfokon, az adott oldószer már nem bír több oldott anyagot feloldani.','s2-oldhat','Telített oldat:'],
+[93,'telítetlen oldat','az adott hőfokon, az adott oldószer további oldott anyagot bír feloldani.','s2-oldhat','Telítetlen oldat:'],
+[94,'túltelített oldat','az adott hőfokon, az adott oldószer több oldott anyagot old, mint azt az oldhatósági értéke alapján várnánk.','s2-oldhat','Túltelített oldat'],
+[95,'tömegszázalék','megmutatja, hogy 100g oldat hány gramm oldott anyagot tartalmaz. (Jele: m/m% VAGY w%)','s2-tomeny','1. Tömegszázalék'],
+[96,'anyagmennyiségszázalék VAGY mólszázalék','megmutatja, hogy 100mol oldatban hány mól oldott anyag van. (Jele: n/n% VAGY x%)','s2-tomeny','Anyagmennyiség-százalék'],
+[97,'térfogatszázalék','megmutatja, hogy 100cm<sup>3</sup> oldatban hány cm<sup>3</sup> oldott anyag van. (Jele: V/V% VAGY ϕ%)','s2-tomeny','2. Térfogatszázalék'],
+[98,'anyagmennyiség-koncentráció VAGY mólkoncentráció (vagy molartiás)','megmutatja, hogy egységnyi térfogatú (jellemzően 1dm<sup>3</sup>) oldatban hány mol oldott anyag van. (Jele: c<sub>n</sub>)','s2-tomeny','Anyagmennyiség-koncentráció'],
+[99,'tömeg-koncentráció','megmutatja, hogy egységnyi térfogatú oldatban hány gramm oldott anyag van. (Jele: c<sub>m</sub>)','s2-tomeny','Tömegkoncentráció'],
+[100,'Sűrűség','egységnyi térfogatú oldat tömege.','s2-torv','Sűrűség'],
+[101,'keverési egyenlet','m<sub>1</sub>w<sub>1</sub>+m<sub>2</sub>w<sub>2</sub>=m<sub>3</sub>w<sub>3</sub> (m<sub>3</sub>=m<sub>1</sub>+m<sub>2</sub>)','s2-tomeny','Keverési egyenlet'],
+[102,'valódi rendszer','a diszpergált részecske mérete 1nm alatti. (diszpergált=eloszlatott)','s2-homhet','Homogén (valódi)'],
+[103,'kolloid rendszer','a diszpergált részecske mérete 1-500nm.','s2-homhet','Kolloid (heterogén)'],
+[104,'durva-diszperz rendszer','a diszpergált részecske mérete 500nm feletti.','s2-homhet','Durva diszperz (heterogén)'],
+[105,'Tyndall effektus','a kolloid méretű részecskék a fény szórják.','s2-homhet','Tyndall-jelenség'],
+[106,'adszorpció','felületi megkötődés.','s2-szolgel','Adszorpció:'],
+[107,'makromolekulás kolloid','a diszpergált molekula kolloid méretű makromolekula (pl.: fehérje oldat).','s2-kolloid','Makromolekulás kolloidok'],
+[108,'asszociációs kolloid','kolloid méretű molekula asszociátumok (pl.: micella).','s2-kolloid','Asszociációs kolloidok'],
+[109,'micella','gömb alakú, kolloid méretű molekula asszociátumok.','s2-kolloid','Micella:'],
+[110,'diszperziós kolloidok','egy közegben kolloid méretű részecskék vannak diszpergálva.','s2-kolloid','Diszperziós heterogén rendszerek'],
+[111,'aeroszol','légnemű anyagban eloszlatott folyékony vagy szilárd anyag kolloid mérettartományban.','s2-kolloid','aeroszol'],
+[112,'köd','légnemű anyagban eloszlatott folyékony anyag durva-diszperz mérettartományban.','s2-kolloid','köd'],
+[113,'füst','légnemű anyagban eloszlatott szilárd anyag durva-diszperz mérettartományban.','s2-kolloid','füst'],
+[114,'lioszol','folyadékban eloszlatott légnemű anyag kolloid mérettartományban. (tejszínhab)','s2-kolloid','lioszol'],
+[115,'hab','folyadékban eloszlatott légnemű anyag durva-diszperz mérettartományban. (cola habja)','s2-kolloid','hab (kóla)'],
+[116,'szol','folyadékban eloszlatott szilárd anyag kolloid mérettartományban.','s2-kolloid','K: szol'],
+[117,'szuszpenzió','folyadékban eloszlatott szilárd anyag durva-diszperz mérettartományban.','s2-kolloid','szuszpenzió'],
+[118,'emulzió','folyadékban eloszlatott folyékony anyag kolloid vagy durva-diszperz mérettartományban.','s2-kolloid','emulzió'],
+[119,'szilárd hab','szilárd anyagban eloszlatott légnemű anyag kolloid vagy durva-diszperz tartományban. (szigetelőhabok)','s2-kolloid','szilárd hab'],
+[120,'gél','szilárd anyagban eloszlatott folyékony anyag kolloid mérettartományban. (zselé)','s2-kolloid','K: gél'],
+[121,'zárvány','szilárd anyagban eloszlatott szilárd anyag.','s2-kolloid','zárványok'],
+[122,'kémiai reakció','olyan változás, amely során új anyag keletkezik, mert a régi kötések felszakadnak és új kötések alakulnak ki.','s3-reakcio','Új anyag keletkezik'],
+[123,'kémiai reakciók feltétele','a reaktánsok rugalmatlan ütközése (megfelelő energiával és megfelelő szögben).','s3-reakcio','rugalmatlan ütközése'],
+[124,'reaktáns','kiindulási anyag.','s3-reakcio','Reaktánsok:'],
+[125,'termokémiai egyenlet','feltünteti az anyagok halmazállapotát és a reakcióhőt is.','s3-egyenlet','2. Termokémiai egyenlet'],
+[126,'endoterm reakció','hőfelvétellel járó reakció.','s3-fazisho','endoterm reakció'],
+[127,'exoterm reakció','hőleadással járó reakció.','s3-fazisho','exoterm reakció'],
+[128,'reakcióhő','az az energia, ami felszabadul vagy elnyelődik, ha az egyenletben feltüntetett minőségű és mennyiségű anyagok átalakulnak. (Jele: Q<sub>r</sub>/Δ<sub>r</sub>H)','s3-reakciho','Reakcióhő:'],
+[129,'Hess tétel','a reakcióhőt csak a reaktánsok és termékek energiaszintje határozza meg.','s3-hess','csak a termékek és a reaktánsok'],
+[130,'képződéshő','annak a folyamatnak a reakcióhője, amely során 1mol vegyület standard állapotú, stabailis elemeiből képződik. (Q<sub>k</sub>/Δ<sub>k</sub>H)','s3-hess','Képződéshő:'],
+[131,'aktiválási energia','az az energia, ami ahhoz szükséges, hogy 1mol reaktánsból aktivált komplex keletkezzen. (Jele: E<sub>aktiválási</sub>)','s3-aktiv','aktiválási energia'],
+[132,'katalizátor','olyan segítő részecske, amely lecsökkenti egy folyamat aktiválási energiáját, miközben a katalizátor nem alakul át.'],
+[133,'enzim','biokatalizátor.'],
+[134,'reakciósebesség','időegységre jutó koncentrációváltozás. (Jele: w VAGY v<sub>r</sub>)'],
+[135,'reakciósebesség függ','reaktánsok anyagi minőségétől, reaktánsok koncentrációjától, hőmérséklettől, katalizátor alkalmazásától, gázreakcióknál nyomástól.'],
+[136,'dinamikus egyensúly','folyamatosan van termékképződés és reaktáns visszaképződés, és a két lépés sebessége megegyezik.','s2-oldhat','dinamikus egyensúly'],
+[137,'LeChatelier-Braun-elv (legkisebb kényszer elve)','ha egy dinamikus egyensúlyt megzavarunk, akkor annak a lépésnek lesz nagyobb a mértéke, ami a zavaróhatást csökkenteni igyekszik.'],
+[138,'Arrhenius féle sav','olyan molekula, ami H<sup>+</sup>-ionra és savmaradékanionra disszociál.'],
+[139,'Arrhenius féle bázis','olyan molekula, ami OH<sup>-</sup> -ionra és báziskationra disszociál.'],
+[140,'Brönsted-Lowry féle sav','olyan molekula, ami H<sup>+</sup>-iont ad le.','s3-savbazis','sav: aki adja'],
+[141,'Brönsted-Lowry féle bázis','olyan molekula, ami H<sup>+</sup>-iont vesz fel.','s3-savbazis','bázis: aki fogadja'],
+[142,'Lewis-féle sav','elektronakceptor a datív kötés során.','s3-termek','e⁻-akceptor'],
+[143,'Lewis-féle bázis','elektrondonor a datív kötés során.','s3-termek','e⁻-donor'],
+[144,'erős sav','könnyen ad le H<sup>+</sup>-iont.'],
+[145,'gyenge sav','nehezen ad le H<sup>+</sup>-iont.'],
+[146,'erős bázis','könnyen vesz fel H<sup>+</sup>-iont.'],
+[147,'gyenge bázis','nehezen vesz fel H<sup>+</sup>-iont.'],
+[148,'sav-bázis reakció VAGY protolitikus folyamat','H<sup>+</sup>-ion vagy protonátmenettel járó reakció.','s3-savbazis','protolitikus folyamat'],
+[149,'pH','a H<sup>+</sup>-ion koncentráció tízes alapú negatív logaritmusa.'],
+[150,'amfoter molekula','olyan molekula, amely savként és bázisként is képes viselkedni.'],
+[151,'víz autoprotolízise','H<sub>2</sub>O + H<sub>2</sub>O = OH<sup>-</sup> + H<sub>3</sub>O<sup>+</sup>'],
+[152,'hidrolízis','vízzel történő kémiai reakció.'],
+[153,'kémhatás','a vizes oldatokban lévő hidroxidionok és oxóniumionok aránya.'],
+[154,'pH-skála','0-7 = savas, 7= semleges, 7-14= lúgos.'],
+[155,'közömbösítés','sav reagál lúggal, mely során só és víz keletkezik.'],
+[156,'neutralizáció VAGY semlegesítés','olyan közömbösítés, amely során a keletkező oldat pH-ja 7 (vagy kémhatása semleges) lesz.'],
+[157,'sók savas hidrolízise','sóból származó kationok H<sup>+</sup>-iont ad át a vízmolekuláknak.'],
+[158,'sók lúgos hidrolízise','sóból származó anionok H<sup>+</sup>-iont vesz fel a vízmolekuláktól.'],
+[159,'redoxi reakció','elektonátmenettel járó reakció.','s3-redox','Redoxireakció: e⁻-átmenettel'],
+[160,'oxidáció','elektron leadás.','s3-redox','oxidáció: e⁻-leadás'],
+[161,'redukció','elektron felvétel.','s3-redox','redukció: e⁻-felvétel'],
+[162,'konstitúció','atomok kapcsolódási sorrendje.'],
+[163,'konstitúciós izomerek','ugyanazon összegképlethez tartozó, különböző szerkezetű, tulajdonságú vegyületek.'],
+[164,'telített szénhidrogének','olyan szénatomokból és hidrogénatomokból álló molekulák, melyekben csak egyszeres kovalens kötés van a szénatomok között.'],
+[165,'telítetlen szénhidrogének','olyan szénatomokból és hidrogénatomokból álló molekulák, melyekben kétszeres és/vagy háromszoros kovalens kötés is van a szénatomok között.'],
+[166,'homológ sor','a vegyületek azon sora, amelyben az egyel nagyobb szénatomszámú képviselő egy -CH<sub>2</sub> metilén csoporttal több az előzőtől.'],
+[167,'gyök','páratlan elektronnal rendelkező, reakcióképes atom vagy atomcsoport.'],
+[168,'szubsztitúció','helyettesítés, azaz egy molekula atomját másik molekula atomjára cserélünk.'],
+[169,'hőbontás','oxigén mentes hevítés.'],
+[170,'égés','oxigénnel való egyesülés.','s3-eges','Égés: oxigénnel'],
+[171,'addíció','egyesülés, azaz két vagy több molekula melléktermék nélkül egyesül.','s3-csop','egyesülés'],
+[172,'Markovnyikov-szabály','addíciós reakció során a H-atom ahhoz a szénatomhoz köt be, amelyiken eleve több H-atom volt.'],
+[173,'elimináció','bomlás, azaz egy nagyobb molekulából több, kisebb molekula lép ki.','s3-csop','bomlás'],
+[174,'Zajcev-szabály','eliminációs reakció során a H-atom arról a szénatomról lép ki, amelyiken eleve kevesebb H-atom volt.'],
+[175,'polimerizáció','sok, azonos, telítetlen vegyület addíciója. (kiindulási anyaga a monomer, terméke a polimer)'],
+[176,'konformer','molekulák rotációval kialakuló térszerkezetei.'],
+[177,'geometriai/cisz-transz izoméria','ha a kettős kötésű szénatompárhoz egy-egy nagyobb ligandum kapcsolódik, akkor két izomer létrejötte várható, a kedvezőtlenebb cisz és a kedvezőbb transz.'],
+[178,'kondenzáció','vízkilépéssel járó reakció.'],
+[179,'polikondenzáció','vízkilépéssel járó polimerizáció.'],
+[180,'vulkanizálás','a nyersgumi kénporral történő főzése.'],
+[181,'ebonit','30w%-nál több ként tartalmazó gumi.']
+];
+
+function erTxt(h){return h.replace(/<[^>]+>/g,'')}
+function renderErett(){
+ const q=GLF.q.trim(),nq=norm(q),mk=new Set(S.erm||[]);
+ const rg=q.match(/^(\d+)\s*[-–]\s*(\d+)$/);
+ const items=ERETT.filter(([n,t,d])=>{if(!q)return true;if(rg)return n>=+rg[1]&&n<=+rg[2];
+  if(/^\d+\.?$/.test(q))return String(n).startsWith(q.replace('.',''))||norm(erTxt(d)).includes(nq);
+  return norm(t+' '+erTxt(d)).includes(nq)});
+ const linked=ERETT.filter(e=>e[3]).length;
+ const row=([n,t,d,sec,f])=>`<div class="er${sec?' link':''}${mk.has(n)?' mk':''}" data-n="${n}"${sec?` data-s="${sec}" data-f="${esc(f)}" role="button" tabindex="0"`:''}><span class="ern">${n}.</span><div class="ert"><b>${t}:</b> ${d}${sec?`<small>📖 jegyzet →</small>`:''}</div></div>`;
+ $('#glossList').innerHTML=`<h2 class="glch ertitle">${ERETT_TITLE}</h2><p class="note erhelp">📖 = a jegyzetben is megvan, koppints rá és odaugrik · dupla koppintás: vonal a fogalom alá (meddig kell tudni), újabb dupla koppintás: eltűnik</p>`+
+  (items.length?`<div class="erlist">${items.map(row).join('')}</div>`:'<p class="note">Nincs ilyen fogalom.</p>');
+ $('#glossCount').textContent=`${items.length} / ${ERETT.length} fogalom · ${linked} a jegyzetben`;
+}
+let erT=null,erLast={n:0,t:0};
+function erTap(el){const n=+el.dataset.n,now=Date.now();
+ if(erLast.n===n&&now-erLast.t<380){clearTimeout(erT);erT=null;erLast={n:0,t:0};
+  const L=new Set(S.erm||[]);L.has(n)?L.delete(n):L.add(n);S.erm=[...L];save();el.classList.toggle('mk',L.has(n));return}
+ erLast={n,t:now};clearTimeout(erT);erT=null;
+ if(el.dataset.s)erT=setTimeout(()=>{erT=null;erLast={n:0,t:0};jumpTo(el.dataset.s,el.dataset.f)},380);
+}
 function renderGloss(){
+ const erOn=!IS_BIO&&GLF.er;$('#glossSort').hidden=erOn;
+ $('#glossSearch').placeholder=erOn?'Keresés: szó, szám (57) vagy 20-30':'Keresés, pl. hidratáció';
+ if(erOn)return renderErett();
  const nq=norm(GLF.q.trim());const byNote=S.glsort==='note';
  document.querySelectorAll('#glossSort button').forEach(b=>b.classList.toggle('on',(b.dataset.gs==='note')===byNote));
  let items=GLOSS.map(g=>({t:g[0],d:g[1],s:g[2],f:g[3]||g[0],ch:GL_CH(g[2])})).filter(g=>(GLF.ch==='all'||g.ch===GLF.ch)&&(!nq||norm(g.t+' '+g.d).includes(nq)));
@@ -3958,8 +4180,8 @@ function jumpTo(sec,find){GLY=window.scrollY;
 $('#backgl').onclick=()=>{$('#backgl').hidden=true;location.hash='fogalmak';setTimeout(()=>window.scrollTo(0,GLY),120)};
 $('#glossSort').addEventListener('click',e=>{const b=e.target.closest('[data-gs]');if(!b)return;S.glsort=b.dataset.gs;save();renderGloss();window.scrollTo(0,0)});
 $('#glossSearch').addEventListener('input',e=>{GLF.q=e.target.value;renderGloss()});
-$('#glossCh').addEventListener('click',e=>{const b=e.target.closest('[data-gc]');if(!b)return;GLF.ch=b.dataset.gc==='all'?'all':+b.dataset.gc;document.querySelectorAll('#glossCh button').forEach(x=>x.classList.toggle('on',x===b));renderGloss()});
-$('#glossList').addEventListener('click',e=>{const a=e.target.closest('[data-az]');if(a){e.preventDefault();const t=document.getElementById('gl-'+encodeURIComponent(a.dataset.az));window.scrollTo({top:t.getBoundingClientRect().top+scrollY-130});return}
+$('#glossCh').addEventListener('click',e=>{const b=e.target.closest('[data-gc]');if(!b)return;GLF.er=b.dataset.gc==='er';if(!GLF.er)GLF.ch=b.dataset.gc==='all'?'all':+b.dataset.gc;document.querySelectorAll('#glossCh button').forEach(x=>x.classList.toggle('on',x===b));renderGloss()});
+$('#glossList').addEventListener('click',e=>{const er=e.target.closest('.er');if(er){erTap(er);return}const a=e.target.closest('[data-az]');if(a){e.preventDefault();const t=document.getElementById('gl-'+encodeURIComponent(a.dataset.az));window.scrollTo({top:t.getBoundingClientRect().top+scrollY-130});return}
  const b=e.target.closest('.glc');if(b)jumpTo(b.dataset.s,b.dataset.f)});
 
 /* ---------- haladás ---------- */
